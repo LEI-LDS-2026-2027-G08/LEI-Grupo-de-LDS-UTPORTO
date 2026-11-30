@@ -100,7 +100,7 @@ test("ST-WEB-F006-01 — Registar uma vacinação com intervalo", async ({
       "Vacina",
       produto,
       lote,
-      "120 dias",
+      "121 dias", // I142: falha provocada (temporária)
       "29/01/2027",
       ANA.nome,
     ]);
