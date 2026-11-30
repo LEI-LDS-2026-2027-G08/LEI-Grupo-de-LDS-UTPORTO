@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using ClinicaVeterinaria.Api.DTOs.Clientes;
+using ClinicaVeterinaria.Application.DTOs.Clientes;
 
 namespace ClinicaVeterinaria.UnitTests.Validacao;
 

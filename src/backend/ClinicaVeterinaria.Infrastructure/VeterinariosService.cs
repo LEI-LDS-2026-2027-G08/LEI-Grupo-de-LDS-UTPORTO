@@ -1,8 +1,8 @@
+using System.Globalization;
 using ClinicaVeterinaria.Application.Agenda;
-using ClinicaVeterinaria.Application.Exceptions;
+using ClinicaVeterinaria.Application.DTOs.Comum;
+using ClinicaVeterinaria.Application.DTOs.Veterinarios;
 using ClinicaVeterinaria.Application.Interfaces;
-using ClinicaVeterinaria.Application.Models.Comum;
-using ClinicaVeterinaria.Application.Models.Veterinarios;
 using ClinicaVeterinaria.Application.Seguranca;
 using ClinicaVeterinaria.Application.Validacao;
 using Microsoft.EntityFrameworkCore;
@@ -18,6 +18,7 @@ namespace ClinicaVeterinaria.Infrastructure;
 public sealed class VeterinariosService : IVeterinariosService
 {
     private const string MensagemNaoEncontrado = "O veterinário indicado não existe ou não está ativo.";
+    private const string FormatoHora = "HH:mm";
 
     private readonly ClinicaDbContext _db;
     private readonly TimeProvider _relogio;
@@ -28,18 +29,18 @@ public sealed class VeterinariosService : IVeterinariosService
         _relogio = relogio;
     }
 
-    public async Task<IReadOnlyList<ReferenciaVeterinario>> ListarAsync()
+    public async Task<IReadOnlyList<VeterinarioRefDto>> ListarAsync()
     {
         return await (
                 from u in _db.Utilizadores.AsNoTracking()
                 join f in _db.Funcionarios.AsNoTracking() on u.Id equals f.UtilizadorId
                 where u.Perfil == Perfis.Veterinario && u.Estado == EstadosUtilizador.Ativo
                 orderby f.Nome, u.Id
-                select new ReferenciaVeterinario { Id = u.Id, Nome = f.Nome })
+                select new VeterinarioRefDto { Id = u.Id, Nome = f.Nome })
             .ToListAsync();
     }
 
-    public async Task<DisponibilidadeVeterinario> ObterDisponibilidadeAsync(int veterinarioId, PeriodoDisponibilidade query)
+    public async Task<DisponibilidadeDto> ObterDisponibilidadeAsync(int veterinarioId, DisponibilidadeQuery query)
     {
         ArgumentNullException.ThrowIfNull(query);
 
@@ -48,7 +49,7 @@ public sealed class VeterinariosService : IVeterinariosService
         var erro = ValidadorPeriodoDisponibilidade.ObterErro(query.DataInicio, query.DataFim);
         if (erro is not null)
         {
-            throw new ValidacaoException(erro);
+            throw new ArgumentException(erro);
         }
 
         var dataInicio = query.DataInicio!.Value;
@@ -65,7 +66,7 @@ public sealed class VeterinariosService : IVeterinariosService
 
         if (!existe)
         {
-            throw new NaoEncontradoException(MensagemNaoEncontrado);
+            throw new KeyNotFoundException(MensagemNaoEncontrado);
         }
 
         var duracaoMinutos = DuracaoConsulta.Ler(await _db.ConfiguracaoSistema.AsNoTracking()
@@ -102,11 +103,19 @@ public sealed class VeterinariosService : IVeterinariosService
             _relogio.GetUtcNow().UtcDateTime,
             fuso);
 
-        return new DisponibilidadeVeterinario
+        return new DisponibilidadeDto
         {
             VeterinarioId = veterinarioId,
             DuracaoConsultaMinutos = duracaoMinutos,
-            Dias = dias,
+            Dias = dias
+                .Select(dia => new DiaDisponivelDto
+                {
+                    Data = dia.Data,
+                    HorariosLivres = dia.HorariosLivres
+                        .Select(hora => hora.ToString(FormatoHora, CultureInfo.InvariantCulture))
+                        .ToList()
+                })
+                .ToList()
         };
     }
 

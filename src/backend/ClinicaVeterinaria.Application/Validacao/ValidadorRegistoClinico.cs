@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-using ClinicaVeterinaria.Application.Models.RegistosClinicos;
+using ClinicaVeterinaria.Application.DTOs.RegistosClinicos;
 
 namespace ClinicaVeterinaria.Application.Validacao;
 
@@ -27,8 +27,8 @@ public static class ValidadorRegistoClinico
     public static IEnumerable<ValidationResult> ValidarElementoClinico(
         string? notasClinicas,
         string? diagnostico,
-        IReadOnlyList<int?>? tratamentos,
-        IReadOnlyList<int?>? prescricoes)
+        IReadOnlyList<CreateTratamentoDto>? tratamentos,
+        IReadOnlyList<CreatePrescricaoDto>? prescricoes)
     {
         var temElemento = !string.IsNullOrWhiteSpace(notasClinicas)
             || !string.IsNullOrWhiteSpace(diagnostico)
@@ -42,21 +42,21 @@ public static class ValidadorRegistoClinico
             yield return new ValidationResult(
                 MensagemSemElementoClinico,
                 [
-                    nameof(AlteracaoRegistoClinico.NotasClinicas),
-                    nameof(AlteracaoRegistoClinico.Diagnostico),
-                    nameof(AlteracaoRegistoClinico.Tratamentos),
-                    nameof(AlteracaoRegistoClinico.Prescricoes)
+                    nameof(UpdateRegistoClinicoDto.NotasClinicas),
+                    nameof(UpdateRegistoClinicoDto.Diagnostico),
+                    nameof(UpdateRegistoClinicoDto.Tratamentos),
+                    nameof(UpdateRegistoClinicoDto.Prescricoes)
                 ]);
         }
 
-        if (TemIdRepetido(tratamentos))
+        if (TemIdRepetido(tratamentos?.Select(t => t.Id)))
         {
-            yield return new ValidationResult(MensagemTratamentoRepetido, [nameof(AlteracaoRegistoClinico.Tratamentos)]);
+            yield return new ValidationResult(MensagemTratamentoRepetido, [nameof(UpdateRegistoClinicoDto.Tratamentos)]);
         }
 
-        if (TemIdRepetido(prescricoes))
+        if (TemIdRepetido(prescricoes?.Select(p => p.Id)))
         {
-            yield return new ValidationResult(MensagemPrescricaoRepetida, [nameof(AlteracaoRegistoClinico.Prescricoes)]);
+            yield return new ValidationResult(MensagemPrescricaoRepetida, [nameof(UpdateRegistoClinicoDto.Prescricoes)]);
         }
     }
 
@@ -64,7 +64,7 @@ public static class ValidadorRegistoClinico
     /// Todas as mensagens de erro do pedido (campos, listas e elemento clínico); vazia se o pedido
     /// é válido. Usada pelo serviço, que também pode ser chamado sem passar pelo ASP.NET Core.
     /// </summary>
-    public static IReadOnlyList<string> ObterErros(AlteracaoRegistoClinico pedido)
+    public static IReadOnlyList<string> ObterErros(UpdateRegistoClinicoDto pedido)
     {
         ArgumentNullException.ThrowIfNull(pedido);
 

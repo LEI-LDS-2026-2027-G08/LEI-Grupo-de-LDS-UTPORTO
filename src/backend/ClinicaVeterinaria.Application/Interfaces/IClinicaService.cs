@@ -1,12 +1,12 @@
-using ClinicaVeterinaria.Application.Models.Clinica;
+using ClinicaVeterinaria.Application.DTOs.Clinica;
 
 namespace ClinicaVeterinaria.Application.Interfaces;
 
 public interface IClinicaService
 {
     /// <summary>EP-009 — dados gerais, duração das consultas e horário de funcionamento.</summary>
-    Task<DadosClinica> ObterAsync();
+    Task<ClinicaDto> ObterAsync();
 
     /// <summary>EP-010 — grava tudo numa única transação; o horário enviado substitui o anterior.</summary>
-    Task<DadosClinica> AtualizarAsync(AlteracaoClinica pedido);
+    Task<ClinicaDto> AtualizarAsync(UpdateClinicaDto pedido);
 }

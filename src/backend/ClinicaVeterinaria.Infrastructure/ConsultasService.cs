@@ -1,9 +1,9 @@
 using System.ComponentModel.DataAnnotations;
 using ClinicaVeterinaria.Application.Agenda;
+using ClinicaVeterinaria.Application.DTOs.Comum;
+using ClinicaVeterinaria.Application.DTOs.Consultas;
 using ClinicaVeterinaria.Application.Exceptions;
 using ClinicaVeterinaria.Application.Interfaces;
-using ClinicaVeterinaria.Application.Models.Comum;
-using ClinicaVeterinaria.Application.Models.Consultas;
 using ClinicaVeterinaria.Application.Seguranca;
 using ClinicaVeterinaria.Application.Validacao;
 using ClinicaVeterinaria.Domain.Entities;
@@ -55,8 +55,8 @@ public sealed class ConsultasService : IConsultasService
         _relogio = relogio;
     }
 
-    public async Task<PaginaResultados<ResumoConsulta>> ObterConsultasAsync(
-        PesquisaConsultas filtro,
+    public async Task<PagedResultDto<ConsultaListItemDto>> ObterConsultasAsync(
+        ConsultaFiltroQuery filtro,
         AcessoConsultas acesso)
     {
         ArgumentNullException.ThrowIfNull(filtro);
@@ -109,7 +109,7 @@ public sealed class ConsultasService : IConsultasService
         // Em long, como em EP-004: uma página muito alta não pode dar um salto negativo.
         var salto = (long)(filtro.Pagina - 1) * filtro.Tamanho;
 
-        List<ResumoConsulta> itens = [];
+        List<ConsultaListItemDto> itens = [];
 
         if (salto < total)
         {
@@ -121,12 +121,12 @@ public sealed class ConsultasService : IConsultasService
             itens = linhas.Select(ParaItem).ToList();
         }
 
-        return new PaginaResultados<ResumoConsulta>
+        return new PagedResultDto<ConsultaListItemDto>
         {
             Itens = itens,
             Pagina = filtro.Pagina,
             Tamanho = filtro.Tamanho,
-            Total = total,
+            Total = total
         };
     }
 
@@ -136,7 +136,7 @@ public sealed class ConsultasService : IConsultasService
 
         var linha = await ComDetalhes(_db.Marcacoes.AsNoTracking().Where(m => m.Id == id))
             .FirstOrDefaultAsync()
-            ?? throw new NaoEncontradoException(MensagemNaoEncontrada);
+            ?? throw new KeyNotFoundException(MensagemNaoEncontrada);
 
         if (acesso.VeterinarioId is int veterinarioId && linha.VeterinarioId != veterinarioId)
         {
@@ -151,33 +151,32 @@ public sealed class ConsultasService : IConsultasService
                 select new { i.Id, i.Descricao, Autor = f.Nome, i.DataRegisto })
             .ToListAsync();
 
-        var consulta = new DetalheConsulta
+        var consulta = new ConsultaDto
         {
             Id = linha.Id,
             DataHora = Utc(linha.DataHoraInicio),
             DuracaoMinutos = linha.DuracaoMinutos,
             Estado = linha.Estado,
             Motivo = linha.Motivo,
-            Observacao = linha.Observacao,
             Animal = Animal(linha),
             Cliente = Cliente(linha),
             Veterinario = Veterinario(linha),
             ChegadaEm = Utc(linha.DataHoraChegada),
             NotasPreparacao = notas
-                .Select(n => new NotaPreparacao
+                .Select(n => new NotaPreparacaoDto
                 {
                     Id = n.Id,
                     Texto = n.Descricao,
                     Autor = n.Autor,
-                    CriadaEm = Utc(n.DataRegisto),
+                    CriadaEm = Utc(n.DataRegisto)
                 })
-                .ToList(),
+                .ToList()
         };
 
         return new ConsultaComVersao(consulta, VersaoMarcacao.ParaETag(linha.RowVersion));
     }
 
-    public async Task<ConsultaComVersao> CriarConsultaAsync(NovaConsulta pedido, int criadaPorId)
+    public async Task<ConsultaComVersao> CriarConsultaAsync(CreateConsultaDto pedido, int criadaPorId)
     {
         ArgumentNullException.ThrowIfNull(pedido);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(criadaPorId);
@@ -194,12 +193,12 @@ public sealed class ConsultasService : IConsultasService
         // Estritamente futura: a hora atual já não serve (UT-F003-020, UT-F003-021).
         if (inicioUtc <= agoraUtc)
         {
-            throw new ValidacaoException(MensagemDataNaoFutura);
+            throw new ArgumentException(MensagemDataNaoFutura);
         }
 
         if (!await _db.Pacientes.AsNoTracking().AnyAsync(p => p.Id == animalId))
         {
-            throw new NaoEncontradoException(MensagemAnimalNaoEncontrado);
+            throw new KeyNotFoundException(MensagemAnimalNaoEncontrado);
         }
 
         // Mesma regra de EP-021 e EP-022: conta ativa, perfil Veterinário e registo de funcionário.
@@ -214,7 +213,7 @@ public sealed class ConsultasService : IConsultasService
 
         if (!veterinarioAtivo)
         {
-            throw new NaoEncontradoException(MensagemVeterinarioNaoEncontrado);
+            throw new KeyNotFoundException(MensagemVeterinarioNaoEncontrado);
         }
 
         var duracaoMinutos = DuracaoConsulta.Ler(await _db.ConfiguracaoSistema.AsNoTracking()
@@ -267,7 +266,7 @@ public sealed class ConsultasService : IConsultasService
             Motivo = string.IsNullOrWhiteSpace(pedido.Motivo) ? null : pedido.Motivo.Trim(),
             Estado = EstadosConsulta.Pendente,
             CriadaPorId = criadaPorId,
-            DataCriacao = ParaUtcAoSegundo(agoraUtc),
+            DataCriacao = ParaUtcAoSegundo(agoraUtc)
         };
 
         _db.Marcacoes.Add(marcacao);
@@ -284,7 +283,7 @@ public sealed class ConsultasService : IConsultasService
 
     public async Task<ConsultaComVersao> AtualizarConsultaAsync(
     int id,
-    AlteracaoConsulta pedido,
+    UpdateConsultaDto pedido,
     string? ifMatch)
     {
         ArgumentNullException.ThrowIfNull(pedido);
@@ -297,12 +296,12 @@ public sealed class ConsultasService : IConsultasService
 
         if (inicioUtc <= agoraUtc)
         {
-            throw new ValidacaoException(MensagemDataNaoFutura);
+            throw new ArgumentException(MensagemDataNaoFutura);
         }
 
         var marcacao = await _db.Marcacoes
             .FirstOrDefaultAsync(m => m.Id == id)
-            ?? throw new NaoEncontradoException(MensagemNaoEncontrada);
+            ?? throw new KeyNotFoundException(MensagemNaoEncontrada);
 
         // If-Match é opcional. Quando vem indicado, tem de corresponder
         // fortemente à RowVersion atual.
@@ -335,7 +334,7 @@ public sealed class ConsultasService : IConsultasService
 
         if (!veterinarioAtivo)
         {
-            throw new NaoEncontradoException(MensagemVeterinarioNaoEncontrado);
+            throw new KeyNotFoundException(MensagemVeterinarioNaoEncontrado);
         }
 
         var horario = await _db.HorariosFuncionamento.AsNoTracking()
@@ -425,7 +424,7 @@ public sealed class ConsultasService : IConsultasService
 
     public async Task<string> AtualizarEstadoAsync(
         int id,
-        AlteracaoEstadoConsulta pedido,
+        UpdateEstadoConsultaDto pedido,
         string? ifMatch)
     {
         ArgumentNullException.ThrowIfNull(pedido);
@@ -437,7 +436,7 @@ public sealed class ConsultasService : IConsultasService
 
         var marcacao = await _db.Marcacoes
             .FirstOrDefaultAsync(m => m.Id == id)
-            ?? throw new NaoEncontradoException(MensagemNaoEncontrada);
+            ?? throw new KeyNotFoundException(MensagemNaoEncontrada);
 
         if (!VersaoMarcacao.CorrespondeIfMatch(
                 marcacao.RowVersion,
@@ -452,7 +451,6 @@ public sealed class ConsultasService : IConsultasService
             novoEstado);
 
         marcacao.Estado = novoEstado;
-        marcacao.Observacao = string.IsNullOrWhiteSpace(pedido.Observacao) ? null : pedido.Observacao.Trim();
         marcacao.DataUltimaAlteracao =
             ParaUtcAoSegundo(_relogio.GetUtcNow().UtcDateTime);
 
@@ -468,6 +466,9 @@ public sealed class ConsultasService : IConsultasService
         }
 
         return VersaoMarcacao.ParaETag(marcacao.RowVersion);
+
+        // pedido.Observacao faz parte do contrato de EP-027,
+        // mas o Modelo de Dados atual não tem campo onde a persistir.
     }
 
     /// <summary>
@@ -488,7 +489,6 @@ public sealed class ConsultasService : IConsultasService
             DuracaoMinutos = m.DuracaoMinutos,
             Estado = m.Estado,
             Motivo = m.Motivo,
-            Observacao = m.Observacao,
             DataHoraChegada = m.DataHoraChegada,
             RowVersion = m.RowVersion,
             AnimalId = p.Id,
@@ -497,7 +497,7 @@ public sealed class ConsultasService : IConsultasService
             ClienteId = c.Id,
             ClienteNome = c.Nome,
             VeterinarioId = m.VeterinarioId,
-            VeterinarioNome = f.Nome,
+            VeterinarioNome = f.Nome
         };
 
     private static void Validar(object pedido)
@@ -506,7 +506,7 @@ public sealed class ConsultasService : IConsultasService
 
         if (!Validator.TryValidateObject(pedido, new ValidationContext(pedido), erros, validateAllProperties: true))
         {
-            throw new ValidacaoException(string.Join(" ", erros.Select(e => e.ErrorMessage)));
+            throw new ArgumentException(string.Join(" ", erros.Select(e => e.ErrorMessage)));
         }
     }
 
@@ -517,13 +517,13 @@ public sealed class ConsultasService : IConsultasService
         var utc = valor.Kind switch
         {
             DateTimeKind.Local => valor.ToUniversalTime(),
-            _ => DateTime.SpecifyKind(valor, DateTimeKind.Utc),
+            _ => DateTime.SpecifyKind(valor, DateTimeKind.Utc)
         };
 
         return new DateTime(utc.Ticks - (utc.Ticks % TimeSpan.TicksPerSecond), DateTimeKind.Utc);
     }
 
-    private static ResumoConsulta ParaItem(LinhaMarcacao linha) => new()
+    private static ConsultaListItemDto ParaItem(LinhaMarcacao linha) => new()
     {
         Id = linha.Id,
         DataHora = Utc(linha.DataHoraInicio),
@@ -533,17 +533,17 @@ public sealed class ConsultasService : IConsultasService
         Animal = Animal(linha),
         Cliente = Cliente(linha),
         Veterinario = Veterinario(linha),
-        ChegadaEm = Utc(linha.DataHoraChegada),
+        ChegadaEm = Utc(linha.DataHoraChegada)
     };
 
-    private static ReferenciaAnimal Animal(LinhaMarcacao linha) =>
+    private static AnimalRefDto Animal(LinhaMarcacao linha) =>
         new() { Id = linha.AnimalId, Nome = linha.AnimalNome, Especie = linha.Especie };
 
     // O telefone do proprietário só é devolvido na ficha do animal (EP-016).
-    private static ReferenciaCliente Cliente(LinhaMarcacao linha) =>
+    private static ClienteRefDto Cliente(LinhaMarcacao linha) =>
         new() { Id = linha.ClienteId, Nome = linha.ClienteNome };
 
-    private static ReferenciaVeterinario Veterinario(LinhaMarcacao linha) =>
+    private static VeterinarioRefDto Veterinario(LinhaMarcacao linha) =>
         new() { Id = linha.VeterinarioId, Nome = linha.VeterinarioNome };
 
     // As colunas datetime2 guardam UTC (Modelo de Dados, D15), mas são lidas sem indicação de fuso.
@@ -559,36 +559,20 @@ public sealed class ConsultasService : IConsultasService
     private sealed class LinhaMarcacao
     {
         public int Id { get; set; }
-
         public DateTime DataHoraInicio { get; set; }
-
         public short DuracaoMinutos { get; set; }
-
         public string Estado { get; set; } = string.Empty;
-
         public string? Motivo { get; set; }
-
-        public string? Observacao { get; set; }
-
         public DateTime? DataHoraChegada { get; set; }
-
         public byte[] RowVersion { get; set; } = [];
-
         public int AnimalId { get; set; }
-
         public string AnimalNome { get; set; } = string.Empty;
-
         public string Especie { get; set; } = string.Empty;
-
         public int ClienteId { get; set; }
-
         public string ClienteNome { get; set; } = string.Empty;
-
         public int VeterinarioId { get; set; }
-
         public string VeterinarioNome { get; set; } = string.Empty;
     }
-
     /// <summary>EP-028 — marcação que não está Confirmada (422).</summary>
     public const string MensagemChegadaNaoConfirmada = "Só é possível registar a chegada numa marcação Confirmada.";
 
@@ -606,7 +590,7 @@ public sealed class ConsultasService : IConsultasService
     public async Task<ChegadaComVersao> RegistarChegadaAsync(int id, string? ifMatch)
     {
         var marcacao = await _db.Marcacoes.FirstOrDefaultAsync(m => m.Id == id)
-            ?? throw new NaoEncontradoException(MensagemNaoEncontrada);
+            ?? throw new KeyNotFoundException(MensagemNaoEncontrada);
 
         if (!VersaoMarcacao.CorrespondeIfMatch(marcacao.RowVersion, ifMatch))
         {
@@ -643,13 +627,13 @@ public sealed class ConsultasService : IConsultasService
         }
 
         return new ChegadaComVersao(
-            new ChegadaRegistada { Id = marcacao.Id, ChegadaEm = agora },
+            new ChegadaDto { Id = marcacao.Id, ChegadaEm = agora },
             VersaoMarcacao.ParaETag(marcacao.RowVersion));
     }
 
-    public async Task<NotaPreparacao> CriarNotaPreparacaoAsync(
+    public async Task<NotaPreparacaoDto> CriarNotaPreparacaoAsync(
         int id,
-        NovaNotaPreparacao pedido,
+        CreateNotaPreparacaoDto pedido,
         int auxiliarId)
     {
         ArgumentNullException.ThrowIfNull(pedido);
@@ -677,7 +661,7 @@ public sealed class ConsultasService : IConsultasService
             .Where(m => m.Id == id)
             .Select(m => m.Estado)
             .FirstOrDefaultAsync()
-            ?? throw new NaoEncontradoException(MensagemNaoEncontrada);
+            ?? throw new KeyNotFoundException(MensagemNaoEncontrada);
 
         // Só Cancelada impede o registo; Realizada é aceite.
         if (estado == EstadosConsulta.Cancelada)
@@ -692,19 +676,19 @@ public sealed class ConsultasService : IConsultasService
             MarcacaoId = id,
             AuxiliarId = auxiliarId,
             Descricao = pedido.Texto!.Trim(),
-            DataRegisto = agora,
+            DataRegisto = agora
         };
 
         _db.InformacoesApoio.Add(nota);
         await _db.SaveChangesAsync();
 
-        return new NotaPreparacao
+        return new NotaPreparacaoDto
         {
             Id = nota.Id,
             ConsultaId = id,
             Texto = nota.Descricao,
             Autor = auxiliar.Nome,
-            CriadaEm = agora,
+            CriadaEm = agora
         };
     }
 }

@@ -1,6 +1,5 @@
-using ClinicaVeterinaria.Api.DTOs.Comum;
-using ClinicaVeterinaria.Api.DTOs.Veterinarios;
-using ClinicaVeterinaria.Api.Mapeamento;
+using ClinicaVeterinaria.Application.DTOs.Comum;
+using ClinicaVeterinaria.Application.DTOs.Veterinarios;
 using ClinicaVeterinaria.Application.Interfaces;
 using ClinicaVeterinaria.Application.Seguranca;
 using Microsoft.AspNetCore.Authorization;
@@ -32,8 +31,7 @@ public sealed class VeterinariosController : ControllerBase
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<IReadOnlyList<VeterinarioRefDto>>> Listar()
     {
-        var itens = await _veterinariosService.ListarAsync();
-        return Ok(itens.Select(item => item.ParaDto()).ToArray());
+        return Ok(await _veterinariosService.ListarAsync());
     }
 
     /// <summary>EP-022 — Consultar disponibilidade de um veterinário (Rececionista).</summary>
@@ -55,7 +53,6 @@ public sealed class VeterinariosController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<DisponibilidadeDto>> ObterDisponibilidade(int id, [FromQuery] DisponibilidadeQuery query)
     {
-        var resultado = await _veterinariosService.ObterDisponibilidadeAsync(id, query.ParaModelo());
-        return Ok(resultado.ParaDto());
+        return Ok(await _veterinariosService.ObterDisponibilidadeAsync(id, query));
     }
 }

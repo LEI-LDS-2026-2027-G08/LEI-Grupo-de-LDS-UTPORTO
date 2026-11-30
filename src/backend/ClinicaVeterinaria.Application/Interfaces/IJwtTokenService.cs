@@ -1,4 +1,4 @@
-using ClinicaVeterinaria.Application.Models.Auth;
+using ClinicaVeterinaria.Application.DTOs.Auth;
 
 namespace ClinicaVeterinaria.Application.Interfaces;
 
@@ -8,5 +8,5 @@ namespace ClinicaVeterinaria.Application.Interfaces;
 /// </summary>
 public interface IJwtTokenService
 {
-    TokenEmitido GerarToken(UtilizadorAutenticado utilizador);
+    TokenEmitido GerarToken(UtilizadorAutenticadoDto utilizador);
 }

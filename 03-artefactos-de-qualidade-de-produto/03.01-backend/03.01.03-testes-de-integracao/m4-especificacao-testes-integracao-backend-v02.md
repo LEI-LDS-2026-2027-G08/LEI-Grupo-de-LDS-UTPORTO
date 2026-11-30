@@ -10,12 +10,10 @@
 | Referências do R01 | `m4-especificacao-requisitos-v03.md`; `m4-documentacao-api-v04.md` |
 | Milestone | m4 |
 | Alteração desta versão | R01 — leitura clínica do Auxiliar Veterinário |
-| Estado | Para revisão e auditoria. Decisão funcional sobre a leitura do Auxiliar registada na [m4-s07-20261122-sprint-review-ata-v01.pdf](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/blob/bf68c704f2823c520e5ef030431e97c9842f0138/01-artefactos-de-gestao/01.03-reunioes-de-grupo/m4-s07-20261122-sprint-review-ata-v01.pdf), deliberação 5. |
-| Processo desta versão | Tarefa documental, autoria, Sprint, Executor, Revisor e Auditor por atribuir. Decisão funcional registada na deliberação 5 da ata do Sprint Review S07; ver a Especificação de Requisitos v03. |
-| Sprint | Por planear |
-| Executor | Por designar |
-| Revisor | Por designar |
-| Auditor | Por designar |
+| Sprint | — |
+| Executor | — |
+| Revisor | — |
+| Auditor | — |
 | Pasta     | `/projeto/03-artefactos-de-qualidade-de-produto/03.01-backend/03.01.03-testes-de-integracao` |
 
 ## Histórico de versões
@@ -23,7 +21,7 @@
 | Versão | Data       | Autor                            | Descrição                                                                                                                                                               |
 | ------ | ---------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | v01    | 2026-10-24 | Gonçalo Dinis Magalhães Teixeira | Versão inicial da Especificação dos Testes de Integração do Backend, alinhada com a Declaração de Âmbito v05, Documentação da API v02 e Plano de Testes do Backend v02. |
-| v02 | 2026-11-23 | Por atribuir | Concretiza a leitura do Auxiliar Veterinário: tratamentos e prescrições, sem notas clínicas nem diagnóstico no detalhe e no histórico. Mantém os restantes comportamentos. |
+| v02 | 2026-11-23 | — | Concretiza a leitura do Auxiliar Veterinário: tratamentos e prescrições, sem notas clínicas nem diagnóstico no detalhe e no histórico. Mantém os restantes comportamentos. |
 
 ---
 

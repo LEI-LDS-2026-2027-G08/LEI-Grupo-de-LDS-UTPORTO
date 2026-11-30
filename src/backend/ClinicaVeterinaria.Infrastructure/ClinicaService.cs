@@ -1,6 +1,6 @@
 using System.Globalization;
+using ClinicaVeterinaria.Application.DTOs.Clinica;
 using ClinicaVeterinaria.Application.Interfaces;
-using ClinicaVeterinaria.Application.Models.Clinica;
 using ClinicaVeterinaria.Application.Validacao;
 using ClinicaVeterinaria.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
@@ -27,7 +27,7 @@ public sealed class ClinicaService : IClinicaService
         _relogio = relogio;
     }
 
-    public async Task<DadosClinica> ObterAsync()
+    public async Task<ClinicaDto> ObterAsync()
     {
         var clinica = await _db.Clinica.AsNoTracking().FirstOrDefaultAsync(c => c.Id == IdClinica)
             ?? new Clinica { Id = IdClinica };
@@ -44,10 +44,10 @@ public sealed class ClinicaService : IClinicaService
             .Select(h => new PeriodoValidado(h.DiaSemana, h.HoraAbertura, h.HoraFecho))
             .ToListAsync();
 
-        return CriarModelo(clinica, LerDuracao(duracao), horario);
+        return CriarDto(clinica, LerDuracao(duracao), horario);
     }
 
-    public async Task<DadosClinica> AtualizarAsync(AlteracaoClinica pedido)
+    public async Task<ClinicaDto> AtualizarAsync(UpdateClinicaDto pedido)
     {
         ArgumentNullException.ThrowIfNull(pedido);
 
@@ -87,16 +87,16 @@ public sealed class ClinicaService : IClinicaService
             DiaSemana = p.DiaSemana,
             HoraAbertura = p.Abertura,
             HoraFecho = p.Fecho,
-            Ativo = true,
+            Ativo = true
         }));
 
         // Um único SaveChanges: dados, configuração e horário na mesma transação.
         await _db.SaveChangesAsync();
 
-        return CriarModelo(clinica, pedido.DuracaoConsultaMinutos, horario);
+        return CriarDto(clinica, pedido.DuracaoConsultaMinutos, horario);
     }
 
-    private static DadosClinica CriarModelo(Clinica clinica, int duracaoConsultaMinutos, IReadOnlyList<PeriodoValidado> horario) =>
+    private static ClinicaDto CriarDto(Clinica clinica, int duracaoConsultaMinutos, IReadOnlyList<PeriodoValidado> horario) =>
         new()
         {
             Nome = clinica.Nome,
@@ -106,13 +106,13 @@ public sealed class ClinicaService : IClinicaService
             Email = clinica.Email,
             DuracaoConsultaMinutos = duracaoConsultaMinutos,
             HorarioFuncionamento = horario
-                .Select(p => new PeriodoHorario
+                .Select(p => new PeriodoHorarioDto
                 {
                     DiaSemana = ValidadorHorario.NomeDia(p.DiaSemana),
                     Abertura = ValidadorHorario.FormatarHora(p.Abertura),
-                    Fecho = ValidadorHorario.FormatarHora(p.Fecho),
+                    Fecho = ValidadorHorario.FormatarHora(p.Fecho)
                 })
-                .ToList(),
+                .ToList()
         };
 
     private static int LerDuracao(string? valor) =>

@@ -5,13 +5,8 @@
 **Milestone:** m4  
 **Versão:** v03  
 **Alteração desta versão:** R01 — leitura clínica do Auxiliar Veterinário.
-**Estado:** Para revisão e auditoria. Decisão funcional sobre a leitura do Auxiliar registada na [m4-s07-20261122-sprint-review-ata-v01.pdf](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/blob/bf68c704f2823c520e5ef030431e97c9842f0138/01-artefactos-de-gestao/01.03-reunioes-de-grupo/m4-s07-20261122-sprint-review-ata-v01.pdf), deliberação 5.
-**Processo desta versão:** Tarefa documental, autoria, Sprint, Executor, Revisor e Auditor por atribuir. Decisão funcional registada na deliberação 5 da ata do Sprint Review S07; ver a Especificação de Requisitos v03.
+**Estado:** Para revisão
 **Referências do R01:** `m4-especificacoes-casos-uso-v03.md`; `m4-documentacao-api-v04.md`
-
-**Referência R01:** identificação de trabalho desta concretização proposta do RF036, associada à correção da I125 (#39), defeito #281. Não corresponde a uma deliberação ou a uma Issue documental.
-
-**Decisão e enquadramento:** a [m4-s07-20261122-sprint-review-ata-v01.pdf](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/blob/bf68c704f2823c520e5ef030431e97c9842f0138/01-artefactos-de-gestao/01.03-reunioes-de-grupo/m4-s07-20261122-sprint-review-ata-v01.pdf), deliberação 5 decide, no âmbito do RF036, retirar as notas clínicas e o diagnóstico das respostas de EP-033 e EP-034 ao Auxiliar, mantendo os restantes elementos autorizados e a resposta completa do Veterinário. A implementação e verificação pertencem à I125, com continuidade no Sprint 08 conforme a deliberação 6. A revisão e a auditoria da versão documental continuam pendentes.
 
 ---
 
@@ -530,7 +525,7 @@ Ao consultar um paciente, o Veterinário consegue visualizar os registos clínic
 O sistema web deve permitir ao Auxiliar Veterinário consultar os tratamentos e as prescrições necessários à preparação e acompanhamento das consultas, sem acesso às notas clínicas e ao diagnóstico, e sem possibilidade de criar ou alterar informação clínica.
 
 **Critério de aceitação:**  
-No detalhe do registo e no histórico do paciente, o Auxiliar Veterinário não recebe nem visualiza notas clínicas ou diagnóstico. O detalhe apresenta tratamentos, prescrições e dados de identificação e contexto; o histórico apresenta a identificação do registo, a data, o Veterinário e as contagens de tratamentos e prescrições, permitindo abrir o detalhe. Não dispõe de ações para criar ou alterar informação clínica. A regra é igual com ou sem autorização para registar informação não clínica de apoio. A restrição aplica-se à informação enviada pelo sistema, além da sua apresentação no ecrã.
+No detalhe do registo e no histórico do paciente, as respostas da API ao Auxiliar Veterinário não incluem as propriedades `notasClinicas` e `diagnostico`. O detalhe apresenta tratamentos, prescrições e dados de identificação e contexto; o histórico apresenta os dados de identificação, data, Veterinário e contagens, permitindo abrir o detalhe. A interface não mostra notas clínicas, diagnóstico ou ações de criação e alteração clínica. A regra é igual com ou sem `PodeRegistarApoio`, que apenas autoriza o registo de informação não clínica de apoio.
 
 ---
 

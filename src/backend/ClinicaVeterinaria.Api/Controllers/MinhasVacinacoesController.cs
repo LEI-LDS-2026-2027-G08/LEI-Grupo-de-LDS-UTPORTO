@@ -1,6 +1,5 @@
-using ClinicaVeterinaria.Api.DTOs.Vacinacoes;
-using ClinicaVeterinaria.Api.Mapeamento;
 using ClinicaVeterinaria.Api.Seguranca;
+using ClinicaVeterinaria.Application.DTOs.Vacinacoes;
 using ClinicaVeterinaria.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -39,7 +38,6 @@ public sealed class MinhasVacinacoesController : ClienteAutenticadoControllerBas
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<MeuBoletimDto>> ObterBoletim(int id)
     {
-        var resultado = await _vacinacoesService.ObterBoletimDoClienteAsync(ClienteIdAutenticado, id);
-        return Ok(resultado.ParaDto());
+        return Ok(await _vacinacoesService.ObterBoletimDoClienteAsync(ClienteIdAutenticado, id));
     }
 }

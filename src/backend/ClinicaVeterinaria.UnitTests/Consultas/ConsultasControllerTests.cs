@@ -1,12 +1,10 @@
 using System.Reflection;
 using System.Security.Claims;
 using ClinicaVeterinaria.Api.Controllers;
-using ClinicaVeterinaria.Api.DTOs.Comum;
-using ClinicaVeterinaria.Api.DTOs.Consultas;
+using ClinicaVeterinaria.Application.DTOs.Comum;
+using ClinicaVeterinaria.Application.DTOs.Consultas;
 using ClinicaVeterinaria.Application.Exceptions;
 using ClinicaVeterinaria.Application.Interfaces;
-using ClinicaVeterinaria.Application.Models.Comum;
-using ClinicaVeterinaria.Application.Models.Consultas;
 using ClinicaVeterinaria.Application.Seguranca;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -110,7 +108,7 @@ public class ConsultasControllerTests
                 10,
                 0,
                 0,
-                DateTimeKind.Utc),
+                DateTimeKind.Utc)
         };
 
         var resposta =
@@ -128,15 +126,15 @@ public class ConsultasControllerTests
             41,
             criada.RouteValues!["id"]);
 
-        Assert.Equivalent(
+        Assert.Same(
             servico.Consulta,
-            Assert.IsType<ConsultaDto>(criada.Value), strict: true);
+            criada.Value);
 
         Assert.Equal(
             "\"AAAAAAAAB9E=\"",
             controlador.Response.Headers.ETag.ToString());
 
-        Assert.Equivalent(
+        Assert.Same(
             pedido,
             servico.UltimoPedido);
 
@@ -156,7 +154,7 @@ public class ConsultasControllerTests
                 {
                     new Claim(
                         ClaimsClinica.Perfil,
-                        Perfis.Rececionista),
+                        Perfis.Rececionista)
                 },
                 authenticationType: "Bearer",
                 nameType: ClaimsClinica.UtilizadorId,
@@ -218,7 +216,7 @@ public class ConsultasControllerTests
                 0,
                 0,
                 DateTimeKind.Utc),
-            Motivo = "Consulta reagendada",
+            Motivo = "Consulta reagendada"
         };
 
         const string ifMatch =
@@ -234,15 +232,15 @@ public class ConsultasControllerTests
             Assert.IsType<OkObjectResult>(
                 resposta.Result);
 
-        Assert.Equivalent(
+        Assert.Same(
             servico.Consulta,
-            Assert.IsType<ConsultaDto>(ok.Value), strict: true);
+            ok.Value);
 
         Assert.Equal(
             41,
             servico.UltimoId);
 
-        Assert.Equivalent(
+        Assert.Same(
             pedido,
             servico.UltimoUpdateConsulta);
 
@@ -292,7 +290,7 @@ public class ConsultasControllerTests
 
         var pedido = new UpdateEstadoConsultaDto
         {
-            Estado = "Confirmada",
+            Estado = "Confirmada"
         };
 
         const string ifMatch =
@@ -314,7 +312,7 @@ public class ConsultasControllerTests
             41,
             servico.UltimoId);
 
-        Assert.Equivalent(
+        Assert.Same(
             pedido,
             servico.UltimoUpdateEstado);
 
@@ -364,7 +362,7 @@ public class ConsultasControllerTests
 
         var filtro = new ConsultaFiltroQuery
         {
-            VeterinarioId = 5,
+            VeterinarioId = 5
         };
 
         var resposta =
@@ -373,7 +371,7 @@ public class ConsultasControllerTests
         Assert.IsType<OkObjectResult>(
             resposta.Result);
 
-        Assert.Equivalent(
+        Assert.Same(
             filtro,
             servico.UltimoFiltro);
 
@@ -400,9 +398,9 @@ public class ConsultasControllerTests
             Assert.IsType<OkObjectResult>(
                 resposta.Result);
 
-        Assert.Equivalent(
+        Assert.Same(
             servico.Consulta,
-            Assert.IsType<ConsultaDto>(ok.Value), strict: true);
+            ok.Value);
 
         Assert.Equal(
             "\"AAAAAAAAB9E=\"",
@@ -443,20 +441,20 @@ public class ConsultasControllerTests
                 HttpContext = new DefaultHttpContext
                 {
                     User = utilizador
-                },
-            },
+                }
+            }
         };
 
     private sealed class ConsultasServiceDeTeste
         : IConsultasService
     {
-        public DetalheConsulta Consulta { get; } =
+        public ConsultaDto Consulta { get; } =
             new()
             {
-                Id = 41,
+                Id = 41
             };
 
-        public PesquisaConsultas? UltimoFiltro
+        public ConsultaFiltroQuery? UltimoFiltro
         {
             get;
             private set;
@@ -474,7 +472,7 @@ public class ConsultasControllerTests
             private set;
         }
 
-        public NovaConsulta? UltimoPedido
+        public CreateConsultaDto? UltimoPedido
         {
             get;
             private set;
@@ -486,13 +484,13 @@ public class ConsultasControllerTests
             private set;
         }
 
-        public AlteracaoConsulta? UltimoUpdateConsulta
+        public UpdateConsultaDto? UltimoUpdateConsulta
         {
             get;
             private set;
         }
 
-        public AlteracaoEstadoConsulta? UltimoUpdateEstado
+        public UpdateEstadoConsultaDto? UltimoUpdateEstado
         {
             get;
             private set;
@@ -504,19 +502,19 @@ public class ConsultasControllerTests
             private set;
         }
 
-        public Task<PaginaResultados<ResumoConsulta>>
+        public Task<PagedResultDto<ConsultaListItemDto>>
             ObterConsultasAsync(
-                PesquisaConsultas filtro,
+                ConsultaFiltroQuery filtro,
                 AcessoConsultas acesso)
         {
             UltimoFiltro = filtro;
             UltimoAcesso = acesso;
 
             return Task.FromResult(
-                new PaginaResultados<ResumoConsulta>
+                new PagedResultDto<ConsultaListItemDto>
                 {
                     Pagina = 1,
-                    Tamanho = 20,
+                    Tamanho = 20
                 });
         }
 
@@ -536,7 +534,7 @@ public class ConsultasControllerTests
 
         public Task<ConsultaComVersao>
             CriarConsultaAsync(
-                NovaConsulta pedido,
+                CreateConsultaDto pedido,
                 int criadaPorId)
         {
             UltimoPedido = pedido;
@@ -551,7 +549,7 @@ public class ConsultasControllerTests
         public Task<ConsultaComVersao>
             AtualizarConsultaAsync(
                 int id,
-                AlteracaoConsulta pedido,
+                UpdateConsultaDto pedido,
                 string? ifMatch)
         {
             UltimoId = id;
@@ -566,7 +564,7 @@ public class ConsultasControllerTests
 
         public Task<string> AtualizarEstadoAsync(
             int id,
-            AlteracaoEstadoConsulta pedido,
+            UpdateEstadoConsultaDto pedido,
             string? ifMatch)
         {
             UltimoId = id;
@@ -582,23 +580,23 @@ public class ConsultasControllerTests
             UltimoIfMatch = ifMatch;
 
             return Task.FromResult(new ChegadaComVersao(
-                new ChegadaRegistada { Id = id, ChegadaEm = DateTime.UnixEpoch },
+                new ChegadaDto { Id = id, ChegadaEm = DateTime.UnixEpoch },
                 "\"AAAAAAAAB9E=\""));
         }
 
-        public Task<NotaPreparacao> CriarNotaPreparacaoAsync(
+        public Task<NotaPreparacaoDto> CriarNotaPreparacaoAsync(
             int id,
-            NovaNotaPreparacao pedido,
+            CreateNotaPreparacaoDto pedido,
             int auxiliarId)
         {
             UltimoId = id;
 
-            return Task.FromResult(new NotaPreparacao
+            return Task.FromResult(new NotaPreparacaoDto
             {
                 Id = 2,
                 ConsultaId = id,
                 Texto = pedido.Texto!,
-                Autor = "Carla Auxiliar",
+                Autor = "Carla Auxiliar"
             });
         }
     }

@@ -1,6 +1,5 @@
-using ClinicaVeterinaria.Api.DTOs.Animais;
-using ClinicaVeterinaria.Api.DTOs.Comum;
-using ClinicaVeterinaria.Api.Mapeamento;
+using ClinicaVeterinaria.Application.DTOs.Animais;
+using ClinicaVeterinaria.Application.DTOs.Comum;
 using ClinicaVeterinaria.Application.Interfaces;
 using ClinicaVeterinaria.Application.Seguranca;
 using Microsoft.AspNetCore.Authorization;
@@ -36,8 +35,7 @@ public sealed class AnimaisController : ControllerBase
     public async Task<ActionResult<PagedResultDto<AnimalListItemDto>>> Pesquisar(
         [FromQuery] AnimalFiltroQuery filtro)
     {
-        var pagina = await _animaisService.PesquisarAsync(filtro.ParaModelo());
-        return Ok(pagina.ParaDto(item => item.ParaDto()));
+        return Ok(await _animaisService.PesquisarAsync(filtro));
     }
 
     /// <summary>EP-016 — Consultar ficha administrativa do paciente.</summary>
@@ -49,10 +47,8 @@ public sealed class AnimaisController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<AnimalDto>> Obter(int id)
     {
-        var resultado = await _animaisService.ObterAsync(id);
-        return Ok(resultado.ParaDto());
+        return Ok(await _animaisService.ObterAsync(id));
     }
-
     /// <summary>EP-017 — Registar paciente.</summary>
     [HttpPost]
     [Authorize(Roles = PerfisPesquisa)]
@@ -63,12 +59,12 @@ public sealed class AnimaisController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<AnimalDto>> Criar(CreateAnimalDto pedido)
     {
-        var animal = await _animaisService.CriarAsync(pedido.ParaModelo());
+        var animal = await _animaisService.CriarAsync(pedido);
 
         return CreatedAtAction(
             nameof(Obter),
             new { id = animal.Id },
-            animal.ParaDto());
+            animal);
     }
 
     /// <summary>EP-018 — Atualizar dados administrativos do paciente.</summary>
@@ -83,7 +79,6 @@ public sealed class AnimaisController : ControllerBase
         int id,
         UpdateAnimalDto pedido)
     {
-        var resultado = await _animaisService.AtualizarAsync(id, pedido.ParaModelo());
-        return Ok(resultado.ParaDto());
+        return Ok(await _animaisService.AtualizarAsync(id, pedido));
     }
 }

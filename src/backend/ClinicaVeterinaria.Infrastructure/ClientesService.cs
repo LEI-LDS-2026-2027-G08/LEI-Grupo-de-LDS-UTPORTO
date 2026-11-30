@@ -1,6 +1,6 @@
-using ClinicaVeterinaria.Application.Exceptions;
+using ClinicaVeterinaria.Application.DTOs.Clientes;
+using ClinicaVeterinaria.Application.DTOs.Comum;
 using ClinicaVeterinaria.Application.Interfaces;
-using ClinicaVeterinaria.Application.Models.Clientes;
 using ClinicaVeterinaria.Application.Seguranca;
 using ClinicaVeterinaria.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
@@ -37,7 +37,7 @@ public sealed class ClientesService : IClientesService
         _relogio = relogio;
     }
 
-    public async Task<PaginaClientes> PesquisarAsync(PesquisaClientes filtro)
+    public async Task<PagedResultDto<ClienteListItemDto>> PesquisarAsync(ClienteFiltroQuery filtro)
     {
         ArgumentNullException.ThrowIfNull(filtro);
 
@@ -58,33 +58,32 @@ public sealed class ClientesService : IClientesService
 
         var total = await consulta.CountAsync();
 
-        // Em long, como em EP-004: com uma página muito alta, (pagina - 1) * tamanho ultrapassava
-        // o limite de int e dava um salto negativo (erro 500). Depois do fim, a página fica vazia.
-        var salto = (long)(filtro.Pagina - 1) * filtro.Tamanho;
+        var itens = await consulta
+            .OrderBy(x => x.Cliente.Nome)
+            .ThenBy(x => x.Cliente.Id)
+            .Skip((filtro.Pagina - 1) * filtro.Tamanho)
+            .Take(filtro.Tamanho)
+            .Select(x => new ClienteListItemDto
+            {
+                Id = x.Cliente.Id,
+                Nome = x.Cliente.Nome,
+                Nif = x.Cliente.NIF,
+                Telefone = x.Cliente.Telefone,
+                Email = x.Email,
+                NumeroAnimais = _db.Pacientes.Count(p => p.ClienteId == x.Cliente.Id)
+            })
+            .ToListAsync();
 
-        List<ResumoCliente> itens = [];
-
-        if (salto < total)
+        return new PagedResultDto<ClienteListItemDto>
         {
-            itens = await consulta
-                .OrderBy(x => x.Cliente.Nome)
-                .ThenBy(x => x.Cliente.Id)
-                .Skip((int)salto)
-                .Take(filtro.Tamanho)
-                .Select(x => new ResumoCliente(
-                    x.Cliente.Id,
-                    x.Cliente.Nome,
-                    x.Cliente.NIF,
-                    x.Cliente.Telefone,
-                    x.Email,
-                    _db.Pacientes.Count(p => p.ClienteId == x.Cliente.Id)))
-                .ToListAsync();
-        }
-
-        return new PaginaClientes(itens, filtro.Pagina, filtro.Tamanho, total);
+            Itens = itens,
+            Pagina = filtro.Pagina,
+            Tamanho = filtro.Tamanho,
+            Total = total
+        };
     }
 
-    public async Task<FichaCliente> ObterAsync(int id)
+    public async Task<ClienteDto> ObterAsync(int id)
     {
         var dados = await (
                 from c in _db.Clientes.AsNoTracking()
@@ -92,18 +91,17 @@ public sealed class ClientesService : IClientesService
                 where c.Id == id
                 select new { Cliente = c, Utilizador = u })
             .FirstOrDefaultAsync()
-            ?? throw new NaoEncontradoException(MensagemNaoEncontrado);
+            ?? throw new KeyNotFoundException(MensagemNaoEncontrado);
 
-        return await CriarFichaAsync(dados.Cliente, dados.Utilizador);
+        return await CriarClienteDtoAsync(dados.Cliente, dados.Utilizador);
     }
 
-    public async Task<FichaCliente> CriarAsync(NovoCliente pedido)
+    public async Task<ClienteDto> CriarAsync(CreateClienteDto pedido)
     {
         ArgumentNullException.ThrowIfNull(pedido);
 
-        var dados = pedido.Dados;
-        var email = NormalizarEmail(dados.Email);
-        var nif = NormalizarNif(dados.Nif);
+        var email = NormalizarEmail(pedido.Email);
+        var nif = NormalizarNif(pedido.Nif);
 
         await GarantirEmailLivreAsync(email, utilizadorAtualId: null);
         await GarantirNifLivreAsync(nif, clienteAtualId: null);
@@ -115,17 +113,17 @@ public sealed class ClientesService : IClientesService
             Email = email,
             Perfil = Perfis.Cliente,
             Estado = EstadosUtilizador.Ativo,
-            DataCriacao = agora,
+            DataCriacao = agora
         };
         utilizador.PasswordHash = _passwordHasher.HashPassword(utilizador, pedido.PasswordInicial);
 
         var cliente = new Cliente
         {
-            Nome = dados.Nome.Trim(),
+            Nome = pedido.Nome.Trim(),
             NIF = nif,
-            Telefone = dados.Telefone.Trim(),
-            Morada = NormalizarOpcional(dados.Morada),
-            DataRegisto = agora,
+            Telefone = pedido.Telefone.Trim(),
+            Morada = NormalizarOpcional(pedido.Morada),
+            DataRegisto = agora
         };
 
         // Utilizador e Cliente são criados juntos ou não é criado nenhum.
@@ -140,15 +138,15 @@ public sealed class ClientesService : IClientesService
 
         await transacao.CommitAsync();
 
-        return await CriarFichaAsync(cliente, utilizador);
+        return await CriarClienteDtoAsync(cliente, utilizador);
     }
 
-    public async Task<FichaCliente> AtualizarAsync(int id, AlteracaoCliente pedido)
+    public async Task<ClienteDto> AtualizarAsync(int id, UpdateClienteDto pedido)
     {
         ArgumentNullException.ThrowIfNull(pedido);
 
         var cliente = await _db.Clientes.FirstOrDefaultAsync(c => c.Id == id)
-            ?? throw new NaoEncontradoException(MensagemNaoEncontrado);
+            ?? throw new KeyNotFoundException(MensagemNaoEncontrado);
 
         var utilizador = await _db.Utilizadores.FirstAsync(u => u.Id == cliente.UtilizadorId);
 
@@ -167,7 +165,7 @@ public sealed class ClientesService : IClientesService
         // Um único SaveChanges: Cliente e e-mail da conta mudam na mesma transação.
         await GravarAsync();
 
-        return await CriarFichaAsync(cliente, utilizador);
+        return await CriarClienteDtoAsync(cliente, utilizador);
     }
 
     private async Task GarantirEmailLivreAsync(string email, int? utilizadorAtualId)
@@ -178,7 +176,7 @@ public sealed class ClientesService : IClientesService
 
         if (emUso)
         {
-            throw new ConflitoException(MensagemEmailRegistado);
+            throw new InvalidOperationException(MensagemEmailRegistado);
         }
     }
 
@@ -194,7 +192,7 @@ public sealed class ClientesService : IClientesService
 
         if (emUso)
         {
-            throw new ConflitoException(MensagemNifRegistado);
+            throw new InvalidOperationException(MensagemNifRegistado);
         }
     }
 
@@ -211,29 +209,38 @@ public sealed class ClientesService : IClientesService
         catch (DbUpdateException ex) when (ex.InnerException is SqlException
         {
             Number: ErroChaveDuplicada or ErroRestricaoUnica
-        }
-
-sql)
+        } sql)
         {
             var mensagem = sql.Message.Contains("UQ_Cliente_NIF", StringComparison.Ordinal)
                 ? MensagemNifRegistado
                 : MensagemEmailRegistado;
 
-            throw new ConflitoException(mensagem, ex);
+            throw new InvalidOperationException(mensagem, ex);
         }
     }
 
-    private async Task<FichaCliente> CriarFichaAsync(Cliente cliente, Utilizador utilizador)
+    private async Task<ClienteDto> CriarClienteDtoAsync(Cliente cliente, Utilizador utilizador)
     {
         var animais = await (
                 from p in _db.Pacientes.AsNoTracking()
                 join e in _db.Especies.AsNoTracking() on p.EspecieId equals e.Id
                 where p.ClienteId == cliente.Id
                 orderby p.Nome, p.Id
-                select new AnimalDoCliente(p.Id, p.Nome, e.Nome))
+                select new AnimalRefDto { Id = p.Id, Nome = p.Nome, Especie = e.Nome })
             .ToListAsync();
 
-        return new FichaCliente(cliente, utilizador.Email, utilizador.Estado, animais);
+        return new ClienteDto
+        {
+            Id = cliente.Id,
+            Nome = cliente.Nome,
+            Nif = cliente.NIF,
+            Telefone = cliente.Telefone,
+            Email = utilizador.Email,
+            Morada = cliente.Morada,
+            UtilizadorId = utilizador.Id,
+            EstadoConta = utilizador.Estado,
+            Animais = animais
+        };
     }
 
     private DateTime Agora()

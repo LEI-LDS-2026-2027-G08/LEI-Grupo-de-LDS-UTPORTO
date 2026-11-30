@@ -1,7 +1,5 @@
-using ClinicaVeterinaria.Api.DTOs.Comum;
-using ClinicaVeterinaria.Api.DTOs.Utilizadores;
-using ClinicaVeterinaria.Api.Mapeamento;
-using ClinicaVeterinaria.Application.Exceptions;
+using ClinicaVeterinaria.Application.DTOs.Comum;
+using ClinicaVeterinaria.Application.DTOs.Utilizadores;
 using ClinicaVeterinaria.Application.Interfaces;
 using ClinicaVeterinaria.Application.Seguranca;
 using Microsoft.AspNetCore.Authorization;
@@ -34,8 +32,7 @@ public sealed class UtilizadoresController : ControllerBase
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public async Task<ActionResult<PagedResultDto<UtilizadorListItemDto>>> Listar([FromQuery] UtilizadorFiltroQuery filtro)
     {
-        var pagina = await _utilizadoresService.ListarAsync(filtro.ParaModelo());
-        return Ok(pagina.ParaDto(item => item.ParaDto()));
+        return Ok(await _utilizadoresService.ListarAsync(filtro));
     }
 
     /// <summary>EP-005 — Consultar conta de funcionário (Administrador).</summary>
@@ -50,8 +47,7 @@ public sealed class UtilizadoresController : ControllerBase
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<UtilizadorDto>> Obter(int id)
     {
-        var resultado = await _utilizadoresService.ObterAsync(id);
-        return Ok(resultado.ParaDto());
+        return Ok(await _utilizadoresService.ObterAsync(id));
     }
 
     /// <summary>EP-006 — Criar conta de funcionário (Administrador).</summary>
@@ -70,8 +66,8 @@ public sealed class UtilizadoresController : ControllerBase
     [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
     public async Task<ActionResult<UtilizadorListItemDto>> Criar(CreateUtilizadorDto pedido)
     {
-        var utilizador = await _utilizadoresService.CriarAsync(pedido.ParaModelo());
-        return CreatedAtAction(nameof(Obter), new { id = utilizador.Id }, utilizador.ParaDto());
+        var utilizador = await _utilizadoresService.CriarAsync(pedido);
+        return CreatedAtAction(nameof(Obter), new { id = utilizador.Id }, utilizador);
     }
 
     /// <summary>EP-007 — Atualizar conta de funcionário e atribuir perfil (Administrador).</summary>
@@ -95,8 +91,7 @@ public sealed class UtilizadoresController : ControllerBase
     [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
     public async Task<ActionResult<UtilizadorDto>> Atualizar(int id, UpdateUtilizadorDto pedido)
     {
-        var resultado = await _utilizadoresService.AtualizarAsync(id, AdministradorId(), pedido.ParaModelo());
-        return Ok(resultado.ParaDto());
+        return Ok(await _utilizadoresService.AtualizarAsync(id, AdministradorId(), pedido));
     }
 
     /// <summary>EP-008 — Bloquear conta de funcionário (Administrador).</summary>
@@ -119,12 +114,12 @@ public sealed class UtilizadoresController : ControllerBase
     [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
     public async Task<IActionResult> AlterarEstado(int id, AlterarEstadoUtilizadorDto pedido)
     {
-        await _utilizadoresService.BloquearAsync(id, AdministradorId(), pedido.ParaModelo());
+        await _utilizadoresService.BloquearAsync(id, AdministradorId(), pedido);
         return NoContent();
     }
 
     /// <summary>O Administrador autenticado vem sempre do token (RNF002).</summary>
     private int AdministradorId() =>
         User.ObterUtilizadorId()
-        ?? throw new NaoAutenticadoException("O token não contém as claims obrigatórias.");
+        ?? throw new UnauthorizedAccessException("O token não contém as claims obrigatórias.");
 }

@@ -52,7 +52,7 @@ public class MaquinaEstadosMarcacaoTests
     [InlineData(EstadosConsulta.Cancelada)]
     public void PendenteNuncaEUmDestinoValido(string estadoAtual)
     {
-        var erro = Assert.Throws<ValidacaoException>(
+        var erro = Assert.Throws<ArgumentException>(
             () => MaquinaEstadosMarcacao.ValidarTransicao(
                 estadoAtual,
                 MaquinaEstadosMarcacao.NormalizarDestino(
@@ -66,7 +66,7 @@ public class MaquinaEstadosMarcacaoTests
     [Fact(DisplayName = "UT-F003-075 — Um estado inexistente devolve 400")]
     public void EstadoInexistenteERecusado()
     {
-        Assert.Throws<ValidacaoException>(
+        Assert.Throws<ArgumentException>(
             () => MaquinaEstadosMarcacao.NormalizarDestino("Faltou"));
     }
 

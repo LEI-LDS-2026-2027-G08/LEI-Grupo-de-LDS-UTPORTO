@@ -1,6 +1,5 @@
 using System.Globalization;
-using ClinicaVeterinaria.Api.DTOs.RegistosClinicos;
-using ClinicaVeterinaria.Api.Mapeamento;
+using ClinicaVeterinaria.Application.DTOs.RegistosClinicos;
 using ClinicaVeterinaria.Application.Exceptions;
 using ClinicaVeterinaria.Application.Interfaces;
 using ClinicaVeterinaria.Application.Seguranca;
@@ -49,7 +48,6 @@ public sealed class RegistosClinicosController : ControllerBase
     /// <response code="409">A consulta já tem registo clínico.</response>
     /// <response code="422">Consulta Pendente ou Cancelada.</response>
     [HttpPost]
-
     // Soma-se ao [Authorize] do controlador: dos dois perfis de leitura, só o Veterinário regista.
     [Authorize(Policy = PoliticasAutorizacao.Veterinario)]
     [ProducesResponseType<RegistoClinicoDto>(StatusCodes.Status201Created)]
@@ -63,11 +61,11 @@ public sealed class RegistosClinicosController : ControllerBase
     {
         var veterinarioId = User.ObterVeterinarioId() ?? throw new ForbiddenException(MensagemSemVeterinario);
 
-        var registo = await _registosClinicosService.CriarAsync(pedido.ParaModelo(), veterinarioId);
+        var registo = await _registosClinicosService.CriarAsync(pedido, veterinarioId);
 
         var local = new Uri("/registos-clinicos/" + registo.Id.ToString(CultureInfo.InvariantCulture), UriKind.Relative);
 
-        return Created(local, registo.ParaDto());
+        return Created(local, registo);
     }
 
     /// <summary>EP-032 — Atualizar registo clínico (só Veterinário).</summary>
@@ -82,7 +80,6 @@ public sealed class RegistosClinicosController : ControllerBase
     /// <response code="403">Perfil sem permissão ou registo de outro Veterinário.</response>
     /// <response code="404">Registo inexistente.</response>
     [HttpPut("{id:int}")]
-
     // Soma-se ao [Authorize] do controlador: o Auxiliar Veterinário não altera registos.
     [Authorize(Policy = PoliticasAutorizacao.Veterinario)]
     [ProducesResponseType<RegistoClinicoDto>(StatusCodes.Status200OK)]
@@ -94,14 +91,13 @@ public sealed class RegistosClinicosController : ControllerBase
     {
         var veterinarioId = User.ObterVeterinarioId() ?? throw new ForbiddenException(MensagemSemVeterinario);
 
-        var resultado = await _registosClinicosService.AtualizarAsync(id, pedido.ParaModelo(), veterinarioId);
-        return Ok(resultado.ParaDto());
+        return Ok(await _registosClinicosService.AtualizarAsync(id, pedido, veterinarioId));
     }
 
     /// <summary>EP-033 — Consultar registo clínico (Veterinário e Auxiliar Veterinário).</summary>
     /// <remarks>
-    /// Devolve o registo completo ao Veterinário. O Auxiliar recebe apenas contexto, tratamentos
-    /// e prescrições, sem notas clínicas nem diagnóstico.
+    /// Devolve o registo completo (notas, diagnóstico, tratamentos e prescrições), no formato da
+    /// resposta de EP-031. Para o Auxiliar Veterinário, o acesso é apenas de leitura.
     /// </remarks>
     /// <response code="200">Registo clínico.</response>
     /// <response code="401">Token ausente ou inválido.</response>
@@ -112,23 +108,16 @@ public sealed class RegistosClinicosController : ControllerBase
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> Obter(int id)
+    public async Task<ActionResult<RegistoClinicoDto>> Obter(int id)
     {
-        var resultado = await _registosClinicosService.ObterAsync(id);
-
-        if (User.ObterPerfil() == Perfis.AuxiliarVeterinario)
-        {
-            return Ok(resultado.ParaDtoAuxiliar());
-        }
-
-        return Ok(resultado.ParaDto());
+        return Ok(await _registosClinicosService.ObterAsync(id));
     }
 
     /// <summary>EP-034 — Consultar histórico clínico do paciente (Veterinário e Auxiliar Veterinário).</summary>
     /// <remarks>
     /// Devolve o animal e os seus registos clínicos, do mais recente para o mais antigo, com a data
     /// da consulta (hora de Lisboa), o Veterinário, o diagnóstico e o número de tratamentos e de
-    /// prescrições. Para o Auxiliar, o diagnóstico é omitido. <c>dataInicio</c> e <c>dataFim</c> são opcionais (dias em hora de Lisboa, os
+    /// prescrições. <c>dataInicio</c> e <c>dataFim</c> são opcionais (dias em hora de Lisboa, os
     /// dois incluídos). Um animal sem registos devolve a lista vazia.
     /// </remarks>
     /// <response code="200">Histórico clínico do animal.</response>
@@ -142,14 +131,8 @@ public sealed class RegistosClinicosController : ControllerBase
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<IActionResult> ObterHistorico(int id, [FromQuery] HistoricoClinicoQuery query)
+    public async Task<ActionResult<HistoricoClinicoDto>> ObterHistorico(int id, [FromQuery] HistoricoClinicoQuery query)
     {
-        var resultado = await _registosClinicosService.ObterHistoricoAsync(id, query.ParaModelo());
-        if (User.ObterPerfil() == Perfis.AuxiliarVeterinario)
-        {
-            return Ok(resultado.ParaDtoAuxiliar());
-        }
-
-        return Ok(resultado.ParaDto());
+        return Ok(await _registosClinicosService.ObterHistoricoAsync(id, query));
     }
 }

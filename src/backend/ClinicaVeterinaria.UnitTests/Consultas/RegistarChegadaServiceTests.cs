@@ -86,11 +86,12 @@ public class RegistarChegadaServiceTests
     {
         using var db = AjudaBaseDados.CriarContexto();
 
-        await Assert.ThrowsAsync<NaoEncontradoException>(
+        await Assert.ThrowsAsync<KeyNotFoundException>(
             () => CriarServico(db).RegistarChegadaAsync(999, null));
     }
 
     // ----- Auxiliares -----
+
     private static ConsultasService CriarServico(ClinicaDbContext db) => new(db, new RelogioFixo(Relogio));
 
     // A base em memória não verifica chaves estrangeiras: a chegada só lê a própria marcação.
@@ -108,7 +109,7 @@ public class RegistarChegadaServiceTests
             Estado = estado,
             CriadaPorId = 1,
             DataCriacao = Relogio.UtcDateTime,
-            RowVersion = rowVersion ?? [0, 0, 0, 0, 0, 0, 0, 1],
+            RowVersion = rowVersion ?? [0, 0, 0, 0, 0, 0, 0, 1]
         };
 
         db.Marcacoes.Add(marcacao);
