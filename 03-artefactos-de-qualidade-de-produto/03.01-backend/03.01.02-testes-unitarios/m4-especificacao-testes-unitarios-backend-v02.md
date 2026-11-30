@@ -10,10 +10,12 @@
 | Referências do R01 | `m4-especificacao-requisitos-v03.md`; `m4-documentacao-api-v04.md` |
 | Milestone | m4 |
 | Alteração desta versão | R01 — leitura clínica do Auxiliar Veterinário |
-| Sprint | — |
-| Executor | — |
-| Revisor | — |
-| Auditor | — |
+| Estado | Para revisão e auditoria. Decisão funcional sobre a leitura do Auxiliar registada na [m4-s07-20261122-sprint-review-ata-v01.pdf](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/blob/bf68c704f2823c520e5ef030431e97c9842f0138/01-artefactos-de-gestao/01.03-reunioes-de-grupo/m4-s07-20261122-sprint-review-ata-v01.pdf), deliberação 5. |
+| Processo desta versão | Tarefa documental, autoria, Sprint, Executor, Revisor e Auditor por atribuir. Decisão funcional registada na deliberação 5 da ata do Sprint Review S07; ver a Especificação de Requisitos v03. |
+| Sprint | Por planear |
+| Executor | Por designar |
+| Revisor | Por designar |
+| Auditor | Por designar |
 | Pasta | `/projeto/03-artefactos-de-qualidade-de-produto/03.01-backend/03.01.02-testes-unitarios` |
 
 ## Histórico de versões
@@ -21,7 +23,7 @@
 | Versão | Data | Autor | Descrição |
 |---|---|---|---|
 | v01 | 2026-10-26 | André Filipe Moreira Mesquita | Versão inicial: 306 casos de teste unitário para as funcionalidades em âmbito (F001, F002, F003, F004 e F006), alinhada com as versões v02 (em rascunho) da Documentação da API, do Modelo de Classes do Backend e do Plano de Testes do Backend. Revista após a revisão de 2026-10-26: dependências explícitas da D-07, da D-08 e das referências em rascunho; defeito do PA-07 registado. |
-| v02 | 2026-11-23 | — | Concretiza a leitura do Auxiliar Veterinário: tratamentos e prescrições, sem notas clínicas nem diagnóstico no detalhe e no histórico. Mantém os restantes comportamentos. |
+| v02 | 2026-11-23 | Por atribuir | Concretiza a leitura do Auxiliar Veterinário: tratamentos e prescrições, sem notas clínicas nem diagnóstico no detalhe e no histórico. Mantém os restantes comportamentos. Preserva as correções da palavra-passe e do tratamento de erros integradas no develop (#270). |
 
 ---
 
@@ -146,7 +148,7 @@ Para os casos serem executáveis tal como estão escritos (critério 5), fixam-s
 
 | Regra | Definição proposta | Casos |
 |---|---|---|
-| **R-PWD** — palavra-passe forte | Entre 8 e 128 caracteres, com pelo menos uma maiúscula, uma minúscula, um algarismo e um símbolo (carácter não alfanumérico). Coerente com os exemplos da API (`Temp#2026`, `Segura#2026`). | UT-F001-050, UT-F001-051, UT-F001-052, UT-F001-053, UT-F001-054, UT-F001-055, UT-F001-056, UT-F001-057, UT-F001-058, UT-F001-059 |
+| **R-PWD** — palavra-passe forte | Entre 8 e 128 unidades UTF-16, com pelo menos uma maiúscula, uma minúscula, um algarismo decimal e um carácter de pontuação ou símbolo Unicode. Coerente com os exemplos da API (`Temp#2026`, `Segura#2026`). | UT-F001-050, UT-F001-051, UT-F001-052, UT-F001-053, UT-F001-054, UT-F001-055, UT-F001-056, UT-F001-057, UT-F001-058, UT-F001-059 |
 | **R-NIF** — NIF português | Exatamente 9 algarismos, sem espaços. Dígito de controlo: soma dos 8 primeiros algarismos multiplicados por 9, 8, …, 2; resto `r` da divisão por 11; controlo = 0 se `r < 2`, senão `11 − r`. Os NIF dos dados de demonstração da I061 cumprem esta regra. | UT-F001-060, UT-F001-061, UT-F001-062, UT-F001-063, UT-F001-064, UT-F001-065, UT-F001-066 |
 | **R-EMAIL** — e-mail | Até 256 caracteres (coluna `Utilizador.Email`), sem espaços, com exatamente um `@`, parte local não vazia e domínio com pelo menos um ponto. | UT-F001-067, UT-F001-068, UT-F001-069, UT-F001-070, UT-F001-071, UT-F001-072 |
 | **R-FUSO** — hora local da clínica | As datas e horas com instante são UTC (Modelo de Dados, D15); o horário de funcionamento (`TIME`) é hora local de `Europe/Lisbon`. A disponibilidade e a verificação «dentro do horário» convertem a marcação para hora local, o que muda com a hora de verão. `horariosLivres` (EP-022) é devolvido em hora local `HH:mm`. | UT-F003-011, UT-F003-019, UT-F003-024 |
@@ -667,8 +669,8 @@ Tarefa de implementação: **I086**.
 
 | ID | Tipo | Pré-condições | Dados de entrada | Resultado esperado | RF | EP | CT |
 |---|---|---|---|---|---|---|---|
-| UT-TRV-006 | P | `ExceptionHandlingMiddleware` com um `next` que lança a exceção indicada (parametrizado, 6 linhas). | `ArgumentException`, `UnauthorizedAccessException`, `ForbiddenException`, `KeyNotFoundException`, `InvalidOperationException`, `UnprocessableEntityException`. | 400, 401, 403, 404, 409 e 422, respetivamente, com `detail` igual à mensagem da exceção e o formato de erro único (PA-06). | — | Todos | CT-TRV-04 |
-| UT-TRV-007 | N | Idem. | Exceção inesperada (`NullReferenceException` com a mensagem «segredo interno»). | 500 com mensagem genérica; o corpo **não** contém «segredo interno» nem o stack trace (ver PA-07: falha no código atual). | — | Todos | CT-TRV-08 |
+| UT-TRV-006 | P | `ExceptionHandlingMiddleware` com um `next` que lança a exceção indicada (parametrizado, 6 linhas). | `ValidacaoException`, `NaoAutenticadoException`, `ForbiddenException`, `NaoEncontradoException`, `ConflitoException`, `UnprocessableEntityException`. | 400, 401, 403, 404, 409 e 422, respetivamente, com `detail` igual à mensagem da exceção e o formato de erro único (PA-06). | — | Todos | CT-TRV-04 |
+| UT-TRV-007 | N | Idem. | Exceção inesperada (`NotSupportedException` com a mensagem «segredo interno»). | 500 com mensagem genérica e sem detalhes internos (PA-07). | — | Todos | CT-TRV-08 |
 | UT-TRV-008 | P | `RespostaValidacaoModelo` com erros nos campos `email` e `password`. | — | 400 com as mensagens dos dois campos no `detail`, em português. | RF002 | EP-001 | CT-TRV-04 |
 | UT-TRV-009 | F | Erro na chave vazia (corpo em falta) ou em `$.email` (JSON mal formado). | — | 400 com a mensagem genérica «O corpo do pedido está em falta ou não é um JSON válido.»; nenhuma mensagem interna em inglês. | RF002 | EP-001 | CT-TRV-04 |
 | UT-TRV-010 | N | `RequestLoggingMiddleware` com logger de teste; pedido com `Authorization: Bearer abc.def.ghi` e corpo com `password`. | — | Regista método, caminho, código e duração; **nenhuma** mensagem contém `abc.def.ghi` nem o corpo. | RF004 | Todos | CT-TRV-08 |
@@ -953,7 +955,7 @@ O teste `TokenExpiradoERejeitado` usa um token emitido 9 horas antes; o caso UT-
 | PA-04 | **Validação do e-mail** não está definida. | Aprovar a regra R-EMAIL. | UT-F001-067, UT-F001-068, UT-F001-069, UT-F001-070, UT-F001-071, UT-F001-072 |
 | PA-05 | **Fuso horário e horários já passados.** O contrato não diz em que hora estão `horariosLivres`, nem se a disponibilidade de hoje inclui horários que já começaram. | Aprovar R-FUSO e excluir da disponibilidade os horários que já começaram. | UT-F003-011, UT-F003-012 |
 | PA-06 | **Formato de erro.** A API v02 (secção 5) prevê Problem Details (RFC 9457); a infraestrutura da I058 usa `{ code, message, detail }`. A I030 (CT-TRV-04) segue a API. | Decidir um formato único. Os casos unitários verificam o código e o `detail`, que existem nos dois formatos. | UT-TRV-006, UT-TRV-008, UT-TRV-009 |
-| PA-07 | **Defeito de segurança na I058.** O `ExceptionHandlingMiddleware` devolve `exception.Message` também nos erros 500, o que pode expor detalhes internos ao cliente. | Registado como defeito numa Issue própria do GitHub (etiqueta `defeito`), que referencia este caso. Corrigir devolvendo uma mensagem genérica no 500. O caso fica a falhar até à correção e a Issue garante a rastreabilidade. | UT-TRV-007 |
+| PA-07 | **Defeito de segurança corrigido na I058.** O `ExceptionHandlingMiddleware` devolvia `exception.Message` também nos erros 500. | Os erros 500 devolvem uma mensagem genérica. O teste verifica que a mensagem interna fica fora da resposta. Correção registada no commit `e598911`. | UT-TRV-007 |
 | PA-08 | **Leitura do registo clínico pelo Auxiliar.** O RF036 define a resposta reduzida, sem notas clínicas nem diagnóstico, no detalhe e no histórico. | Verificar a projeção e a serialização por perfil: não incluir os campos excluídos. `PodeRegistarApoio` só controla o apoio não clínico. Validar o histórico também nos testes de integração de EP-034. | UT-F004-022; IT-EP033-02; IT-EP034-01 |
 | PA-09 | **Idade com data de nascimento desconhecida.** `IdadeAnos` é `int` nos DTOs, mas `DataNascimento` é opcional. | Devolver 0, ou passar `IdadeAnos` a `int?` no Modelo de Classes. | UT-F002-030 |
 | PA-10 | **EP-032 com `id` de um elemento de outro registo.** O contrato não prevê o caso. | Responder 400. | UT-F004-019 |
