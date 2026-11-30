@@ -40,7 +40,10 @@ Na pasta `src/frontend-mobile`:
 ./gradlew testDebugUnitTest    # testes unitários
 ./gradlew ktlintCheck          # formatação (ktlint)
 ./gradlew lintDebug            # Android Lint (warningsAsErrors)
+./gradlew ktlintCheck lintDebug   # análise estática completa (QG-05, I050)
 ```
+
+Relatórios: `app/build/reports/ktlint/` e `app/build/reports/lint-results-debug.{html,xml,sarif}`.
 
 Para corrigir automaticamente a formatação: `./gradlew ktlintFormat`.
 
@@ -190,5 +193,5 @@ O ecrã técnico não dá acesso à área autenticada. Em release, o botão não
 ## Qualidade
 
 - ktlint 1.5 (plugin Gradle 14.2), estilo `android_studio`, configurado em `.editorconfig`.
-- Android Lint com `warningsAsErrors` e `lint.xml`. Regras desativadas: `GradleDependency`, `NewerVersionAvailable` e `AndroidGradlePluginVersion`, todas por dependerem de consultar versões externas, o que tornaria o resultado da pipeline não determinístico. As versões do Gradle e do AGP são as fixadas pelo Regulamento.
+- Android Lint com `warningsAsErrors`, `checkAllWarnings` (também as regras desligadas por omissão) e `checkTestSources` (também `app/src/test` e `app/src/androidTest`), e `lint.xml` (I050). Supressões no código, todas justificadas no relatório de análise estática da I050: `SdCardPath` em `FluxosClienteSistemaTest.capturarFalha` e `DuplicateStrings` em quatro textos de `strings.xml`. Regras desativadas: `GradleDependency`, `NewerVersionAvailable` e `AndroidGradlePluginVersion`, todas por dependerem de consultar versões externas, o que tornaria o resultado da pipeline não determinístico. As versões do Gradle e do AGP são as fixadas pelo Regulamento.
 - Testes unitários (JUnit 4, MockK, `kotlinx-coroutines-test`) e de componentes (Compose UI Test com Robolectric) em `app/src/test`; o `ApiClient`, o `AuthService`, o `AnimaisService`, o `ConsultasService` e o `BoletimService` são testados sem rede, com um servidor falso. Na primeira execução, o Robolectric descarrega a imagem do Android usada nos testes (`@Config(sdk = [35])`).

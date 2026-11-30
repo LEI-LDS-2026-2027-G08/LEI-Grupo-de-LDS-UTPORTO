@@ -1,5 +1,7 @@
 package pt.ipp.estg.g08.clinica.sistema
 
+import android.annotation.SuppressLint
+import android.content.Context
 import android.os.ParcelFileDescriptor
 import androidx.activity.compose.setContent
 import androidx.compose.ui.test.SemanticsMatcher
@@ -19,6 +21,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
+import androidx.core.content.edit
 import androidx.navigation.NavHostController
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -73,7 +76,8 @@ class FluxosClienteSistemaTest {
     @get:Rule
     val regras: RuleChain = RuleChain.outerRule(compose).around(ambiente)
 
-    private fun preparar() {
+    // Sem private: são chamadas pela regra acima (evita o acessor sintético; I050).
+    fun preparar() {
         val ligacao = URL("http://localhost:5160/reset").openConnection() as HttpURLConnection
         ligacao.requestMethod = "POST"
         ligacao.setRequestProperty("Authorization", "Bearer ${argumento("tokenPreparacao")}")
@@ -86,7 +90,9 @@ class FluxosClienteSistemaTest {
             ligacao.disconnect()
         }
         val contexto = instrumentacao.targetContext
-        check(contexto.getSharedPreferences("sessao", 0).edit().clear().commit())
+        val sessao = contexto.getSharedPreferences("sessao", Context.MODE_PRIVATE)
+        sessao.edit(commit = true) { clear() }
+        check(sessao.all.isEmpty()) { "Não foi possível limpar a sessão guardada." }
         pedidos.clear()
         montarInterface()
     }
@@ -180,7 +186,11 @@ class FluxosClienteSistemaTest {
             .forEach(::ausente)
     }
 
-    private fun capturarFalha(descricao: Description) {
+    // Falso positivo do SdCardPath (I050): o caminho é usado em comandos da shell do
+    // dispositivo (screencap), não em acesso a ficheiros pela aplicação, e é o que o
+    // orquestrador tests/sistema/executar.py recolhe com adb pull.
+    @SuppressLint("SdCardPath")
+    fun capturarFalha(descricao: Description) {
         runCatching {
             val execucao = argumento("idExecucao")
             require(execucao.matches(Regex("[A-Za-z0-9-]+")))
