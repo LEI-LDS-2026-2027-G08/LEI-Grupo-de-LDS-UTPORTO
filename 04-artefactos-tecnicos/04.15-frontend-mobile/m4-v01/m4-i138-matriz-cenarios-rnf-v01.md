@@ -44,3 +44,14 @@ Os 12 cenários estão todos automatizados; nenhum fica para execução manual.
 | D4 | «Fechar e reabrir a aplicação» (F001-05 a F001-09, TRV-04) é feito descartando a interface, os ViewModels e o contentor de dependências e criando-os de novo, na mesma Activity de teste. | É equivalente a um arranque novo para o que a aplicação guarda: só a sessão cifrada no dispositivo sobrevive. Não exige reinstalar nem `am force-stop`, que terminaria também a instrumentação. |
 | D5 | F001-07: o indicador de arranque é verificado retendo a resposta real de `GET /auth/me` até o teste o observar. | Sem retenção, o arranque é demasiado rápido para observar o indicador de forma repetível. |
 | D6 | O orquestrador da I137 passou a correr as duas classes (30 cenários) e a gerar também as palavras-passe de `admin` e `aux.carla` na base descartável. | Uma só suite e uma só pipeline para os testes de sistema do mobile, como pede o resultado esperado da I138. |
+
+## 4. Execuções
+
+Duas execuções completas na pipeline da Pull Request #297, no workflow `mobile-sistema.yml` ([execução 46337634527](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/actions/runs/46337634527)), a 2026-11-30. O commit executado foi a integração temporária da PR (`018c636` sobre o develop `340da71`). Detalhe por cenário em `m4-i138-resultados-execucoes-v01.json`.
+
+| Execução | I137 (FluxosClienteSistemaTest) | I138 (FluxosTransversaisSistemaTest) | Total | Falhas / erros / ignorados |
+|---|---|---|---|---|
+| 1 | 18 aprovados (136 s) | 12 aprovados (94 s) | 30 | 0 / 0 / 0 |
+| 2 | 18 aprovados (136 s) | 12 aprovados (95 s) | 30 | 0 / 0 / 0 |
+
+Antes desta execução houve uma tentativa na mesma PR (orquestrador `7807aace56fe`, commit `b9280dd`). Nela só correram os 18 testes da I137, porque com a lista de classes separadas por vírgula o AGP 9 executou só a primeira. O orquestrador recusou a execução (18 ≠ 30), como devia. A correção foi filtrar pelo pacote `pt.ipp.estg.g08.clinica.sistema` (commit `018c636`).
