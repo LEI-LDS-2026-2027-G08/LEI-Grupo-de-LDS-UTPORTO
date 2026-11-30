@@ -1,6 +1,6 @@
 # I137 e I138 — Testes de sistema instrumentados
 
-Automação dos **18 cenários atribuídos à I137** na secção 13.1 da [Especificação I136](../../../../03-artefactos-de-qualidade-de-produto/03.03-frontend-mobile/03.03.02-testes-de-sistema/m4-especificacao-testes-sistema-frontend-mobile-v01.md). Os restantes **12 cenários (I138)** — sessão, perfis internos, isolamento entre Clientes, falhas de rede e erros — estão na segunda classe (secção «Rastreabilidade — I138»). O orquestrador corre as duas classes: **30 cenários**. Despesas/I124 estão fora do âmbito.
+Automação dos **18 cenários atribuídos à I137** na secção 13.1 da [Especificação I136](../../../../03-artefactos-de-qualidade-de-produto/03.03-frontend-mobile/03.03.02-testes-de-sistema/m4-especificacao-testes-sistema-frontend-mobile-v01.md). Os restantes **12 cenários (I138)** — sessão, perfis internos, isolamento entre Clientes, falhas de rede e erros — estão na segunda classe (secção «Rastreabilidade — I138»). O orquestrador corre as duas classes (filtro pelo pacote `pt.ipp.estg.g08.clinica.sistema`, porque com a lista de classes o AGP 9 só executava a primeira): **30 cenários**. Despesas/I124 estão fora do âmbito.
 
 ## Executar localmente
 

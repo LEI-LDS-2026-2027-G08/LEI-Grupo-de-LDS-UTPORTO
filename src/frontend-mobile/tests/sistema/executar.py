@@ -34,6 +34,9 @@ SQL_DATA = ROOT / "04-artefactos-tecnicos/04.13-scripts-de-base-de-dados/m3-v02/
 CLASS = "pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest"  # I137: 18 cenários
 CLASS_I138 = "pt.ipp.estg.g08.clinica.sistema.FluxosTransversaisSistemaTest"  # I138: 12 cenários
 CLASSES = (CLASS, CLASS_I138)
+# Pacote com as duas classes. Com uma lista de classes separadas por vírgula, o AGP 9 só
+# executou a primeira (execução 7807aace56fe da PR #297: 18 testes em vez de 30).
+PACOTE_SISTEMA = "pt.ipp.estg.g08.clinica.sistema"
 TOTAL_CENARIOS = 30
 CASOS_I138 = tuple(f"ST-MOB-F001-0{n}" for n in range(5, 10)) + tuple(f"ST-MOB-TRV-0{n}" for n in range(1, 8))
 PACKAGE = "pt.ipp.estg.g08.clinica"
@@ -309,7 +312,7 @@ class Ambiente:
     def test(self, number):
         command = [self.gradle_wrapper, "connectedDebugAndroidTest", "--no-configuration-cache",
                    "--console=plain", "-PapiBaseUrl=http://localhost:5159",
-                   f"-Pandroid.testInstrumentationRunnerArguments.class={','.join(CLASSES)}",
+                   f"-Pandroid.testInstrumentationRunnerArguments.package={PACOTE_SISTEMA}",
                    f"-Pandroid.testInstrumentationRunnerArguments.tokenPreparacao={self.control}",
                    f"-Pandroid.testInstrumentationRunnerArguments.idExecucao={self.id}-{number}"]
         names = {"senhaClienteJoao": "cliente.joao", "senhaClienteMaria": "cliente.maria",

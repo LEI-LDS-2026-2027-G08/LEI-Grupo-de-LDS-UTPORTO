@@ -103,8 +103,9 @@ class OrquestradorTests(unittest.TestCase):
         self.assertNotIn(environment.passwords["admin"], log)
         self.assertIn("[omitido]", log)
         comando = popen.call_args.args[0]
-        self.assertIn(f"-Pandroid.testInstrumentationRunnerArguments.class={executar.CLASS},{executar.CLASS_I138}",
+        self.assertIn("-Pandroid.testInstrumentationRunnerArguments.package=pt.ipp.estg.g08.clinica.sistema",
                       comando)
+        self.assertTrue(all(classe.startswith(executar.PACOTE_SISTEMA + ".") for classe in executar.CLASSES))
         for argumento in ("senhaAdmin", "senhaRececao", "senhaVetAna", "senhaAuxCarla"):
             self.assertTrue(any(f".{argumento}=" in parte for parte in comando), argumento)
 
