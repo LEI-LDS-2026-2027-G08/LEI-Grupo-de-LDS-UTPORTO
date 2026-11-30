@@ -1,4 +1,4 @@
-name: Mobile — testes de sistema I137
+name: Mobile — testes de sistema (I137 e I138)
 
 on:
   pull_request:
@@ -21,7 +21,7 @@ permissions:
 jobs:
   sistema:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - name: Obter código
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
