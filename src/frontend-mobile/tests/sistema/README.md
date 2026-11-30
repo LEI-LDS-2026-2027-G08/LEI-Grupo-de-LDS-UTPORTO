@@ -158,7 +158,7 @@ A abordagem segue a [sincronização de testes de Compose](https://developer.and
 
 As dependências de teste foram alinhadas com AndroidX JUnit 1.3.0 e Espresso 3.7.0. A versão anterior de Espresso (3.5.1) falhou no emulador API 37 ao procurar `InputManager.getInstance`. A [correção está nas notas oficiais do AndroidX Test](https://developer.android.com/jetpack/androidx/releases/test). Os testes unitários e de componentes existentes também foram repetidos depois desta alteração.
 
-O workflow `.github/workflows/mobile-sistema.yml` instala .NET/JDK, inicia um emulador API 37 sem interface e executa o mesmo script duas vezes. Publica os resultados mesmo em falha. O estado da pipeline só pode ser confirmado depois de o código ser submetido e o workflow executar; a configuração do workflow não constitui uma execução aprovada.
+O workflow `.github/workflows/mobile-sistema.yml` instala .NET/JDK, inicia um emulador API 37 sem interface e executa o mesmo script duas vezes. Desde a I143 é um workflow reutilizável, chamado pelo job «Testes de sistema» de `.github/workflows/mobile-ci.yml` em cada Pull Request e em `develop`/`main` (também pode ser executado à mão); o seu resultado entra no «Resultado da pipeline mobile». Publica os resultados mesmo em falha. O estado da pipeline só pode ser confirmado depois de o código ser submetido e o workflow executar; a configuração do workflow não constitui uma execução aprovada.
 
 ## Arquivar a versão final
 
