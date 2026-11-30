@@ -60,6 +60,10 @@ Corre em duas fases: primeiro os cenários que podem correr em paralelo (projeto
 
 Quando um teste falha, a captura de ecrã e o _trace_ ficam em `test-results/` e o relatório em `playwright-report/sistema` e `playwright-report/sistema-exclusivo` (`npx playwright show-report playwright-report/sistema`).
 
+### Na pipeline (I142)
+
+O job «3 · Testes de sistema (Playwright)» do workflow `.github/workflows/frontend-ci.yml` corre o mesmo `npm run test:sistema` em cada Pull Request e em cada push para `develop` e `main`. Antes, o `.github/scripts/preparar-sistema-web.py` cria nessa execução um SQL Server 2025 em Docker, arranca a API ligada a `ClinicaVeterinaria_E2E` (migrações no arranque), carrega e verifica os dados de demonstração e gera palavras-passe novas para as 8 contas de demonstração, que passam aos testes nas variáveis `E2E_SENHA_*`, mascaradas nos registos. Não há segredos do repositório nem instâncias partilhadas. Os relatórios, a consola, o registo da API e as capturas das falhas ficam no artefacto `i142-testes-sistema-web` (30 dias). Ver `04-artefactos-tecnicos/04.16-ci-cd/m4-v02/README-frontend-web.md`.
+
 ## Regras seguidas (I128, secção 5)
 
 - A API nunca é simulada; o navegador corre sem interface.
