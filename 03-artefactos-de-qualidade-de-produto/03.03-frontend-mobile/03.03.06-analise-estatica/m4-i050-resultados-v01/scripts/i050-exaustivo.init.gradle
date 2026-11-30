@@ -1,0 +1,21 @@
+// I050 — Recolha exploratoria do Android Lint (nao fica no repositorio).
+// Ativa todas as verificacoes do Android Lint, incluindo as desligadas por omissao,
+// analisa tambem o codigo de testes e mantem a severidade original de cada regra
+// (sem warningsAsErrors), para classificar as ocorrencias no relatorio da I050.
+// Uso: gradlew lintDebug --init-script <caminho>\i050-exaustivo.init.gradle --continue
+
+allprojects {
+    plugins.withId("com.android.application") {
+        def componentes = project.extensions.getByName("androidComponents")
+        componentes.finalizeDsl({ ext ->
+            ext.lint.checkAllWarnings = true
+            ext.lint.checkTestSources = true
+            ext.lint.warningsAsErrors = false
+            ext.lint.abortOnError = false
+            ext.lint.xmlReport = true
+            ext.lint.htmlReport = true
+            ext.lint.sarifReport = true
+            println "I050: modo exaustivo do Android Lint ativo (checkAllWarnings, checkTestSources, sem warningsAsErrors)."
+        } as org.gradle.api.Action)
+    }
+}

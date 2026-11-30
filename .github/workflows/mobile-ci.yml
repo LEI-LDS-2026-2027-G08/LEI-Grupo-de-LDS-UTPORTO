@@ -1,0 +1,55 @@
+name: Mobile — CI
+
+# I050: análise estática do frontend mobile (QG-05: ktlint e Android Lint, zero violações).
+# A I143 acrescenta a este workflow a compilação do APK e os testes automáticos.
+
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - "src/frontend-mobile/**"
+      - ".github/workflows/mobile-ci.yml"
+  push:
+    branches: [develop]
+    paths:
+      - "src/frontend-mobile/**"
+      - ".github/workflows/mobile-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analise-estatica:
+    name: Análise estática (QG-05)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: src/frontend-mobile
+    steps:
+      - name: Obter código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Preparar JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: ktlint e Android Lint (QG-05, zero violações)
+        run: ./gradlew --no-daemon ktlintCheck lintDebug --continue
+      - name: Publicar relatórios do ktlint e do Android Lint
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: i050-analise-estatica-mobile
+          path: |
+            src/frontend-mobile/app/build/reports/ktlint/
+            src/frontend-mobile/app/build/reports/lint-results-debug.*
+          if-no-files-found: warn
+          retention-days: 30
