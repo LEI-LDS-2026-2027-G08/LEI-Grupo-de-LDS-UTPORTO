@@ -102,11 +102,18 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Preparar JDK 21
+      - name: Preparar JDK 21 (com cache do Gradle)
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
+          # Cache das dependências e plugins do Gradle: evita falhas transitórias de rede
+          # ao resolver plugins (execução de 2026-12-01 na PR #306, evento push).
+          cache: gradle
+          cache-dependency-path: |
+            src/frontend-mobile/gradle/libs.versions.toml
+            src/frontend-mobile/gradle/wrapper/gradle-wrapper.properties
+            src/frontend-mobile/**/*.gradle.kts
       - name: ktlint e Android Lint (QG-05, zero violações)
         run: ./gradlew --no-daemon ktlintCheck lintDebug --continue
       - name: Publicar relatórios do ktlint e do Android Lint
@@ -134,11 +141,25 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Preparar JDK 21
+      - name: Preparar JDK 21 (com cache do Gradle)
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
+          # Cache das dependências e plugins do Gradle: evita falhas transitórias de rede
+          # ao resolver plugins (execução de 2026-12-01 na PR #306, evento push).
+          cache: gradle
+          cache-dependency-path: |
+            src/frontend-mobile/gradle/libs.versions.toml
+            src/frontend-mobile/gradle/wrapper/gradle-wrapper.properties
+            src/frontend-mobile/**/*.gradle.kts
+      - name: Cache das imagens Android do Robolectric
+        # O Robolectric descarrega o android-all do Maven Central na primeira execução; sem
+        # cache, uma falha de rede faz falhar os testes de componentes (PR #305, evento push).
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('src/frontend-mobile/gradle/libs.versions.toml') }}
       - name: Testes unitários e de componentes (testDebugUnitTest)
         run: ./gradlew --no-daemon testDebugUnitTest
       - name: Resumo dos testes
@@ -189,11 +210,18 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Preparar JDK 21
+      - name: Preparar JDK 21 (com cache do Gradle)
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
+          # Cache das dependências e plugins do Gradle: evita falhas transitórias de rede
+          # ao resolver plugins (execução de 2026-12-01 na PR #306, evento push).
+          cache: gradle
+          cache-dependency-path: |
+            src/frontend-mobile/gradle/libs.versions.toml
+            src/frontend-mobile/gradle/wrapper/gradle-wrapper.properties
+            src/frontend-mobile/**/*.gradle.kts
       - name: Compilar o APK de debug (assembleDebug)
         # URL da API predefinida: http://10.0.2.2:5159 (backend local visto do emulador Android).
         run: ./gradlew --no-daemon assembleDebug

@@ -45,6 +45,10 @@ O workflow corre em **cada push** (qualquer ramo), em **cada Pull Request** para
 
 Num push para um ramo de trabalho, os testes de sistema não correm, porque o emulador demora cerca de 15 minutos. Correm no Pull Request desse ramo. Uma etapa que não era necessária aparece como «não necessária» no «Resultado da pipeline mobile» e não o faz falhar. Uma etapa necessária que não correu faz falhar o resultado.
 
+### Cache
+
+Os jobs com Gradle usam a cache do `actions/setup-java` (`cache: gradle`), com as dependências e os plugins do Gradle. Os testes de componentes usam uma cache própria para as imagens Android do Robolectric (`~/.m2/repository/org/robolectric`). Antes da cache, duas execuções no evento push falharam por erros de rede ao descarregar, e não por erros do código: o plugin `foojay-resolver-convention` (PR #306) e o `android-all` do Robolectric (PR #305). As mesmas etapas passaram nas execuções da PR com o mesmo código. Com a cache, estas transferências deixam de acontecer em cada execução.
+
 ## 4. Bloqueio do merge
 
 Como no backend, só uma verificação junta todas as etapas: **«Resultado da pipeline mobile»**. Para bloquear o merge, tem de ser acrescentada às verificações obrigatórias do ruleset **«G08 - Proteger main e develop»** (descrição da pipeline m3, secção 9), ao lado do «Resultado da pipeline» do backend. Só um administrador do repositório pode alterar o ruleset.
