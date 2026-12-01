@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""I137: duas execuções instrumentadas, com API e SQL Server descartáveis.
+"""I137 e I138: duas execuções instrumentadas, com API e SQL Server descartáveis.
 
 Não usa contas privadas nem se liga ao Azure. Cada cenário repõe a sua base
 e prepara PD-01 a PD-04 pela API real. Credenciais geradas ficam em memória.
@@ -31,7 +31,14 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 MOBILE = Path(__file__).resolve().parents[2]
 ROOT = MOBILE.parents[1]
 SQL_DATA = ROOT / "04-artefactos-tecnicos/04.13-scripts-de-base-de-dados/m3-v02/dados-demonstracao/02-dados-demonstracao.sql"
-CLASS = "pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest"
+CLASS = "pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest"  # I137: 18 cenários
+CLASS_I138 = "pt.ipp.estg.g08.clinica.sistema.FluxosTransversaisSistemaTest"  # I138: 12 cenários
+CLASSES = (CLASS, CLASS_I138)
+# Pacote com as duas classes. Com uma lista de classes separadas por vírgula, o AGP 9 só
+# executou a primeira (execução 7807aace56fe da PR #297: 18 testes em vez de 30).
+PACOTE_SISTEMA = "pt.ipp.estg.g08.clinica.sistema"
+TOTAL_CENARIOS = 30
+CASOS_I138 = tuple(f"ST-MOB-F001-0{n}" for n in range(5, 10)) + tuple(f"ST-MOB-TRV-0{n}" for n in range(1, 8))
 PACKAGE = "pt.ipp.estg.g08.clinica"
 WINDOWS = os.name == "nt"
 
@@ -56,6 +63,11 @@ def fuso_lisboa():
             "Faltam os dados do fuso Europe/Lisbon. Execute, com o mesmo Python dos testes: "
             "python -m pip install tzdata. Depois repita a execução."
         ) from error
+
+
+def classe_do_caso(caso):
+    """Classe instrumentada que contém um cenário ST-MOB (I137 ou I138)."""
+    return CLASS_I138 if caso in CASOS_I138 else CLASS
 
 
 def terminar_arvore(process):
@@ -107,7 +119,8 @@ class Ambiente:
         self.key = secrets.token_hex(48)
         self.control = secrets.token_hex(32)
         self.passwords = {key: "Aa1!" + secrets.token_hex(12) for key in (
-            "cliente.joao", "cliente.maria", "rececao.bloqueada", "rececao", "vet.ana"
+            "cliente.joao", "cliente.maria", "rececao.bloqueada", "rececao", "vet.ana",
+            "admin", "aux.carla",  # I138: perfis internos recusados (ST-MOB-F001-05)
         )}
         self.private = [self.sa, self.key, self.control, *self.passwords.values()]
         self.env = {**os.environ, "ANDROID_HOME": str(sdk),
@@ -299,15 +312,17 @@ class Ambiente:
     def test(self, number):
         command = [self.gradle_wrapper, "connectedDebugAndroidTest", "--no-configuration-cache",
                    "--console=plain", "-PapiBaseUrl=http://localhost:5159",
-                   f"-Pandroid.testInstrumentationRunnerArguments.class={CLASS}",
+                   f"-Pandroid.testInstrumentationRunnerArguments.package={PACOTE_SISTEMA}",
                    f"-Pandroid.testInstrumentationRunnerArguments.tokenPreparacao={self.control}",
                    f"-Pandroid.testInstrumentationRunnerArguments.idExecucao={self.id}-{number}"]
         names = {"senhaClienteJoao": "cliente.joao", "senhaClienteMaria": "cliente.maria",
-                 "senhaRececaoBloqueada": "rececao.bloqueada"}
+                 "senhaRececaoBloqueada": "rececao.bloqueada", "senhaAdmin": "admin",
+                 "senhaRececao": "rececao", "senhaVetAna": "vet.ana", "senhaAuxCarla": "aux.carla"}
         command += [f"-Pandroid.testInstrumentationRunnerArguments.{arg}={self.passwords[account]}"
                     for arg, account in names.items()]
         if self.args.case:
-            command[5] += "#" + self.args.case
+            command[5] = (f"-Pandroid.testInstrumentationRunnerArguments.class="
+                          f"{classe_do_caso(self.args.case)}#{self.args.case}")
         environment = {**self.env, "ANDROID_SERIAL": self.serial}
         process = subprocess.Popen(command, cwd=MOBILE, env=environment, stdout=subprocess.PIPE,
                                    stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace",
@@ -325,7 +340,7 @@ class Ambiente:
         suites = []
         for p in results.rglob("TEST-*.xml"):
             root = ET.parse(p).getroot()
-            if any(CLASS in case.get("classname", "") for case in root.iter("testcase")):
+            if any(case.get("classname", "") in CLASSES for case in root.iter("testcase")):
                 suites.append({"tests": int(root.get("tests", 0)), "failures": int(root.get("failures", 0)),
                                "errors": int(root.get("errors", 0)), "skipped": int(root.get("skipped", 0))})
         for path in results.rglob("*.xml"):
@@ -341,7 +356,7 @@ class Ambiente:
                 subprocess.run([self.adb, "-s", self.serial, "exec-out", "screencap", "-p"],
                                stdout=capture, stderr=subprocess.PIPE, check=False)
         total = {key: sum(s[key] for s in suites) for key in ("tests", "failures", "errors", "skipped")}
-        expected = 1 if self.args.case else 18
+        expected = 1 if self.args.case else TOTAL_CENARIOS
         ok = code == 0 and total == {"tests": expected, "failures": 0, "errors": 0, "skipped": 0}
         self.repetitions.append({"execucao": number, "codigo": code, **total, "passou": ok})
         if not ok:

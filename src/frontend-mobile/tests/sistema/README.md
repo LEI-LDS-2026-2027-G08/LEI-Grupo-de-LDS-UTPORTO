@@ -1,6 +1,6 @@
-# I137 — Testes de sistema instrumentados
+# I137 e I138 — Testes de sistema instrumentados
 
-Automação dos **18 cenários atribuídos à I137** na secção 13.1 da [Especificação I136](../../../../03-artefactos-de-qualidade-de-produto/03.03-frontend-mobile/03.03.02-testes-de-sistema/m4-especificacao-testes-sistema-frontend-mobile-v01.md). Os restantes 12 pertencem à I138. Despesas/I124 estão fora do âmbito.
+Automação dos **18 cenários atribuídos à I137** na secção 13.1 da [Especificação I136](../../../../03-artefactos-de-qualidade-de-produto/03.03-frontend-mobile/03.03.02-testes-de-sistema/m4-especificacao-testes-sistema-frontend-mobile-v01.md). Os restantes **12 cenários (I138)** — sessão, perfis internos, isolamento entre Clientes, falhas de rede e erros — estão na segunda classe (secção «Rastreabilidade — I138»). O orquestrador corre as duas classes (filtro pelo pacote `pt.ipp.estg.g08.clinica.sistema`, porque com a lista de classes o AGP 9 só executava a primeira): **30 cenários**. Despesas/I124 estão fora do âmbito.
 
 ## Executar localmente
 
@@ -66,7 +66,7 @@ Para diagnosticar só um cenário, sem apresentar esse ensaio como aprovação d
 python3 tests/sistema/executar.py --execucoes 1 --case ST-MOB-F001-01
 ```
 
-As evidências ficam em `tests/sistema/resultados/<execução>/`: resultado JSON, registos, JUnit de cada execução e capturas quando há falhas. Esta pasta está excluída do Git. O script exige **18 testes aprovados, zero falhas, erros ou ignorados** em cada execução completa; um conjunto vazio nunca passa.
+As evidências ficam em `tests/sistema/resultados/<execução>/`: resultado JSON, registos, JUnit de cada execução e capturas quando há falhas. Esta pasta está excluída do Git. O script exige **30 testes aprovados (18 da I137 e 12 da I138), zero falhas, erros ou ignorados** em cada execução completa; um conjunto vazio nunca passa.
 
 ### Testes de regressão do orquestrador
 
@@ -76,7 +76,7 @@ Na raiz do repositório:
 python3 -m unittest discover -s src/frontend-mobile/tests/sistema -p "test_*.py" -v
 ```
 
-No PowerShell, substituir `python3` por `py -3`. Estes testes verificam descoberta do SDK, escolha do wrapper, falta de `tzdata`, terminação dos processos, continuação da limpeza após uma falha e atualização segura das fontes arquivadas. Usam processos simulados e não substituem as duas execuções dos 18 cenários no emulador nem uma execução real em Windows.
+No PowerShell, substituir `python3` por `py -3`. Estes testes verificam descoberta do SDK, escolha do wrapper, falta de `tzdata`, terminação dos processos, continuação da limpeza após uma falha e atualização segura das fontes arquivadas. Usam processos simulados e não substituem as duas execuções dos 30 cenários no emulador nem uma execução real em Windows.
 
 ## Isolamento e preparação
 
@@ -115,6 +115,40 @@ Classe: `app/src/androidTest/java/pt/ipp/estg/g08/clinica/sistema/FluxosClienteS
 | ST-MOB-F006-04 | Boletim de outro Cliente: 403 real |
 
 Nos três cenários de acesso indevido, a navegação direta usa o `NavHostController` do teste, conforme a I136, secção 13.2. A API mantém a decisão de autorização.
+
+## Rastreabilidade — I138
+
+Classe: `app/src/androidTest/java/pt/ipp/estg/g08/clinica/sistema/FluxosTransversaisSistemaTest.kt`. Para um só cenário: `python3 tests/sistema/executar.py --execucoes 1 --case ST-MOB-TRV-03` (o script escolhe a classe certa).
+
+| Cenário | Verificação | RNF / RF |
+|---|---|---|
+| ST-MOB-F001-05 | Admin, Rececionista, Veterinária e Auxiliar recusados; `POST /auth/logout` 204; nada guardado ao reabrir | RNF003, RF005 |
+| ST-MOB-F001-06 | Terminar sessão com o token da sessão; o token antigo recebe 401; nada guardado ao reabrir | RF003 |
+| ST-MOB-F001-07 | Reabrir: indicador de arranque, `GET /auth/me` 200 e «Os meus animais» sem credenciais | RF004 |
+| ST-MOB-F001-08 | Sessão de teste inválida (ecrã técnico): 401 no arranque, aviso e sessão apagada | RF004 |
+| ST-MOB-F001-09 | Token revogado no servidor durante o uso: 401 em Consultas, aviso, sessão apagada | RF004, RF003 |
+| ST-MOB-TRV-01 | Maria vê só o Kiko (animais, Próximas, Histórico, boletim); depois o João, no mesmo dispositivo, não vê nada da Maria | RNF002 |
+| ST-MOB-TRV-02 | Só «Animais», «Consultas» e «Terminar sessão»; sem funções internas nem de escrita; só pedidos `GET` a `/auth/*` e `/me/*` | RNF001, RNF003 |
+| ST-MOB-TRV-03 | Sem ligação em M03 e nos dois separadores de M04: mensagem, «Tentar novamente», recuperação; a sessão mantém-se | RNF006 |
+| ST-MOB-TRV-04 | Sem ligação no início de sessão (nada guardado) e no arranque (sessão mantida); recuperação sem credenciais | RNF006, RF004 |
+| ST-MOB-TRV-05 | 500 em `GET /me/animais`: mensagem em português, sem código, exceção, rota nem corpo técnico; recuperação | RNF001 |
+| ST-MOB-TRV-06 | «Entrar» inativo e indicador durante o pedido; indicador em M02 e M04 até chegarem os dados | RNF006 |
+| ST-MOB-TRV-07 | Ficheiro da sessão só com dados cifrados; ecrã técnico «Não» e sem token; `allowBackup=false` | RNF001 |
+
+Técnicas (I136, secção 13.2):
+
+- **Fechar e reabrir a aplicação.** Os ViewModels e o contentor de dependências são descartados e criados de novo, como num arranque do processo. Só a sessão guardada no dispositivo sobrevive.
+- **Falha de rede, erro 500 e atraso** (TRV-03 a TRV-06). Usam um intermediário no cliente HTTP do teste (`Intermediario`, um interceptor OkHttp), que faz três coisas:
+  - recusa a ligação (`ConnectException`, o mesmo erro de um backend parado ou de um túnel removido);
+  - devolve 500 só a `GET /me/animais`;
+  - retém a resposta real até o teste verificar o indicador, com espera por condição e libertação explícita.
+
+  Não devolve dados simulados: todos os outros pedidos vão ao backend real. Esta técnica substitui `adb reverse --remove` e o servidor intermédio separado da I136. O teste corre dentro do emulador e não pode remover o túnel, que é criado do lado do computador. O efeito na aplicação é o mesmo (`IOException` → «Sem ligação ao servidor…»).
+- **Revogar o token** (F001-06, F001-09). O teste lê o token do `TokenStorage` da aplicação e faz `POST /auth/logout` ou `GET /auth/me` diretamente ao backend real.
+
+O intermediário regista o método, a rota, o código e o cabeçalho `Authorization`, este último só em memória, para comparar com o token da sessão. Nada disto é escrito nos relatórios.
+
+As contas internas `admin` e `aux.carla` passaram a ter palavra-passe gerada na execução, como as restantes. São passadas como argumentos de instrumentação (`senhaAdmin`, `senhaRececao`, `senhaVetAna`, `senhaAuxCarla`) e retiradas dos registos.
 
 ## Espera, falhas e pipeline
 
