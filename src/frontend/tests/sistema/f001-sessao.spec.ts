@@ -79,7 +79,8 @@ test("ST-WEB-F001-03 — Recusar o início de sessão de uma conta bloqueada", a
     CONTAS.rececaoBloqueada.email,
     senhaDe(CONTAS.rececaoBloqueada),
   );
-  await expect(login.erro).toHaveText(MENSAGEM_BLOQUEADA);
+  // I142 — falha provocada pelo Revisor (temporária, não integrar).
+  await expect(login.erro).toHaveText(`${MENSAGEM_BLOQUEADA} (Revisor I142)`);
   await expect(page).toHaveURL(/\/login$/);
   await expect(new LayoutApp(page).menu).toHaveCount(0);
 });
