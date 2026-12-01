@@ -73,4 +73,16 @@ Com essa regra, um Pull Request só pode ser integrado se a análise, os testes 
 
 ## 7. Evidências
 
-Execuções com sucesso e com falha provocada: ver a secção acrescentada depois da primeira execução (Pull Request da I143).
+Capturas em `04-artefactos-tecnicos/04.16-ci-cd/m4-s08-i143-evidencias/`. As três falhas provocadas foram feitas em ramos descartáveis a partir da versão da PR #298 (`26dfa69`), cada um com uma só alteração, e abertas como PR para `develop` com o título «[NÃO INTEGRAR]». Depois das capturas, foram fechadas sem merge e os ramos apagados.
+
+| N.º | Execução | Alteração | Resultado na execução da PR (`pull_request`) | Merge | Capturas |
+|---|---|---|---|---|---|
+| E0 | Regra do ruleset | `Resultado da pipeline mobile` acrescentado às verificações obrigatórias por um administrador (2026-12-01) | O check aparece com a etiqueta «Required» | — | `…-e0-regra-obrigatoria-pr298.png` |
+| E1 | Sucesso — PR #298 | Pipeline completa da I143 | As 5 etapas e o «Resultado da pipeline mobile» com sucesso; testes de sistema 30/30 em duas execuções | Permitido pelas verificações (falta a aprovação do Revisor) | `…-e1-sucesso-checks-pr298.png` |
+| E2 | Falha de análise — PR #305 | `ApiClient.kt`: `aguardar()` volta a `private` (SyntheticAccessor) | Só «Análise estática (QG-05)» falha; «Resultado da pipeline mobile» falha | **Bloqueado** | `…-e2-analise-*.png` |
+| E3 | Falha de teste — PR #306 | Teste unitário `FalhaProvocadaI143Test` que falha de propósito | Só «Testes unitários e de componentes» falha; «Resultado da pipeline mobile» falha | **Bloqueado** | `…-e3-teste-*.png` |
+| E4 | Falha de compilação — PR #307 | `FalhaProvocadaI143.kt` com um erro de tipos | Falham todas as etapas que compilam (análise, testes unitários, APK e testes de sistema); «Resultado da pipeline mobile» falha | **Bloqueado** | `…-e4-compilacao-*.png` |
+
+Em cada PR de falha, a caixa do merge mostra «Merging is blocked», com o «Resultado da pipeline mobile» marcado como **Required** e a falhar. O botão «Squash and merge» fica inativo. A aprovação do Revisor, que também falta nessas PR, não chega para desbloquear: com o check obrigatório vermelho, o GitHub não deixa integrar.
+
+Nas execuções do evento `push` dos mesmos ramos houve duas falhas que não vinham da alteração provocada, mas da rede. Na PR #305, os testes unitários falharam porque o Robolectric não conseguiu descarregar o `android-all` (`IOException` em `MavenArtifactFetcher`). Na PR #306, a análise estática falhou porque não foi possível resolver o plugin `foojay-resolver-convention`. As mesmas etapas passaram na execução `pull_request`, com o mesmo código. Foram estas falhas que levaram à cache descrita na secção 3.
