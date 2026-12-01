@@ -151,8 +151,8 @@ fun criarHttpClient(config: AppConfig): OkHttpClient = OkHttpClient
     .callTimeout(config.timeout.toJavaDuration())
     .build()
 
-// internal e não private: evita o acessor sintético (Android Lint, SyntheticAccessor; I050).
-internal suspend fun Call.aguardar(): Response = suspendCancellableCoroutine { continuacao ->
+// I143 — FALHA PROVOCADA (não integrar): private provoca SyntheticAccessor (QG-05).
+private suspend fun Call.aguardar(): Response = suspendCancellableCoroutine { continuacao ->
     continuacao.invokeOnCancellation { cancel() }
     enqueue(
         object : Callback {
