@@ -11,17 +11,12 @@ namespace ClinicaVeterinaria.Api.Controllers;
 [ApiController]
 [Route("clientes")]
 [Produces("application/json")]
-public sealed class ClientesController : ControllerBase
+public sealed class ClientesController(IClientesService clientesService) : ControllerBase
 {
     private const string PerfisConsulta = Perfis.Administrador + "," + Perfis.Rececionista + "," + Perfis.Veterinario;
     private const string PerfisGestao = Perfis.Administrador + "," + Perfis.Rececionista;
 
-    private readonly IClientesService _clientesService;
-
-    public ClientesController(IClientesService clientesService)
-    {
-        _clientesService = clientesService;
-    }
+    private readonly IClientesService _clientesService = clientesService;
 
     /// <summary>EP-011 — Pesquisar clientes (Administrador, Rececionista, Veterinário).</summary>
     /// <response code="200">Página de clientes que correspondem à pesquisa, com o número de animais de cada um.</response>

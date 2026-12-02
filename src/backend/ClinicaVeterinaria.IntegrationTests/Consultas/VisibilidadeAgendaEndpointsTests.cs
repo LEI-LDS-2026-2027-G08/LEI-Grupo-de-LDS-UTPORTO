@@ -20,17 +20,12 @@ namespace ClinicaVeterinaria.IntegrationTests.Consultas;
 /// Confirmada). Os dois Auxiliares (com e sem autorização de apoio) leem a agenda; o Veterinário só
 /// vê as suas marcações; Administrador e Cliente recebem 403; sem token, 401.
 /// </remarks>
-public sealed class VisibilidadeAgendaEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class VisibilidadeAgendaEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string Periodo = "dataInicio=2026-10-14&dataFim=2026-11-05";
     private const string EmailVetAna = "vet.ana@clinica-g08.test";
-
-    public VisibilidadeAgendaEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     [Theory(DisplayName = "I093 (critério 4) — visibilidade da agenda (EP-023) e da marcação (EP-024) por perfil")]
     [InlineData("rececao@clinica-g08.test", 200, 5, false, 200)]

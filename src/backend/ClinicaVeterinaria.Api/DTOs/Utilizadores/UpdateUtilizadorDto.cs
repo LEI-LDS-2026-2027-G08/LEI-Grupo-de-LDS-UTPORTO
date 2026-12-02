@@ -28,5 +28,5 @@ public class UpdateUtilizadorDto
     [Required(AllowEmptyStrings = false, ErrorMessage = "O perfil é obrigatório.")]
     public string Perfil { get; set; } = string.Empty;
 
-    public bool PodeRegistarApoio { get; set; }
+    public bool? PodeRegistarApoio { get; set; }
 }

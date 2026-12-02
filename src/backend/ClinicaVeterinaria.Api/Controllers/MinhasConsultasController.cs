@@ -13,14 +13,9 @@ namespace ClinicaVeterinaria.Api.Controllers;
 /// </summary>
 [Route("me/consultas")]
 [Produces("application/json")]
-public sealed class MinhasConsultasController : ClienteAutenticadoControllerBase
+public sealed class MinhasConsultasController(IMinhasConsultasService minhasConsultasService) : ClienteAutenticadoControllerBase
 {
-    private readonly IMinhasConsultasService _minhasConsultasService;
-
-    public MinhasConsultasController(IMinhasConsultasService minhasConsultasService)
-    {
-        _minhasConsultasService = minhasConsultasService;
-    }
+    private readonly IMinhasConsultasService _minhasConsultasService = minhasConsultasService;
 
     /// <summary>EP-030 — Consultar as minhas marcações (Cliente).</summary>
     /// <remarks>

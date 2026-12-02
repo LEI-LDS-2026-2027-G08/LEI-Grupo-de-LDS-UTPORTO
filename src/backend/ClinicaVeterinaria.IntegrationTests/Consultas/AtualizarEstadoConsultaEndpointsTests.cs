@@ -17,8 +17,9 @@ namespace ClinicaVeterinaria.IntegrationTests.Consultas;
 /// (critério 4 da I093): cada transição inválida tem uma linha e confirma que nem o estado nem a
 /// versão (RowVersion) da marcação mudam.
 /// </summary>
-public sealed class AtualizarEstadoConsultaEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class AtualizarEstadoConsultaEndpointsTests(
+    IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailRececao =
@@ -29,12 +30,6 @@ public sealed class AtualizarEstadoConsultaEndpointsTests :
 
     private const string EmailVetBruno =
         "vet.bruno@clinica-g08.test";
-
-    public AtualizarEstadoConsultaEndpointsTests(
-        IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     [Theory(DisplayName = "IT-EP027-01, IT-EP027-02, IT-EP027-03 e IT-EP027-04 — as quatro transições válidas devolvem 204 e ficam persistidas")]
     [InlineData(EmailVetBruno, "Pendente", "Confirmada")]
