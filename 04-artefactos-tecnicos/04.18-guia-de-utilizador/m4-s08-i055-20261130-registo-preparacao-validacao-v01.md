@@ -3,12 +3,12 @@
 | Campo | Valor |
 |---|---|
 | Grupo / Issue | G08 / I055, GitHub #136 |
-| Data / Versão | 30/11/2026 / v01 |
+| Data / Versão | 30/11/2026 / v01; registo atualizado em 02/12/2026 |
 | Executor do artefacto | Ivan Cristiano Silva Mendes |
 | Guia | `m4-guia-utilizador-amostra-v01.pdf`; fonte editável `.md` com o mesmo nome |
 | Funcionalidade | Criar uma marcação na aplicação web, com o perfil Rececionista |
 | Código das capturas | `340da71cb862b14c7d7073160c9f307ef7451eda`, coincidente com `develop` na consulta de preparação |
-| Estado | Guia e capturas preparados. Validação por terceiro ainda não realizada; critério de aceitação 3 pendente. |
+| Estado | Validação por terceiro realizada em 01/12/2026 e registada abaixo; critério de aceitação 3 cumprido. Correção D1 sujeita a confirmação pelo Revisor; auditoria e autorização de integração pendentes. |
 
 ## 1. Preparação e percurso técnico
 
@@ -44,19 +44,35 @@ As seis capturas originais, sem sobreposições ou alterações dos dados aprese
 
 Na entrega final, confirmar que a versão da aplicação usada para a validação e as capturas continuam a corresponder à versão entregue. Alterações posteriores aos ecrãs ou ao percurso exigem nova conferência e, quando necessário, atualização das capturas.
 
-## 3. Validação por terceiro por realizar
+## 3. Validação por terceiro realizada
 
-**Resultado atual: não executada.** Ainda não há pessoa identificada, data de ensaio independente ou resultado que permita declarar cumprido o critério 3. Não se apresenta o percurso técnico da secção 1 como validação de um colega.
+**Resultado: funcionalidade concluída apenas com o PDF por um elemento que não é o autor do guia; critério de aceitação 3 cumprido.** Este registo transcreve a validação comunicada pelo Revisor na PR #301 e documentada no relatório de revisão. Não corresponde a uma nova execução realizada pelo autor em 02/12/2026.
 
-Para a validação real:
+| Campo | Validação realizada |
+|---|---|
+| Validador | André Filipe Moreira Mesquita, Revisor da I055, distinto do autor do guia, Ivan Cristiano Silva Mendes |
+| Data da execução | 01/12/2026; hora da execução não indicada pelo Revisor |
+| Versão do guia | `m4-guia-utilizador-amostra-v01.pdf`, v01 |
+| Aplicação e ambiente | Aplicação de `develop`, com base E2E; segundo o Revisor, sem alterações nos ecrãs desde `340da71cb862b14c7d7073160c9f307ef7451eda` |
+| Perfil | Rececionista |
+| Dados usados | Paciente Mia; Dra. Ana; 03/12/2026 às 10:30; motivo «Consulta de Rotina» |
+| Método | O validador seguiu sozinho os seis passos, apenas com o PDF, e confirmou a correspondência das instruções e capturas |
+| Evidência | Anexo A de `m4-s08-i055-20261201-relatorio-revisao-v01.pdf`, arquivado em `02-artefactos-de-qualidade-de-processo/02.04-revisoes`, no ramo `docs/s08`; confirmação e pedido de registo na [revisão da PR #301](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/pull/301#pullrequestreview-6142518225) |
 
-1. Escolher um elemento que não seja o autor do guia. Preparar uma sessão Rececionista num ambiente autorizado, com paciente registado e disponibilidade.
-2. Entregar apenas o PDF para a execução da funcionalidade. O colega escolhe um horário livre; o horário das 09:00 do exemplo já está ocupado na base I055 e não deve ser reutilizado.
-3. Deixar o colega seguir os seis passos sem instruções adicionais sobre a utilização. Se precisar de ajuda, registar qual foi o passo e o esclarecimento necessário.
-4. Registar numa atualização deste documento o nome do validador, a data e hora, a versão do guia e da aplicação, o paciente/dia/hora usados, o resultado de cada passo e se conseguiu concluir apenas com o guia.
-5. Guardar evidência da marcação criada e da confirmação do validador, sem palavras-passe ou tokens. Se houver dúvidas ou erros no guia, corrigi-los e repetir os passos afetados antes de concluir a validação.
+Os resultados seguintes registam a correspondência dos seis passos confirmada pelo Revisor:
 
-A verificação formal do Revisor e a auditoria são distintas da preparação técnica. Podem aproveitar a execução de um elemento que não seja o autor, desde que a execução real, os papéis e as evidências fiquem identificados; não se presume que já tenham ocorrido.
+| Passo | Resultado registado na validação | Estado |
+|---|---|---|
+| 1 — Abrir a Agenda | A Agenda e o acesso a Nova marcação correspondem ao guia e às capturas | Cumprido |
+| 2 — Procurar o paciente | O validador encontrou e selecionou Mia, usando a pesquisa descrita no guia | Cumprido |
+| 3 — Consultar os horários livres | Consultou a disponibilidade da Dra. Ana para 03/12/2026 e encontrou o horário das 10:30 | Cumprido |
+| 4 — Escolher o horário e rever os dados | Selecionou as 10:30 e preencheu «Consulta de Rotina», seguindo o guia | Cumprido |
+| 5 — Criar a marcação | Criou a marcação; o Revisor confirmou a correspondência deste passo ao guia e às capturas | Cumprido |
+| 6 — Verificar a marcação na Agenda | Encontrou a marcação de Mia na Agenda. Nesta execução, o estado final foi Confirmada, porque carregou também em «Confirmar marcação» | Cumprido, com ação adicional identificada |
+
+A criação descrita no guia produz o estado **Pendente**. O estado **Confirmada** observado na validação resulta da ação adicional «Confirmar marcação» efetuada pelo validador; não é apresentado como o estado inicial da marcação nem como uma alteração ao resultado esperado do guia.
+
+A validação independente fica assim identificada e separada do ensaio técnico da secção 1. A confirmação da correção D1 pelo Revisor, a auditoria e a autorização de integração continuam pendentes.
 
 ## 4. Estado dos critérios
 
@@ -64,11 +80,12 @@ A verificação formal do Revisor e a auditoria são distintas da preparação t
 |---|---|
 | 1 — Uma funcionalidade, público-alvo e pré-requisitos | Preparado no guia: criar uma marcação como Rececionista |
 | 2 — Instrução, resultado e captura em cada passo | Preparado: seis passos, seis capturas da versão identificada; PDF conferido visualmente |
-| 3 — Execução apenas com o guia por quem não é o autor | Pendente de execução e registo real por terceiro |
-| Revisão, auditoria e autorização de integração | Pendentes; não foi publicada review nem efetuado merge nesta preparação |
+| 3 — Execução apenas com o guia por quem não é o autor | Cumprido: validação por André Filipe Moreira Mesquita em 01/12/2026; seis passos registados na secção 3 e capturas no anexo A do relatório de revisão |
+| Revisão, auditoria e autorização de integração | Revisão realizada; D1 registada nesta atualização e a aguardar confirmação pelo Revisor. Auditoria e autorização de integração pendentes |
 
 ## Histórico
 
 | Versão | Data | Alteração |
 |---|---|---|
 | v01 | 30/11/2026 | Guia, capturas e preparação técnica; regista explicitamente a validação independente ainda por realizar |
+| v01 — atualização do registo | 02/12/2026 | Regista a validação independente de 01/12/2026 comunicada pelo Revisor, os resultados dos seis passos e o cumprimento do critério 3; identifica a confirmação adicional da marcação e mantém pendentes a confirmação da D1 e a auditoria |
