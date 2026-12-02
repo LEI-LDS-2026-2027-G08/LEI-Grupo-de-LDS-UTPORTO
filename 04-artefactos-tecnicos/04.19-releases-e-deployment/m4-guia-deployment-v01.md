@@ -96,14 +96,14 @@ Contacto: canal de comunicação do grupo (Discord) e e-mail institucional da ES
 
 **Passos.**
 
-1. Confirmar se a versão a publicar traz migrações novas face à que está no ar:
+1. Confirmar se a versão a publicar traz migrações novas face à que está no ar (lista só os ficheiros de migração **acrescentados**; alterações só de fins de linha ou de formatação não contam):
 
    ```powershell
-   git diff --stat ⟨commit-no-ar⟩ ⟨commit⟩ -- src/backend/ClinicaVeterinaria.Infrastructure/Migrations
+   git diff --name-status --diff-filter=A ⟨commit-no-ar⟩ ⟨commit⟩ -- src/backend/ClinicaVeterinaria.Infrastructure/Migrations
    ```
 
-2. Se não houver diferenças, não há nada a fazer: segue para P3.
-3. Se houver migrações novas: a API aplica-as no primeiro arranque depois da publicação (P3), sem passo manual.
+2. Lista vazia = sem migrações novas: não há nada a fazer; segue para P3.
+3. Se aparecerem ficheiros (linhas `A …_⟨Nome⟩.cs`), há migrações novas: a API aplica-as no primeiro arranque depois da publicação (P3), sem passo manual.
 4. Só se a aplicação no arranque falhar, aplicá-las à mão: no servidor `sql-clinica-g08-us`, *Networking → Add your client IPv4 address → Save*; depois, em `src/backend`:
 
    ```powershell
@@ -118,7 +118,7 @@ Contacto: canal de comunicação do grupo (Discord) e e-mail institucional da ES
 
 **Critério de falha.** A API não arranca e o *Log stream* do App Service mostra um erro de migração. Fazer o passo 4. Se continuar a falhar, reverter (P7). **Nunca** usar `scripts/reposicao-base-dados.ps1` neste ambiente: apaga a base, e a base recriada perde a oferta gratuita.
 
-No ensaio da I145, entre `bf68c70` e `b2a01e7` não havia migrações novas.
+No ensaio da I145, entre `bf68c70` e `b2a01e7` não havia migrações novas: a lista do passo 1 sai vazia. Um `git diff --stat` mostraria 7 ficheiros de migração alterados, mas são só fins de linha (uniformização da formatação em `bd2d5ff`).
 
 ### P3 — Publicação do backend/API
 
@@ -235,6 +235,14 @@ O artefacto `i142-frontend-web-dist` do Frontend CI **não** serve para publicar
 
 **Pré-requisitos.** JDK 21 e Android SDK; a API publicada (P3); para testar, um emulador ou telemóvel com Android 8.0 ou superior (minSdk 26).
 
+Numa worktree nova não existe `local.properties`, e o Gradle não encontra o Android SDK. Antes do passo 1, na mesma consola, indicar a pasta do SDK (a predefinida do Android Studio):
+
+```powershell
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+```
+
+Em alternativa, criar `src\frontend-mobile\local.properties` (não versionado) com `sdk.dir=C\:\\Users\\⟨utilizador⟩\\AppData\\Local\\Android\\Sdk`.
+
 **Passos.**
 
 1. Numa worktree no commit a publicar, na pasta `src\frontend-mobile`, compilar com a API pública:
@@ -263,7 +271,7 @@ O artefacto `i142-frontend-web-dist` do Frontend CI **não** serve para publicar
 
 **Resultado esperado.** A instalação termina com «Success»; o ecrã técnico mostra a API pública; o Cliente inicia sessão e vê os seus animais.
 
-**Critério de falha.** O ecrã técnico mostra `10.0.2.2` ou `localhost`: o APK foi compilado sem `-PapiBaseUrl`, por isso recompilar. «Sem ligação ao servidor» com a API a responder no browser: confirmar a rede do emulador e repetir depois de a API acordar (secção 5, arranque a frio). O APK do Mobile CI (`i143-apk-debug`) **não** serve para avaliação: aponta para `http://10.0.2.2:5159`.
+**Critério de falha.** O Gradle termina com «SDK location not found»: falta indicar o SDK (pré-requisitos). O ecrã técnico mostra `10.0.2.2` ou `localhost`: o APK foi compilado sem `-PapiBaseUrl`, por isso recompilar. «Sem ligação ao servidor» com a API a responder no browser: confirmar a rede do emulador e repetir depois de a API acordar (secção 5, arranque a frio). O APK do Mobile CI (`i143-apk-debug`) **não** serve para avaliação: aponta para `http://10.0.2.2:5159`.
 
 ### P6 — Validação pós-deployment
 
@@ -362,6 +370,7 @@ Usar quando P6 falha por causa da versão nova, ou quando é detetado um defeito
 | Web publicado mas com erro de rede ao iniciar sessão | Origem do web em falta no CORS da API | P1, passo 4 |
 | Endereço direto (por exemplo `/agenda`) dá 404 | `staticwebapp.config.json` em falta no `dist` | P4, passo 2 |
 | App sem ligação com a API a responder | APK compilado sem `-PapiBaseUrl`, ou túnel `adb reverse` antigo | P5 |
+| Gradle: «SDK location not found» | Worktree nova sem `local.properties` | P5, pré-requisitos (`ANDROID_HOME`) |
 
 ## 6. Correspondência com o ensaio (I145) e com os critérios de aceitação
 
@@ -393,3 +402,4 @@ O procedimento de reversão da I104 (`04.16-ci-cd/m3-v03/README.md`, secção 7,
 | Versão | Data | Alteração |
 |---|---|---|
 | v01 | 2026-12-02 | Primeira versão, a partir do ensaio da I145 |
+| v01 (correção) | 2026-12-03 | Correções D1 e D2 da revisão: P2 deteta só migrações acrescentadas (`--diff-filter=A`); P5 indica a localização do Android SDK (`ANDROID_HOME`) |
