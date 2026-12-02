@@ -13,14 +13,9 @@ namespace ClinicaVeterinaria.Api.Controllers;
 [Route("veterinarios")]
 [Produces("application/json")]
 [Authorize(Policy = PoliticasAutorizacao.Rececionista)]
-public sealed class VeterinariosController : ControllerBase
+public sealed class VeterinariosController(IVeterinariosService veterinariosService) : ControllerBase
 {
-    private readonly IVeterinariosService _veterinariosService;
-
-    public VeterinariosController(IVeterinariosService veterinariosService)
-    {
-        _veterinariosService = veterinariosService;
-    }
+    private readonly IVeterinariosService _veterinariosService = veterinariosService;
 
     /// <summary>EP-021 — Listar veterinários (Rececionista).</summary>
     /// <response code="200">Veterinários com conta ativa, ordenados por nome.</response>

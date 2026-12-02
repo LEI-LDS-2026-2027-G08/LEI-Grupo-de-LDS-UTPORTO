@@ -11,14 +11,9 @@ namespace ClinicaVeterinaria.Api.Controllers;
 [ApiController]
 [Route("auth")]
 [Produces("application/json")]
-public sealed class AuthController : ControllerBase
+public sealed class AuthController(IAuthService authService) : ControllerBase
 {
-    private readonly IAuthService _authService;
-
-    public AuthController(IAuthService authService)
-    {
-        _authService = authService;
-    }
+    private readonly IAuthService _authService = authService;
 
     /// <summary>EP-001 — Iniciar sessão (todos os perfis).</summary>
     /// <response code="200">Credenciais válidas de conta ativa; devolve o JWT (HS256, 8 horas).</response>

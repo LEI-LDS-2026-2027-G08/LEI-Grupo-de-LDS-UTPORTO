@@ -3,16 +3,11 @@ using System.Text.Json;
 
 namespace ClinicaVeterinaria.IntegrationTests.Infraestrutura;
 
-public sealed class AutenticacaoInfraestruturaTests :
-    TesteIntegracaoBase,
+public sealed class AutenticacaoInfraestruturaTests(
+    IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
-    public AutenticacaoInfraestruturaTests(
-        IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
-
     [Theory(
         DisplayName =
             "IT-EP003-01 / I091 — cliente autenticado por perfil acede a /auth/me")]

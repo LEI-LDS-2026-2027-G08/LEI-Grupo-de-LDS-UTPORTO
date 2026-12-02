@@ -16,19 +16,14 @@ namespace ClinicaVeterinaria.IntegrationTests.Consultas;
 /// I074 — EP-026 (PUT /consultas/{id}) com API real e SQL Server.
 /// Casos IT-EP026-01 a IT-EP026-08 da especificação de integração.
 /// </summary>
-public sealed class AtualizarConsultaEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class AtualizarConsultaEndpointsTests(
+    IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailRececao = "rececao@clinica-g08.test";
     private const string EmailVetAna = "vet.ana@clinica-g08.test";
     private const string EmailVetBruno = "vet.bruno@clinica-g08.test";
-
-    public AtualizarConsultaEndpointsTests(
-        IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     [Theory(DisplayName = "IT-EP026-01 — Pendente ou Confirmada é alterada para horário livre, com novo ETag")]
     [InlineData(EmailVetBruno, "Pendente")]

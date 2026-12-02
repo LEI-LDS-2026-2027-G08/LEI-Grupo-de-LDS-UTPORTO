@@ -17,8 +17,8 @@ namespace ClinicaVeterinaria.IntegrationTests.Consultas;
 /// M4 Luna/vet.bruno 2026-11-04 14:30 Pendente e M5 Bobi/vet.ana 2026-11-05 11:00 Pendente.
 /// Casos IT-EP023-01 a 05 e IT-EP024-01 a 05 da Especificação dos Testes de Integração (I030).
 /// </summary>
-public sealed class ConsultasEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class ConsultasEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailRececao = "rececao@clinica-g08.test";
@@ -26,11 +26,6 @@ public sealed class ConsultasEndpointsTests :
     private const string EmailVetBruno = "vet.bruno@clinica-g08.test";
     private const string EmailAuxSemApoio = "aux.diogo@clinica-g08.test";
     private const string Periodo = "dataInicio=2026-10-14&dataFim=2026-11-05";
-
-    public ConsultasEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     // ----- EP-023 — Consultar agenda -----
     [Fact(DisplayName = "IT-EP023-01 — a Rececionista consulta a agenda do período, por data e hora")]

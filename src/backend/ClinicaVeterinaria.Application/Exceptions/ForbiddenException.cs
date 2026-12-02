@@ -6,10 +6,6 @@ using System.Threading.Tasks;
 
 namespace ClinicaVeterinaria.Application.Exceptions;
 
-public sealed class ForbiddenException : Exception
+public sealed class ForbiddenException(string message) : Exception(message)
 {
-    public ForbiddenException(string message)
-        : base(message)
-    {
-    }
 }
