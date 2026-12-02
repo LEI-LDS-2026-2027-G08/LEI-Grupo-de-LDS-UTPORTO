@@ -764,7 +764,7 @@ Total: 67 regras (38 de 400, 16 de 422 e 13 de 403, 409 e 412), todas com casos 
 | `ClinicaDbContext`: mapeamentos, restrições `CHECK` e `UNIQUE`, `HasData` e migrações | Só o SQL Server aplica as restrições; os duplos (InMemory ou Moq) não as aplicam. | Script de reposição da I062 e testes de integração (CT-TRV-05). |
 | Unicidade com pedidos simultâneos (dois pedidos com o mesmo e-mail ou NIF) | A verificação prévia do serviço é testada; a garantia final é o índice `UQ_*`. | Testes de integração. |
 | Comparação de texto sem distinção de maiúsculas e ordenação | Dependem da *collation* `Latin1_General_100_CI_AS` da base de dados. | Testes de integração (PA-13). |
-| `RowVersion` e resposta 409 por `DbUpdateConcurrencyException` | O SQL Server é que preenche a `RowVersion`; um fornecedor em memória não a atualiza (decisão D-10). A comparação do `If-Match` (412) tem casos unitários. | IT-CONC-01 a IT-CONC-05 (CT-F003-09). |
+| `RowVersion` e resposta 412 por `DbUpdateConcurrencyException` | O SQL Server é que preenche a `RowVersion`; um fornecedor em memória não a atualiza (decisão D-10). A comparação do `If-Match` (412) tem casos unitários. | IT-CONC-01 a IT-CONC-05 (CT-F003-09). |
 | Atomicidade e persistência após 201/200/204 | Exigem transações e uma leitura posterior real. | CT-TRV-05, CT-TRV-06. |
 | CORS (`ETag` exposto e `If-Match` aceite) | Configuração do *pipeline*. | CT-F003-09. |
 | `Program.cs`, `DependencyInjection.cs` e ligação da configuração | Código de arranque, excluído da medição de cobertura (Plano de Testes, secção 9). A validação da secção `Jwt` tem casos unitários (`JwtOptionsValidator`). | Arranque da API e testes de integração. |

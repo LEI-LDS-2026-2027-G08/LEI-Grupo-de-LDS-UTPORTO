@@ -28,7 +28,7 @@
 | UC08 | A precondição «Existem animais associados à respetiva conta» foi retirada, porque contradizia a alternativa A1 (Cliente sem animais). Acrescentados o diagrama do fluxo, a correspondência com a API (EP-019 e EP-020), a lista dos dados básicos apresentados e a exceção E2 (animal inexistente). |
 | UC09 | Acrescentado o parágrafo «Papel do Administrador»: o Administrador só define o horário de funcionamento (RF019, EP-009 e EP-010) e não consulta nem altera marcações. O resto do texto mantém-se. |
 | UC12 | Reescrito para coincidir com a API v02: um único registo clínico por consulta (notas, diagnóstico, tratamentos e prescrições), criado uma vez (EP-031) e atualizado depois (EP-032), em vez de quatro registos separados. A precondição passa a exigir sempre uma consulta, atribuída ao Veterinário e Confirmada ou Realizada. Novas exceções: dados inválidos (400), consulta inexistente (404), consulta com registo (409), consulta Pendente ou Cancelada (422) e sem permissão ou consulta de outro Veterinário (403). Os fluxos alternativos passam a atualizar, consultar um registo e consultar o histórico. Acrescentados o diagrama do fluxo e a correspondência com a API. |
-| UC13 | Retirada a exceção «informação sem autorização de consulta», que não tem correspondência na API v02 (o Auxiliar lê o registo clínico completo); passa a exceção «registo ou paciente inexistente» (404). Retirada a precondição «Existe informação clínica disponibilizada às suas funções». Acrescentados o diagrama do fluxo e a correspondência com a API (EP-033 e EP-034). A decisão fica por confirmar na revisão. |
+| UC13 | Retirada a exceção «informação sem autorização de consulta», que não tem correspondência na API v02 (o Auxiliar lê o registo clínico completo); passa a exceção «registo ou paciente inexistente» (404). Retirada a precondição «Existe informação clínica disponibilizada às suas funções». Acrescentados o diagrama do fluxo e a correspondência com a API (EP-033 e EP-034). A decisão ficou por confirmar na revisão da v02. Esta regra foi posteriormente revista na v03, que restringe a leitura do Auxiliar Veterinário à informação clínica autorizada. |
 | UC14, UC15, UC18 | Passam a **fora do âmbito** (F005 e F007, Declaração de Âmbito v05). Saem do diagrama geral. A numeração mantém-se reservada. |
 | Restantes | Sem alterações de conteúdo. |
 
@@ -1162,7 +1162,7 @@ stop
 | Passo | Endpoint | Resultado |
 |---|---|---|
 | 1 a 4 — consultar um registo clínico | EP-033 `GET /registos-clinicos/{id}` | 200 com tratamentos, prescrições e contexto, sem `notasClinicas` nem `diagnostico`; 404 se não existir (E1) |
-| 1 a 4 — consultar o histórico do paciente | EP-034 `GET /animais/{id}/historico-clinico` | 200 com os resumos do paciente sem diagnóstico; abrir EP-033 para consultar tratamentos e prescrições; 404 se o paciente não existir (E1) |
+| 1 a 4 — consultar o histórico do paciente | EP-034 `GET /animais/{id}/historico-clinico` | 200 com os resumos do paciente, sem notas clínicas nem diagnóstico; abrir EP-033 para consultar tratamentos e prescrições; 404 se o paciente não existir (E1) |
 | E2 — tentativa de criar ou alterar | EP-031 `POST /registos-clinicos` e EP-032 `PUT /registos-clinicos/{id}` | 403: estes endpoints são só do perfil Veterinário |
 
 ---

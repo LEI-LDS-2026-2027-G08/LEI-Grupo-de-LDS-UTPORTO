@@ -996,7 +996,7 @@ Executar duas alterações concorrentes sobre a mesma `RowVersion`, sem `If-Matc
 
 - apenas uma alteração é efetivamente persistida;
 - a outra operação deteta `DbUpdateConcurrencyException`;
-- a API devolve `409 Conflict`.
+- a API devolve `412 Precondition Failed`.
 
 ---
 

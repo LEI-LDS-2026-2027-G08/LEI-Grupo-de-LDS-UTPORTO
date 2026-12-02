@@ -926,7 +926,7 @@ Para demonstrar a organização em camadas definida na Arquitetura, apresenta-se
 |---|---|---|
 | `ConsultasController` | Controller | Recebe os pedidos HTTP já sujeitos à autenticação/autorização do backend, delega a lógica ao serviço e devolve as respostas JSON. |
 | `IConsultasService` | Interface | Define o contrato das operações de negócio do módulo de Consultas. |
-| `ConsultasService` | Service | Implementa a lógica de negócio, incluindo regras de transição de estado e verificação de disponibilidade do veterinário. Converte a entidade `Marcacao` nos DTOs de resposta. Nas alterações de EP-026, EP-027 e EP-028 usa `RowVersion` como token de concorrência: copia o `If-Match` para o valor original; se o `If-Match` já não corresponder à versão atual devolve 412 e, se a gravação falhar com `DbUpdateConcurrencyException` (duas gravações simultâneas), devolve 409. |
+| `ConsultasService` | Service | Implementa a lógica de negócio, incluindo regras de transição de estado e verificação de disponibilidade do veterinário. Converte a entidade `Marcacao` nos DTOs de resposta. Nas alterações de EP-026, EP-027 e EP-028 usa `RowVersion` como token de concorrência: copia o `If-Match` para o valor original; se o `If-Match` já não corresponder à versão atual devolve 412 e, se a gravação falhar com `DbUpdateConcurrencyException` (duas gravações simultâneas), devolve 412. |
 | `ClinicaDbContext` | DbContext | Gere a ligação à base de dados SQL Server, mapeia as entidades de domínio utilizando a abordagem Code-First (DbSets) e assegura as migrações. |
 | `CreateConsultaDto` | DTO de entrada | Estrutura de dados de entrada para o registo de uma consulta (EP-025). |
 | `UpdateEstadoConsultaDto` | DTO de entrada | Estrutura de dados de entrada para a alteração do estado (EP-027). |
@@ -1056,7 +1056,7 @@ As assinaturas concretas dos endpoints são as definidas em `m3-documentacao-api
 ## 8. Regras de consistência do modelo
 
 - `Funcionario.PodeRegistarApoio` só tem efeito para o perfil `AuxiliarVeterinario` e é verificado antes de criar `InformacaoApoio` (RF027).
-- `Marcacao.RowVersion` é o token de concorrência da marcação: nunca é escrita pelo backend, só lida e comparada. Se `If-Match` não corresponder à versão atual, o serviço devolve 412 e não altera a marcação; se a gravação falhar com `DbUpdateConcurrencyException` (duas gravações simultâneas), devolve 409 e também não a altera (EP-026, EP-027, EP-028).
+- `Marcacao.RowVersion` é o token de concorrência da marcação: nunca é escrita pelo backend, só lida e comparada. Se `If-Match` não corresponder à versão atual, o serviço devolve 412 e não altera a marcação; se a gravação falhar com `DbUpdateConcurrencyException` (duas gravações simultâneas), devolve 412 e também não a altera (EP-026, EP-027, EP-028).
 - `HorarioFuncionamento` admite vários períodos no mesmo dia; o serviço rejeita períodos sobrepostos antes da persistência (RF019).
 - a criação e atualização de pacientes utiliza apenas os dados administrativos definidos no contrato da API; o e-mail do Cliente pertence a `Utilizador.Email`.
 - as entidades de domínio não são devolvidas pela API; qualquer resposta passa por um DTO, que nunca inclui `PasswordHash`.
