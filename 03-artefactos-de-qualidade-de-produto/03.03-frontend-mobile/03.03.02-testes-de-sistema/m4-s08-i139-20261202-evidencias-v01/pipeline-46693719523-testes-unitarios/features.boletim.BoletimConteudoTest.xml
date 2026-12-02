@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.features.boletim.BoletimConteudoTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:31.569Z" hostname="runnervm3lb7s" time="0.58">
+  <properties/>
+  <testcase name="mostra as proximas administracoes com as datas da API" classname="pt.ipp.estg.g08.clinica.features.boletim.BoletimConteudoTest" time="0.107"/>
+  <testcase name="so ha a acao Voltar, sem registar ou alterar administracoes" classname="pt.ipp.estg.g08.clinica.features.boletim.BoletimConteudoTest" time="0.089"/>
+  <testcase name="secao sem registos mostra a indicacao propria" classname="pt.ipp.estg.g08.clinica.features.boletim.BoletimConteudoTest" time="0.069"/>
+  <testcase name="as listas seguem a ordem devolvida pela API" classname="pt.ipp.estg.g08.clinica.features.boletim.BoletimConteudoTest" time="0.086"/>
+  <testcase name="animal sem registos de profilaxia mostra o estado vazio (UC17 A1)" classname="pt.ipp.estg.g08.clinica.features.boletim.BoletimConteudoTest" time="0.053"/>
+  <testcase name="boletim de animal de outro Cliente mostra so a mensagem (UC17 E1)" classname="pt.ipp.estg.g08.clinica.features.boletim.BoletimConteudoTest" time="0.065"/>
+  <testcase name="mostra o historico de vacinacoes e desparasitacoes" classname="pt.ipp.estg.g08.clinica.features.boletim.BoletimConteudoTest" time="0.106"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
