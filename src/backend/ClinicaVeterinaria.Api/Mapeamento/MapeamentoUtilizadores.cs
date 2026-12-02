@@ -26,7 +26,7 @@ internal static class MapeamentoUtilizadores
         Email = origem.Email,
         Telefone = origem.Telefone,
         Perfil = origem.Perfil,
-        PodeRegistarApoio = origem.PodeRegistarApoio,
+        PodeRegistarApoio = origem.PodeRegistarApoio ?? false,
         PasswordInicial = origem.PasswordInicial,
     };
 
@@ -36,7 +36,7 @@ internal static class MapeamentoUtilizadores
         Email = origem.Email,
         Telefone = origem.Telefone,
         Perfil = origem.Perfil,
-        PodeRegistarApoio = origem.PodeRegistarApoio,
+        PodeRegistarApoio = origem.PodeRegistarApoio ?? false,
     };
 
     public static UtilizadorDto ParaDto(this DetalheUtilizador origem) => new()

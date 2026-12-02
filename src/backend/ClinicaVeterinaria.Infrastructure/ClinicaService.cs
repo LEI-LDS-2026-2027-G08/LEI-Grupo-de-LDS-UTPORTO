@@ -11,21 +11,15 @@ namespace ClinicaVeterinaria.Infrastructure;
 /// Dados gerais, configurações e horário de funcionamento da clínica (EP-009, EP-010).
 /// O horário gravado aqui é a fonte única usada no cálculo das disponibilidades (I071).
 /// </summary>
-public sealed class ClinicaService : IClinicaService
+public sealed class ClinicaService(ClinicaDbContext db, TimeProvider relogio) : IClinicaService
 {
     private const byte IdClinica = 1;
     private const string ChaveDuracaoConsulta = "DuracaoPadraoConsultaMinutos";
     private const string DescricaoDuracaoConsulta = "Duração por omissão de uma consulta, em minutos (EP-009 e EP-010).";
     private const int DuracaoConsultaPorOmissao = 30;
 
-    private readonly ClinicaDbContext _db;
-    private readonly TimeProvider _relogio;
-
-    public ClinicaService(ClinicaDbContext db, TimeProvider relogio)
-    {
-        _db = db;
-        _relogio = relogio;
-    }
+    private readonly ClinicaDbContext _db = db;
+    private readonly TimeProvider _relogio = relogio;
 
     public async Task<DadosClinica> ObterAsync()
     {

@@ -15,18 +15,12 @@ namespace ClinicaVeterinaria.Infrastructure;
 /// O cálculo dos horários livres está em <see cref="CalculadoraDisponibilidade"/>; este serviço só
 /// lê os dados (horário da clínica, duração das consultas e marcações) e prepara a resposta.
 /// </summary>
-public sealed class VeterinariosService : IVeterinariosService
+public sealed class VeterinariosService(ClinicaDbContext db, TimeProvider relogio) : IVeterinariosService
 {
     private const string MensagemNaoEncontrado = "O veterinário indicado não existe ou não está ativo.";
 
-    private readonly ClinicaDbContext _db;
-    private readonly TimeProvider _relogio;
-
-    public VeterinariosService(ClinicaDbContext db, TimeProvider relogio)
-    {
-        _db = db;
-        _relogio = relogio;
-    }
+    private readonly ClinicaDbContext _db = db;
+    private readonly TimeProvider _relogio = relogio;
 
     public async Task<IReadOnlyList<ReferenciaVeterinario>> ListarAsync()
     {

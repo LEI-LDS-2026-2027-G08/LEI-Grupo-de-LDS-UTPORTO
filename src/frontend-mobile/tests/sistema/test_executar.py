@@ -1,4 +1,4 @@
-"""Regressões do orquestrador; não substituem os 18 cenários no emulador."""
+"""Regressões do orquestrador; não substituem os 30 cenários (I137 e I138) no emulador."""
 
 import argparse
 import contextlib
@@ -81,12 +81,14 @@ class OrquestradorTests(unittest.TestCase):
             environment = self.ambiente()
         results = self.mobile / "app/build/outputs/androidTest-results/connected/debug"
         results.mkdir(parents=True)
-        suite = ET.Element("testsuite", tests="18", failures="0", errors="0", skipped="0")
+        suite = ET.Element("testsuite", tests="30", failures="0", errors="0", skipped="0")
         for index in range(18):
             ET.SubElement(suite, "testcase", classname=executar.CLASS, name=str(index))
+        for index in range(12):
+            ET.SubElement(suite, "testcase", classname=executar.CLASS_I138, name=str(index))
         ET.ElementTree(suite).write(results / "TEST-suite.xml", encoding="utf-8")
         process = Mock()
-        process.stdout = [environment.passwords["cliente.joao"] + "\n"]
+        process.stdout = [environment.passwords["cliente.joao"] + " " + environment.passwords["admin"] + "\n"]
         process.wait.return_value = 0
         environment.adb_run = Mock()
         with patch.object(executar, "WINDOWS", True), patch.object(executar.subprocess, "Popen", return_value=process) as popen, \
@@ -98,7 +100,38 @@ class OrquestradorTests(unittest.TestCase):
         self.assertTrue(environment.repetitions[0]["passou"])
         log = (environment.output / "execucao-1/gradle.log").read_text(encoding="utf-8")
         self.assertNotIn(environment.passwords["cliente.joao"], log)
+        self.assertNotIn(environment.passwords["admin"], log)
         self.assertIn("[omitido]", log)
+        comando = popen.call_args.args[0]
+        self.assertIn("-Pandroid.testInstrumentationRunnerArguments.package=pt.ipp.estg.g08.clinica.sistema",
+                      comando)
+        self.assertTrue(all(classe.startswith(executar.PACOTE_SISTEMA + ".") for classe in executar.CLASSES))
+        for argumento in ("senhaAdmin", "senhaRececao", "senhaVetAna", "senhaAuxCarla"):
+            self.assertTrue(any(f".{argumento}=" in parte for parte in comando), argumento)
+
+    def test_so_18_cenarios_da_i137_nao_aprovam_a_suite_completa(self):
+        environment = self.ambiente()
+        results = self.mobile / "app/build/outputs/androidTest-results/connected/debug"
+        results.mkdir(parents=True)
+        suite = ET.Element("testsuite", tests="18", failures="0", errors="0", skipped="0")
+        for index in range(18):
+            ET.SubElement(suite, "testcase", classname=executar.CLASS, name=str(index))
+        ET.ElementTree(suite).write(results / "TEST-suite.xml", encoding="utf-8")
+        process = Mock()
+        process.stdout = []
+        process.wait.return_value = 0
+        environment.adb_run = Mock()
+        with patch.object(executar.subprocess, "Popen", return_value=process), \
+                contextlib.redirect_stdout(io.StringIO()), self.assertRaises(RuntimeError):
+            environment.test(1)
+        self.assertFalse(environment.repetitions[0]["passou"])
+
+    def test_caso_isolado_usa_a_classe_certa(self):
+        self.assertEqual(executar.CLASS_I138, executar.classe_do_caso("ST-MOB-TRV-03"))
+        self.assertEqual(executar.CLASS_I138, executar.classe_do_caso("ST-MOB-F001-09"))
+        self.assertEqual(executar.CLASS, executar.classe_do_caso("ST-MOB-F001-04"))
+        self.assertEqual(executar.CLASS, executar.classe_do_caso("ST-MOB-F006-01"))
+        self.assertEqual(12, len(executar.CASOS_I138))
 
     def test_windows_termina_so_a_arvore_do_pid_criado(self):
         process = Mock(pid=701)

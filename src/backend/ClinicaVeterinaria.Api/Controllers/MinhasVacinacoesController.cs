@@ -13,14 +13,9 @@ namespace ClinicaVeterinaria.Api.Controllers;
 /// </summary>
 [Route("me/animais/{id:int}/vacinacoes")]
 [Produces("application/json")]
-public sealed class MinhasVacinacoesController : ClienteAutenticadoControllerBase
+public sealed class MinhasVacinacoesController(IVacinacoesService vacinacoesService) : ClienteAutenticadoControllerBase
 {
-    private readonly IVacinacoesService _vacinacoesService;
-
-    public MinhasVacinacoesController(IVacinacoesService vacinacoesService)
-    {
-        _vacinacoesService = vacinacoesService;
-    }
+    private readonly IVacinacoesService _vacinacoesService = vacinacoesService;
 
     /// <summary>EP-044 — Consultar boletim do meu animal (Cliente).</summary>
     /// <remarks>

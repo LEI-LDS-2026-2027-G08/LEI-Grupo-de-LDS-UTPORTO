@@ -1,0 +1,111 @@
+C:\LDS\LEI-Grupo-de-LDS-UTPORTO\src\frontend-mobile\app\src\androidTest\java\pt\ipp\estg\g08\clinica\sistema\FluxosClienteSistemaTest.kt:187: Warning: Do not hardcode "/sdcard/"; use Environment.getExternalStorageDirectory().getPath() instead [SdCardPath]
+            val pasta = "/sdcard/Download/i137/$execucao"
+                         ~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SdCardPath":
+   Your code should not reference the /sdcard path directly; instead use
+   Environment.getExternalStorageDirectory().getPath().
+
+   Similarly, do not reference the /data/data/ path directly; it can vary in
+   multi-user scenarios. Instead, use Context.getFilesDir().getPath().
+
+   https://developer.android.com/training/data-storage#filesExternal
+
+C:\LDS\LEI-Grupo-de-LDS-UTPORTO\src\frontend-mobile\app\src\main\java\pt\ipp\estg\g08\clinica\core\api\ApiClient.kt:123: Warning: Access to private method aguardar of class ApiClientKt requires synthetic accessor [SyntheticAccessor]
+                httpClient.newCall(pedidoFinal).aguardar()
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\LDS\LEI-Grupo-de-LDS-UTPORTO\src\frontend-mobile\app\src\androidTest\java\pt\ipp\estg\g08\clinica\sistema\FluxosClienteSistemaTest.kt:63: Warning: Access to private method preparar of class FluxosClienteSistemaTest requires synthetic accessor [SyntheticAccessor]
+                    preparar()
+                    ~~~~~~~~
+C:\LDS\LEI-Grupo-de-LDS-UTPORTO\src\frontend-mobile\app\src\androidTest\java\pt\ipp\estg\g08\clinica\sistema\FluxosClienteSistemaTest.kt:66: Warning: Access to private method capturarFalha of class FluxosClienteSistemaTest requires synthetic accessor [SyntheticAccessor]
+                    capturarFalha(descricao)
+                    ~~~~~~~~~~~~~
+
+   Explanation for issues of type "SyntheticAccessor":
+   A private inner class which is accessed from the outer class will force the
+   compiler to insert a synthetic accessor; this means that you are causing
+   extra overhead. This is not important in small projects, but is important
+   for large apps running up against the 64K method handle limit, and
+   especially for libraries where you want to make sure your library is as
+   small as possible for the cases where your library is used in an app
+   running up against the 64K limit.
+
+C:\LDS\LEI-Grupo-de-LDS-UTPORTO\src\frontend-mobile\app\src\main\res\values\strings.xml:5: Warning: Duplicate string value Consultas, used in m04_titulo and nav_consultas [DuplicateStrings]
+    <string name="nav_consultas">Consultas</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    C:\LDS\LEI-Grupo-de-LDS-UTPORTO\src\frontend-mobile\app\src\main\res\values\strings.xml:31: Duplicates value in nav_consultas
+C:\LDS\LEI-Grupo-de-LDS-UTPORTO\src\frontend-mobile\app\src\main\res\values\strings.xml:34: Warning: Duplicate string value Histórico, used in m04_separador_historico and m06_historico [DuplicateStrings]
+    <string name="m04_separador_historico">Histórico</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    C:\LDS\LEI-Grupo-de-LDS-UTPORTO\src\frontend-mobile\app\src\main\res\values\strings.xml:42: Duplicates value in m04_separador_historico
+
+   Explanation for issues of type "DuplicateStrings":
+   Duplicate strings can make applications larger unnecessarily.
+
+   This lint check looks for duplicate strings, including differences for
+   strings where the only difference is in capitalization. Title casing and
+   all uppercase can all be adjusted in the layout or in code.
+
+   https://developer.android.com/reference/android/widget/TextView.html#attr_android:inputType
+
+C:\LDS\LEI-Grupo-de-LDS-UTPORTO\src\frontend-mobile\app\src\androidTest\java\pt\ipp\estg\g08\clinica\sistema\FluxosClienteSistemaTest.kt:89: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        check(contexto.getSharedPreferences("sessao", 0).edit().clear().commit())
+              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseKtx":
+   The Android KTX libraries decorates the Android platform SDK as well as
+   various libraries with more convenient extension functions available from
+   Kotlin, allowing you to use default parameters, named parameters, and
+   more.
+
+   Available options:
+
+   **remove-defaults** (default is true):
+   Whether to skip arguments that match the defaults provided by the extension.
+
+   Extensions often provide default values for some of the parameters. For example:
+   ```kotlin
+   fun Path.readLines(charset: Charset = Charsets.UTF_8): List<String> { return Files.readAllLines(this, charset) }
+   ```
+   This lint check will by default automatically omit parameters that match the default, so if your code was calling
+
+   ```kotlin
+   Files.readAllLines(file, Charset.UTF_8)
+   ```
+   lint would replace this with
+   ```kotlin
+   file.readLines()
+   ```
+   rather than
+
+   ```kotlin
+   file.readLines(Charset.UTF_8
+   ```
+   You can turn this behavior off using this option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="remove-defaults" value="true" />
+       </issue>
+   </lint>
+   ```
+
+   **require-present** (default is true):
+   Whether to only offer extensions already available.
+
+   This option lets you only have lint suggest extension replacements if those extensions are already available on the class path (in other words, you're already depending on the library containing the extension method.)
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="require-present" value="true" />
+       </issue>
+   </lint>
+   ```
+
+0 errors, 7 warnings

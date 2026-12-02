@@ -28,8 +28,8 @@ namespace ClinicaVeterinaria.IntegrationTests.Seguranca;
 /// do perfil (I061), porque o EP-002 revoga o token com que é chamado. A base é reposta antes de
 /// cada teste. Os erros 401 e 403 são verificados no formato único da I058.
 /// </remarks>
-public sealed partial class MatrizSegurancaEndpointsTests :
-    TesteIntegracaoBase,
+public sealed partial class MatrizSegurancaEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private static readonly Dictionary<string, string> EmailPorPerfil = new()
@@ -40,11 +40,6 @@ public sealed partial class MatrizSegurancaEndpointsTests :
         [Perfis.AuxiliarVeterinario] = "aux.carla@clinica-g08.test",
         [Perfis.Cliente] = "cliente.joao@clinica-g08.test",
     };
-
-    public MatrizSegurancaEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     [Fact(DisplayName = "I096 (critério 3) — a tabela de perfis cobre exatamente as rotas da API: nenhuma operação fica fora da matriz")]
     public void TabelaCobreTodasAsRotasDaApi()

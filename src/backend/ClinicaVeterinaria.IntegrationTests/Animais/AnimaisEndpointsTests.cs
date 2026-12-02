@@ -18,16 +18,11 @@ namespace ClinicaVeterinaria.IntegrationTests.Animais;
 /// Veterinário; ficha: também o Auxiliar Veterinário, só em leitura).
 /// Animais da I061: Bobi (Cão) e Mia (Gato) do João, Kiko (Cão) da Maria e Luna (Gato) do Rui.
 /// </summary>
-public sealed class AnimaisEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class AnimaisEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailJoao = "cliente.joao@clinica-g08.test";
-
-    public AnimaisEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     // ----- EP-015 -----
     [Fact(DisplayName = "IT-EP015-01 — existem animais: 200 com envelope paginado, por ordem do nome")]

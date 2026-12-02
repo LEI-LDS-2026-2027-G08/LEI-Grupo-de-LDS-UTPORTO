@@ -18,17 +18,12 @@ namespace ClinicaVeterinaria.Api.Controllers;
 [Route("consultas")]
 [Produces("application/json")]
 [Authorize(Roles = PerfisAgenda)]
-public sealed class ConsultasController : ControllerBase
+public sealed class ConsultasController(IConsultasService consultasService) : ControllerBase
 {
     public const string PerfisAgenda =
         Perfis.Rececionista + "," + Perfis.Veterinario + "," + Perfis.AuxiliarVeterinario;
 
-    private readonly IConsultasService _consultasService;
-
-    public ConsultasController(IConsultasService consultasService)
-    {
-        _consultasService = consultasService;
-    }
+    private readonly IConsultasService _consultasService = consultasService;
 
     /// <summary>EP-023 — Consultar agenda.</summary>
     /// <remarks>

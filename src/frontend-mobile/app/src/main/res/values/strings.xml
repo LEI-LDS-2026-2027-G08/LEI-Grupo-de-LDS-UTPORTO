@@ -1,8 +1,10 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Gestão de Clínica Veterinária</string>
 
     <string name="nav_animais">Animais</string>
-    <string name="nav_consultas">Consultas</string>
+    <!-- DuplicateStrings ignorado (I050): o mesmo texto em contextos diferentes (menu e título;
+         separador de Consultas e secção do boletim) fica em chaves próprias para poder divergir. -->
+    <string name="nav_consultas" tools:ignore="DuplicateStrings">Consultas</string>
     <string name="nav_terminar_sessao">Terminar sessão</string>
 
     <string name="estado_tentar_novamente">Tentar novamente</string>
@@ -28,10 +30,10 @@
         <item quantity="other">%d anos</item>
     </plurals>
 
-    <string name="m04_titulo">Consultas</string>
+    <string name="m04_titulo" tools:ignore="DuplicateStrings">Consultas</string>
     <string name="m04_so_deste_animal">Só as Consultas deste animal.</string>
     <string name="m04_separador_futuras">Próximas</string>
-    <string name="m04_separador_historico">Histórico</string>
+    <string name="m04_separador_historico" tools:ignore="DuplicateStrings">Histórico</string>
     <string name="m04_sem_futuras">Não tem Consultas marcadas.</string>
     <string name="m04_sem_futuras_animal">Este animal não tem Consultas marcadas.</string>
     <string name="m04_sem_historico">Ainda não há Consultas no histórico.</string>
@@ -39,7 +41,7 @@
 
     <string name="m06_titulo">Boletim de vacinação e desparasitação</string>
     <string name="m06_proximas">Próximas administrações previstas</string>
-    <string name="m06_historico">Histórico</string>
+    <string name="m06_historico" tools:ignore="DuplicateStrings">Histórico</string>
     <string name="m06_vazio">Este animal ainda não tem vacinações nem desparasitações registadas.</string>
     <string name="m06_sem_proximas">Não há administrações previstas.</string>
     <string name="m06_sem_historico">Ainda não há administrações registadas.</string>
