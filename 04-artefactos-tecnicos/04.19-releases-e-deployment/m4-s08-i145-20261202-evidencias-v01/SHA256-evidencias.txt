@@ -1,0 +1,16 @@
+# SHA256 das evidências da I145 (calculado a partir dos ficheiros entregues, 2026-12-02)
+d23b1495d60f374f87cdd79180313c82aa1778488e3fcc024fe401565b866b5f  01-estado-inicial-app-service.png
+b46c76446136d3303995ac977387459dbbf8c631f47621c08b046a346cdb1e67  02-recursos-rg-clinica-g08.png
+765ed7511555cb12ec2f1f4cd117c6eb9117416e0b968402225a265f2a1b78cb  03-static-web-app-criacao.png
+6ee3e0488e7d23a7b156e80ff0eb7ac0e42e4b815f2726a7c51ac98bc8a4e2a3  04-static-web-app-overview.png
+1891cedecea2dc705494c893a23e2bfa5de65927e64b5c3a9b6191416fe24445  05-app-settings-antes-cors.png
+65da5e0e524476651b420cdeff4edac12a5456eddcd1ebf22ddfe148d9f038d3  06-app-settings-cors.png
+412e051f205cb1d17eb33eacedb0f66e8819d77a3425b5191c0bb7da31affc2f  07-web-v-anterior-agenda.png
+1029ef456151f460d646125f0aa9cfcada3fd3d0ab8ba294f10949cf5b3e1ef1  08-apk-ecra-tecnico-api-publica.png
+b022088d4e673b59f248013a1bfa86760bd12fa52833b6620050d234cafa7ef2  09-apk-cliente-joao-animais.png
+9c1bdc4eabcee1a6802172937bd0eeea8a5facbdcaca193b7ad7dd139fd3d624  10-actions-backend-ci-555-falhou.png
+ce374eff52b4af283cd525d53a5bf2fc19e9e668ad5b77d3f8db53fe2387809d  11-actions-backend-ci-main.png
+3f104eef930419924afdd18ccf180973be110c3450473c6de16bcbbb93c6fd68  12-web-v-nova-vacina-ensaio.png
+0ef1902868397ac3b36b4098a393ff0fe16f8b3ab8797005ff50ae2ab476f226  13-apk-v-nova-boletim-vacina-ensaio.png
+b98ea71c9f825f34bf470fc041ff3e0155d96a95f192272318dbca236f83baf2  14-web-revertido-vacina-preservada.png
+d670fa277edb11e5a0675e7a84fedd8531db7a4a0f3e9b8f88549c356caf8624  15-actions-555-rerun-job8-sucesso.png
