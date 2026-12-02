@@ -1,11 +1,11 @@
 using System;
 using System.Text.Json;
-using Microsoft.AspNetCore.Mvc.ApiExplorer;
-using Microsoft.OpenApi.Models;
-using Swashbuckle.AspNetCore.SwaggerGen;
 using ClinicaVeterinaria.Api.Controllers;
 using ClinicaVeterinaria.Api.DTOs.RegistosClinicos;
 using ClinicaVeterinaria.Api.Swagger;
+using Microsoft.AspNetCore.Mvc.ApiExplorer;
+using Microsoft.OpenApi.Models;
+using Swashbuckle.AspNetCore.SwaggerGen;
 using Xunit;
 
 namespace ClinicaVeterinaria.UnitTests.Swagger;
