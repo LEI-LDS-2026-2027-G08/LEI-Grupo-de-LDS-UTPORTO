@@ -20,15 +20,19 @@
 #                   (E2E_SENHA_*) e ficam mascarados nos registos.
 #              Não usa segredos do repositório nem instâncias partilhadas.
 # Utilização : python3 .github/scripts/preparar-sistema-web.py
-#              python3 .github/scripts/preparar-sistema-web.py --limpar PASTA
-#                (no fim do job: substitui por «[omitido]» os valores gerados
-#                 que apareçam nos ficheiros de PASTA, antes de os publicar)
+#              python3 .github/scripts/preparar-sistema-web.py --limpar PASTA...
+#                (no fim do job, antes de publicar o artefacto: substitui por
+#                 «[omitido]» os valores gerados em todos os ficheiros das
+#                 PASTAS, incluindo os traces ZIP e o relatório HTML do
+#                 Playwright, e confirma que não fica nenhum)
 # =============================================================================
 import base64
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import struct
 import subprocess
@@ -36,6 +40,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import zipfile
 
 RAIZ = Path(__file__).resolve().parents[2]
 DADOS = RAIZ / "04-artefactos-tecnicos/04.13-scripts-de-base-de-dados/m3-v02/dados-demonstracao"
@@ -180,25 +185,105 @@ def preparar():
                      f"| Contas | {len(senhas)} palavras-passe geradas nesta execução; nenhum segredo do repositório |\n\n")
 
 
-def limpar(pasta):
+# --- Limpeza dos ficheiros publicados (A1 da auditoria inicial da I142) -----
+# Os valores gerados podem aparecer em texto simples (registos), dentro de ZIP
+# (traces do Playwright em test-results/ e playwright-report/*/data/) e dentro
+# do relatório HTML do Playwright, que guarda os dados num ZIP em base64 no
+# index.html. Por isso a limpeza trata todos os ficheiros como bytes, abre os
+# ZIP (também dentro de ZIP) e o ZIP embutido no HTML, e no fim volta a
+# procurar: um ficheiro em que ainda reste um valor não é publicado.
+ZIP_EMBUTIDO = re.compile(rb"data:application/zip;base64,([A-Za-z0-9+/=]+)")
+OMITIDO = b"[omitido]"
+
+
+def _variantes(valores):
+    """Valor completo e só a parte aleatória, que também apanha formas
+    codificadas do prefixo (por exemplo «Aa1%21…» num URL)."""
+    variantes = set()
+    for valor in valores:
+        variantes.add(valor.encode())
+        aleatoria = valor[4:] if valor.startswith("Aa1!") else valor
+        if len(aleatoria) >= 32:
+            variantes.add(aleatoria.encode())
+    return sorted(variantes, key=len, reverse=True)
+
+
+def _tratar(dados, variantes, substituir):
+    """Devolve (dados, ocorrências). Com substituir=False só conta."""
+    if dados[:4] == b"PK\x03\x04":
+        try:
+            return _tratar_zip(dados, variantes, substituir)
+        except zipfile.BadZipFile:
+            pass  # não é um ZIP válido: tratado como bytes
+    total = 0
+
+    def embutido(correspondencia):
+        nonlocal total
+        try:
+            interior = base64.b64decode(correspondencia.group(1), validate=True)
+        except ValueError:
+            return correspondencia.group(0)
+        novo, n = _tratar(interior, variantes, substituir)
+        total += n
+        if not substituir or n == 0:
+            return correspondencia.group(0)
+        return b"data:application/zip;base64," + base64.b64encode(novo)
+
+    dados = ZIP_EMBUTIDO.sub(embutido, dados)
+    for variante in variantes:
+        n = dados.count(variante)
+        if n:
+            total += n
+            if substituir:
+                dados = dados.replace(variante, OMITIDO)
+    return dados, total
+
+
+def _tratar_zip(dados, variantes, substituir):
+    total = 0
+    saida = io.BytesIO()
+    with zipfile.ZipFile(io.BytesIO(dados)) as origem, \
+            zipfile.ZipFile(saida, "w", zipfile.ZIP_DEFLATED) as destino:
+        for entrada in origem.infolist():
+            conteudo, n = _tratar(origem.read(entrada), variantes, substituir)
+            total += n
+            destino.writestr(entrada, conteudo)
+    return (saida.getvalue() if substituir and total else dados), total
+
+
+def limpar(pastas):
     if not SEGREDOS.exists():
+        print("Limpeza: não foram gerados valores nesta execução (o backend não chegou a ser preparado).")
         return
-    valores = json.loads(SEGREDOS.read_text(encoding="utf-8"))
-    for ficheiro in Path(pasta).rglob("*"):
-        if ficheiro.is_file() and ficheiro.suffix in {".txt", ".log", ".md", ".json", ".xml", ".html"}:
-            texto = ficheiro.read_text(encoding="utf-8", errors="replace")
-            novo = texto
-            for valor in valores:
-                novo = novo.replace(valor, "[omitido]")
-            if novo != texto:
-                ficheiro.write_text(novo, encoding="utf-8")
+    variantes = _variantes(json.loads(SEGREDOS.read_text(encoding="utf-8")))
+    ficheiros = [f for pasta in pastas if Path(pasta).exists() for f in Path(pasta).rglob("*") if f.is_file()]
+    alterados = substituidos = 0
+    retirados = []
+    for ficheiro in ficheiros:
+        dados = ficheiro.read_bytes()
+        novos, n = _tratar(dados, variantes, substituir=True)
+        if n:
+            ficheiro.write_bytes(novos)
+            alterados += 1
+            substituidos += n
+        if _tratar(ficheiro.read_bytes(), variantes, substituir=False)[1]:
+            ficheiro.unlink()  # verificação final: não se publica o que não ficou limpo
+            retirados.append(str(ficheiro))
     SEGREDOS.unlink()
+    linha = (f"Limpeza: {len(ficheiros)} ficheiros verificados, {alterados} alterados, "
+             f"{substituidos} ocorrências substituídas por [omitido], {len(retirados)} ficheiros retirados; "
+             "0 ocorrências nos ficheiros publicados.")
+    print(linha, flush=True)
+    for nome in retirados:
+        print(f"::warning::Retirado do artefacto por conter um valor gerado: {nome}", flush=True)
+    with open(os.environ.get("GITHUB_STEP_SUMMARY", os.devnull), "a", encoding="utf-8") as resumo:
+        resumo.write(f"### Limpeza dos artefactos\n\n{linha}\n\n")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) == 3 and sys.argv[1] == "--limpar":
-        limpar(sys.argv[2])
+    if len(sys.argv) >= 3 and sys.argv[1] == "--limpar":
+        limpar(sys.argv[2:])
     elif len(sys.argv) == 1:
         preparar()
     else:
-        raise SystemExit(__doc__ or "Uso: preparar-sistema-web.py [--limpar PASTA]")
+        raise SystemExit(__doc__ or "Uso: preparar-sistema-web.py [--limpar PASTA [PASTA ...]]")

@@ -34,7 +34,7 @@ As três etapas correm em paralelo. Cada execução mostra no resumo (_Summary_)
 
 ## 3. Quando corre
 
-Em cada Pull Request para `develop` ou `main`, em cada push para `develop` ou `main` (incluindo o merge de um Pull Request) e à mão (_Run workflow_). Não há filtro de caminhos, pelo mesmo motivo do backend (descrição da pipeline m3, secção 3): uma verificação obrigatória que não corresse deixaria o Pull Request à espera. Um novo push no mesmo Pull Request cancela a execução anterior desse Pull Request.
+Em cada push, em qualquer ramo (incluindo o merge de um Pull Request em `develop` ou `main`), em cada Pull Request para `develop` ou `main` e à mão (_Run workflow_), como o `backend-ci.yml` (critério 1 da I142; D1 da revisão). Num ramo com Pull Request aberto, cada push dá duas execuções, a do push e a do Pull Request, também como no backend. Não há filtro de caminhos, pelo mesmo motivo do backend (descrição da pipeline m3, secção 3): uma verificação obrigatória que não corresse deixaria o Pull Request à espera. Um novo push no mesmo ramo ou Pull Request cancela a execução anterior; em `develop` e `main` não, para que cada merge tenha a sua execução completa.
 
 O workflow `frontend-estatica.yml` da I046 continua a produzir as evidências da análise estática no formato do relatório da I046. A I142 põe a compilação, o ESLint e o Prettier também no «Resultado da pipeline web», junto dos testes de sistema.
 
@@ -58,11 +58,13 @@ O passo «Criar a base de dados e arrancar o backend desta execução» corre `.
 4. gera palavras-passe novas para as 8 contas de demonstração usadas pelos testes, grava na base só o hash (formato do ASP.NET Core Identity) e confirma-o com um início de sessão real na API;
 5. passa as palavras-passe aos passos seguintes nas variáveis `E2E_SENHA_*` (através do `GITHUB_ENV`), mascaradas nos registos.
 
-No fim do job, também quando falha, os valores gerados são retirados dos ficheiros publicados como artefacto, a API é parada e o contentor é apagado.
+No fim do job, também quando falha, os valores gerados são retirados de todos os ficheiros publicados como artefacto (secção 6), a API é parada e o contentor é apagado.
 
 ## 6. Credenciais
 
 A configuração não tem credenciais: o workflow e o script não leem segredos do repositório e não se ligam ao Azure nem a outra instância partilhada. Todas as palavras-passe e a chave JWT são geradas em cada execução, só existem no runner e deixam de valer quando o job termina. As palavras-passe reais das contas de demonstração (ficheiro de credenciais da avaliação) nunca são usadas na pipeline.
+
+Os valores gerados podem ficar escritos nos resultados dos testes: nos registos, nos traces do Playwright (`test-results/` e `playwright-report/*/data/`, ficheiros ZIP com os valores escritos nos campos e os pedidos de início de sessão) e no próprio relatório HTML (o passo «Fill» de cada teste, num ZIP em base64 dentro do `index.html`). Antes de publicar o artefacto, o passo «Retirar dos ficheiros publicados as palavras-passe geradas» (`preparar-sistema-web.py --limpar`) trata as três pastas publicadas: substitui por `[omitido]` cada valor (e a sua parte aleatória, que apanha formas codificadas), abre os ZIP, também os que estão dentro de outros ZIP, e o ZIP embutido no HTML, e no fim volta a procurar; um ficheiro em que ainda reste um valor é retirado do artefacto. O resumo da execução mostra a linha «Limpeza: … 0 ocorrências nos ficheiros publicados». O relatório e os traces continuam a abrir normalmente (o passo aparece como `Fill "[omitido]"`). Os tokens de sessão que ficam nos traces só valem para a API dessa execução, que é parada no fim do job (A1 da auditoria inicial).
 
 ## 7. Duração e limites
 
