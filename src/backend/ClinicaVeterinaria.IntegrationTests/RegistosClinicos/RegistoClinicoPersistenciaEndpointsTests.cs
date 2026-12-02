@@ -21,8 +21,8 @@ namespace ClinicaVeterinaria.IntegrationTests.RegistosClinicos;
 /// Confirmada, sem registo). O Kiko não tem histórico clínico; o Bobi tem o registo da M1. A base
 /// é reposta antes de cada teste.
 /// </remarks>
-public sealed class RegistoClinicoPersistenciaEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class RegistoClinicoPersistenciaEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailVetAna = "vet.ana@clinica-g08.test";
@@ -30,11 +30,6 @@ public sealed class RegistoClinicoPersistenciaEndpointsTests :
 
     private static readonly DateTime InicioM1 = new(2026, 10, 14, 9, 30, 0);
     private static readonly DateTime InicioM3 = new(2026, 11, 3, 9, 0, 0);
-
-    public RegistoClinicoPersistenciaEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     [Fact(DisplayName = "I094 (critério 3) — o registo criado na M3 fica na consulta e no paciente dela: EP-033 e o histórico do Kiko mostram-no, o do Bobi não")]
     public async Task RegistoCriadoFicaNaConsultaENoPaciente()

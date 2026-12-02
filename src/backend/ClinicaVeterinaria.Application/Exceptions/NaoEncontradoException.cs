@@ -1,9 +1,5 @@
 namespace ClinicaVeterinaria.Application.Exceptions;
 
-public sealed class NaoEncontradoException : Exception
+public sealed class NaoEncontradoException(string message) : Exception(message)
 {
-    public NaoEncontradoException(string message)
-        : base(message)
-    {
-    }
 }

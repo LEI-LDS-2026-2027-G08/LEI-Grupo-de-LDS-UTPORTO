@@ -23,8 +23,8 @@ namespace ClinicaVeterinaria.IntegrationTests.Autenticacao;
 /// As palavras-passe dos dados de demonstração não estão no repositório: cada teste define
 /// uma palavra-passe de teste na conta que usa; a base é reposta antes de cada teste.
 /// </summary>
-public sealed class AutenticacaoEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class AutenticacaoEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string PalavraPasseTeste = "Teste#I092-2026";
@@ -32,11 +32,6 @@ public sealed class AutenticacaoEndpointsTests :
     private const string EmailBloqueada = "rececao.bloqueada@clinica-g08.test";
     private const string EmailVetAna = "vet.ana@clinica-g08.test";
     private const string EmailClienteJoao = "cliente.joao@clinica-g08.test";
-
-    public AutenticacaoEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     // ----- EP-001 -----
     [Fact(DisplayName = "IT-EP001-01 — conta ativa com credenciais válidas devolve 200 e JWT com sub, email, role, jti e exp")]

@@ -6,10 +6,6 @@ using System.Threading.Tasks;
 
 namespace ClinicaVeterinaria.Application.Exceptions;
 
-public sealed class UnprocessableEntityException : Exception
+public sealed class UnprocessableEntityException(string message) : Exception(message)
 {
-    public UnprocessableEntityException(string message)
-        : base(message)
-    {
-    }
 }

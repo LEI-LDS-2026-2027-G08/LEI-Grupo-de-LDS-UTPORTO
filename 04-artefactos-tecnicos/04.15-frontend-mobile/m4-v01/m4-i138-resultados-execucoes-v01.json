@@ -1,0 +1,376 @@
+{
+  "tarefa": "I138 — Automatizar os testes de sessão, permissões e falhas de rede do frontend mobile",
+  "pullRequest": 297,
+  "commitRamo": "018c636dc9bfd3377a31f83e26bb2871037051b5",
+  "commitExecutado": "1566242948e19e10adda65f94689e55a135cbde2",
+  "notaCommitExecutado": "Commit de integração temporário que o GitHub cria para a PR (018c636 sobre o develop 340da71).",
+  "workflow": ".github/workflows/mobile-sistema.yml",
+  "execucaoGitHubActions": "https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/actions/runs/46337634527",
+  "identificadorOrquestrador": "da7755d22f7a",
+  "data": "2026-11-30T02:07:56Z",
+  "ambiente": "GitHub Actions ubuntu-latest; emulador Android API 37 sem interface (Pixel 8, Europe/Lisbon); API real e SQL Server 2025 descartáveis; base reposta e PD-01 a PD-04 antes de cada teste",
+  "execucoes": [
+    {
+      "execucao": 1,
+      "classes": [
+        {
+          "classe": "pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest",
+          "testes": 18,
+          "falhas": 0,
+          "erros": 0,
+          "ignorados": 0,
+          "duracao_s": 136.199,
+          "casos": [
+            {
+              "cenario": "ST-MOB-F001-01",
+              "duracao_s": 8.972,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F001-02",
+              "duracao_s": 9.367,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F001-03",
+              "duracao_s": 7.015,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F001-04",
+              "duracao_s": 5.97,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F002-01",
+              "duracao_s": 6.362,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F002-02",
+              "duracao_s": 7.663,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F002-03",
+              "duracao_s": 6.667,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F002-04",
+              "duracao_s": 7.418,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F003-01",
+              "duracao_s": 7.021,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F003-02",
+              "duracao_s": 7.301,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F003-03",
+              "duracao_s": 7.613,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F003-04",
+              "duracao_s": 7.442,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F003-05",
+              "duracao_s": 8.889,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F003-06",
+              "duracao_s": 7.03,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F006-01",
+              "duracao_s": 7.329,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F006-02",
+              "duracao_s": 7.183,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F006-03",
+              "duracao_s": 9.45,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F006-04",
+              "duracao_s": 7.507,
+              "resultado": "aprovado"
+            }
+          ]
+        },
+        {
+          "classe": "pt.ipp.estg.g08.clinica.sistema.FluxosTransversaisSistemaTest",
+          "testes": 12,
+          "falhas": 0,
+          "erros": 0,
+          "ignorados": 0,
+          "duracao_s": 94.455,
+          "casos": [
+            {
+              "cenario": "ST-MOB-TRV-01",
+              "duracao_s": 9.648,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-TRV-02",
+              "duracao_s": 8.907,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-TRV-03",
+              "duracao_s": 7.933,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-TRV-04",
+              "duracao_s": 8.288,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-TRV-05",
+              "duracao_s": 6.718,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-TRV-06",
+              "duracao_s": 7.446,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-TRV-07",
+              "duracao_s": 6.777,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F001-05",
+              "duracao_s": 11.849,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F001-06",
+              "duracao_s": 7.105,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F001-07",
+              "duracao_s": 6.469,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F001-08",
+              "duracao_s": 6.31,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F001-09",
+              "duracao_s": 7.005,
+              "resultado": "aprovado"
+            }
+          ]
+        }
+      ],
+      "total": {
+        "testes": 30,
+        "falhas": 0,
+        "erros": 0,
+        "ignorados": 0
+      }
+    },
+    {
+      "execucao": 2,
+      "classes": [
+        {
+          "classe": "pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest",
+          "testes": 18,
+          "falhas": 0,
+          "erros": 0,
+          "ignorados": 0,
+          "duracao_s": 135.53,
+          "casos": [
+            {
+              "cenario": "ST-MOB-F001-01",
+              "duracao_s": 8.468,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F001-02",
+              "duracao_s": 8.735,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F001-03",
+              "duracao_s": 6.807,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F001-04",
+              "duracao_s": 6.24,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F002-01",
+              "duracao_s": 6.33,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F002-02",
+              "duracao_s": 7.583,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F002-03",
+              "duracao_s": 6.634,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F002-04",
+              "duracao_s": 6.901,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F003-01",
+              "duracao_s": 6.548,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F003-02",
+              "duracao_s": 7.628,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F003-03",
+              "duracao_s": 7.294,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F003-04",
+              "duracao_s": 7.587,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F003-05",
+              "duracao_s": 8.236,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F003-06",
+              "duracao_s": 7.187,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F006-01",
+              "duracao_s": 10.22,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F006-02",
+              "duracao_s": 7.294,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F006-03",
+              "duracao_s": 8.795,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F006-04",
+              "duracao_s": 7.043,
+              "resultado": "aprovado"
+            }
+          ]
+        },
+        {
+          "classe": "pt.ipp.estg.g08.clinica.sistema.FluxosTransversaisSistemaTest",
+          "testes": 12,
+          "falhas": 0,
+          "erros": 0,
+          "ignorados": 0,
+          "duracao_s": 94.824,
+          "casos": [
+            {
+              "cenario": "ST-MOB-TRV-01",
+              "duracao_s": 9.899,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-TRV-02",
+              "duracao_s": 9.382,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-TRV-03",
+              "duracao_s": 7.912,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-TRV-04",
+              "duracao_s": 8.768,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-TRV-05",
+              "duracao_s": 6.598,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-TRV-06",
+              "duracao_s": 7.123,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-TRV-07",
+              "duracao_s": 6.948,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F001-05",
+              "duracao_s": 11.396,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F001-06",
+              "duracao_s": 6.444,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F001-07",
+              "duracao_s": 7.213,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F001-08",
+              "duracao_s": 5.667,
+              "resultado": "aprovado"
+            },
+            {
+              "cenario": "ST-MOB-F001-09",
+              "duracao_s": 7.474,
+              "resultado": "aprovado"
+            }
+          ]
+        }
+      ],
+      "total": {
+        "testes": 30,
+        "falhas": 0,
+        "erros": 0,
+        "ignorados": 0
+      }
+    }
+  ]
+}

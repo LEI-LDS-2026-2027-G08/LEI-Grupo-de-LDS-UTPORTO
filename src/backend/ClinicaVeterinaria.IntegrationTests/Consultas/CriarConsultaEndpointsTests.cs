@@ -22,18 +22,13 @@ namespace ClinicaVeterinaria.IntegrationTests.Consultas;
 /// A API usa o relógio real: as marcações são feitas numa quarta-feira pelo menos 28 dias à
 /// frente, em hora de Lisboa, onde os dados de demonstração não têm marcações.
 /// </remarks>
-public sealed class CriarConsultaEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class CriarConsultaEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailRececao = "rececao@clinica-g08.test";
     private const string EmailVetAna = "vet.ana@clinica-g08.test";
     private const string EmailVetBruno = "vet.bruno@clinica-g08.test";
-
-    public CriarConsultaEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     [Fact(DisplayName = "IT-EP025-01 — cria a marcação Pendente, com Location e ETag")]
     public async Task CriaMarcacaoPendente()

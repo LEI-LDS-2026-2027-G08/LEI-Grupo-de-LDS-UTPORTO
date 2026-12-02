@@ -21,19 +21,14 @@ namespace ClinicaVeterinaria.IntegrationTests.Vacinacoes;
 /// O Bobi tem duas vacinas e uma desparasitação. O Kiko tem uma desparasitação sem intervalo,
 /// e a Mia está sem registos. A fixture repõe a base antes de cada teste e o script usa o dia da carga.
 /// </remarks>
-public sealed class VacinacoesPersistenciaEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class VacinacoesPersistenciaEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailVetAna = "vet.ana@clinica-g08.test";
     private const string EmailVetBruno = "vet.bruno@clinica-g08.test";
     private const string EmailJoao = "cliente.joao@clinica-g08.test";
     private const string EmailMaria = "cliente.maria@clinica-g08.test";
-
-    public VacinacoesPersistenciaEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     [Fact(DisplayName = "I095 — registar e atualizar no boletim do Bobi não altera os registos dos outros animais nem o boletim da Maria (EP-044)")]
     public async Task AlteracoesNoBobiNaoAfetamOutrosPacientesNemClientes()

@@ -18,8 +18,8 @@ namespace ClinicaVeterinaria.IntegrationTests.Clientes;
 /// Clientes da I061: João Costa (NIF 210000015, animais Bobi e Mia), Maria Silva
 /// (NIF 210000023, animal Kiko) e Rui Santos (sem NIF, animal Luna).
 /// </summary>
-public sealed class ClientesEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class ClientesEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailJoao = "cliente.joao@clinica-g08.test";
@@ -27,11 +27,6 @@ public sealed class ClientesEndpointsTests :
     private const string EmailRui = "cliente.rui@clinica-g08.test";
     private const string EmailVetAna = "vet.ana@clinica-g08.test";
     private const string NifMaria = "210000023";
-
-    public ClientesEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     // ----- EP-011 -----
     [Fact(DisplayName = "IT-EP011-01 — existem Clientes: 200 com envelope paginado")]
