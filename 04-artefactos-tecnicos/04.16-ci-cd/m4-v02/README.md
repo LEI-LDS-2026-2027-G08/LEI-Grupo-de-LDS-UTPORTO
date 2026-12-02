@@ -22,7 +22,7 @@ Os ficheiros em uso são os de `.github`. Se algum mudar, a cópia aqui e a desc
 Para confirmar que a cópia é igual ao original, na raiz do repositório (PowerShell):
 
 ```powershell
-git diff --no-index --stat .github/workflows 04-artefactos-tecnicos/04.16-ci-cd/m4-v02/workflows
+git diff --no-index --ignore-cr-at-eol --stat .github/workflows 04-artefactos-tecnicos/04.16-ci-cd/m4-v02/workflows
 ```
 
-O comando não deve mostrar diferenças.
+O comando não deve mostrar diferenças. O `--ignore-cr-at-eol` é preciso porque o `.github/workflows/frontend-estatica.yml` está guardado no repositório com fins de linha CRLF e a cópia com LF (o Git converteu-a no commit); o conteúdo é o mesmo.

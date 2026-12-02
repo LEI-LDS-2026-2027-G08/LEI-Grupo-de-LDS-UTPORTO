@@ -533,7 +533,7 @@ Consequência: um Pull Request só pode ser integrado com a aprovação do Revis
 
 ## 15. Ficheiros descritos e cópia em `m4-v02`
 
-A pasta `04.16-ci-cd/m4-v02` guarda a cópia exata, no commit `f89cb32`, de todos os ficheiros descritos neste documento, para a verificação do Revisor («confrontar cada afirmação com os ficheiros de workflow de m4-v02»). O `README.md` da pasta lista a origem de cada ficheiro.
+A pasta `04.16-ci-cd/m4-v02` guarda a cópia exata, no commit `f89cb32`, de todos os ficheiros descritos neste documento, para a verificação do Revisor («confrontar cada afirmação com os ficheiros de workflow de m4-v02»). O `README.md` da pasta lista a origem de cada ficheiro e o comando para confirmar que a cópia é igual ao original. A única diferença é o fim de linha do `frontend-estatica.yml`: o original está guardado com CRLF e a cópia com LF.
 
 | Ficheiro em `m4-v02` | Origem | Tarefa |
 |---|---|---|
