@@ -1,0 +1,605 @@
+{
+    "$schema" : "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+    "version" : "2.1.0",
+    "runs" : [
+        {
+            "tool": {
+                "driver": {
+                    "name": "Android Lint",
+                    "fullName": "Android Lint (in gradle)",
+                    "version": "9.4.1",
+                    "semanticVersion": "9.4.1",
+                    "organization": "Google",
+                    "informationUri": "https://developer.android.com/studio/write/lint",
+                    "fullDescription": {
+                        "text": "Static analysis originally for Android source code but now performing general analysis"
+                    },
+                    "language": "en-US",
+                    "rules": [
+                        {
+                            "id": "DuplicateStrings",
+                            "shortDescription": {
+                                "text": "Duplicate Strings"
+                            },
+                            "fullDescription": {
+                                "text": "Duplicate strings can make applications larger unnecessarily.\n\nThis lint check looks for duplicate strings, including differences for strings where the only difference is in capitalization. Title casing and all uppercase can all be adjusted in the layout or in code."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 90
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Application Size",
+                                    "Performance"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "SdCardPath",
+                            "shortDescription": {
+                                "text": "Hardcoded reference to /sdcard",
+                                "markdown": "Hardcoded reference to `/sdcard`"
+                            },
+                            "fullDescription": {
+                                "text": "Your code should not reference the /sdcard path directly; instead use Environment.getExternalStorageDirectory().getPath().\n\nSimilarly, do not reference the /data/data/ path directly; it can vary in multi-user scenarios. Instead, use Context.getFilesDir().getPath().",
+                                "markdown": "Your code should not reference the `/sdcard` path directly; instead use `Environment.getExternalStorageDirectory().getPath()`.\n\nSimilarly, do not reference the `/data/data/` path directly; it can vary in multi-user scenarios. Instead, use `Context.getFilesDir().getPath()`."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 50
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Correctness"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "SyntheticAccessor",
+                            "shortDescription": {
+                                "text": "Synthetic Accessor"
+                            },
+                            "fullDescription": {
+                                "text": "A private inner class which is accessed from the outer class will force the compiler to insert a synthetic accessor; this means that you are causing extra overhead. This is not important in small projects, but is important for large apps running up against the 64K method handle limit, and especially for libraries where you want to make sure your library is as small as possible for the cases where your library is used in an app running up against the 64K limit.",
+                                "markdown": "A private inner class which is accessed from the outer class will force the compiler to insert a synthetic accessor; this means that you are causing extra overhead. This is not important in small projects, but is important for large apps running up against the 64K method handle limit, and especially for **libraries** where you want to make sure your library is as small as possible for the cases where your library is used in an app running up against the 64K limit."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 90
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Performance"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "UseKtx",
+                            "shortDescription": {
+                                "text": "Use KTX extension function"
+                            },
+                            "fullDescription": {
+                                "text": "The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 50
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Productivity"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            "originalUriBaseIds": {
+                "%SRCROOT%": {
+                    "uri": "file:///C:/LDS/LEI-Grupo-de-LDS-UTPORTO/src/frontend-mobile/"
+                }
+            },
+            "results": [
+                {
+                    "ruleId": "SdCardPath",
+                    "ruleIndex": 1,
+                    "message": {
+                        "text": "Do not hardcode \"/sdcard/\"; use Environment.getExternalStorageDirectory().getPath() instead",
+                        "markdown": "Do not hardcode \"/sdcard/\"; use `Environment.getExternalStorageDirectory().getPath()` instead"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/androidTest/java/pt/ipp/estg/g08/clinica/sistema/FluxosClienteSistemaTest.kt"
+                                },
+                                "region": {
+                                    "startLine": 187,
+                                    "startColumn": 26,
+                                    "endLine": 187,
+                                    "endColumn": 48,
+                                    "charOffset": 7047,
+                                    "charLength": 22,
+                                    "snippet": {
+                                        "text": "/sdcard/Download/i137/"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 185,
+                                    "endLine": 190,
+                                    "snippet": {
+                                        "text": "            val execucao = argumento(\"idExecucao\")\n            require(execucao.matches(Regex(\"[A-Za-z0-9-]+\")))\n            val pasta = \"/sdcard/Download/i137/$execucao\"\n            val nome = descricao.methodName.replace(Regex(\"[^A-Za-z0-9_-]\"), \"_\")\n            // O AGP desinstala o APK no fim: guardar fora do diretório privado da aplicação.\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "70306b649c9b7e8a"
+                    }
+                },
+                {
+                    "ruleId": "SyntheticAccessor",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "Access to private method aguardar of class ApiClientKt requires synthetic accessor",
+                        "markdown": "Access to `private` method `aguardar` of class `ApiClientKt` requires synthetic accessor"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/java/pt/ipp/estg/g08/clinica/core/api/ApiClient.kt"
+                                },
+                                "region": {
+                                    "startLine": 123,
+                                    "startColumn": 17,
+                                    "endLine": 123,
+                                    "endColumn": 57,
+                                    "charOffset": 4714,
+                                    "charLength": 40,
+                                    "snippet": {
+                                        "text": "httpClient.newCall(pedidoFinal).aguardar"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 121,
+                                    "endLine": 126,
+                                    "snippet": {
+                                        "text": "        val resposta =\n            try {\n                httpClient.newCall(pedidoFinal).aguardar()\n            } catch (e: IOException) {\n                // Inclui tempo esgotado (SocketTimeoutException e InterruptedIOException).\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Make internal"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/src/main/java/pt/ipp/estg/g08/clinica/core/api/ApiClient.kt"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 154,
+                                                "startColumn": 1,
+                                                "charOffset": 5801,
+                                                "endLine": 154,
+                                                "endColumn": 9,
+                                                "charLength": 8
+                                            },
+                                            "insertedContent": {
+                                                "text": "internal \n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "bdb022a9c5ad273e"
+                    }
+                },
+                {
+                    "ruleId": "SyntheticAccessor",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "Access to private method preparar of class FluxosClienteSistemaTest requires synthetic accessor",
+                        "markdown": "Access to `private` method `preparar` of class `FluxosClienteSistemaTest` requires synthetic accessor"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/androidTest/java/pt/ipp/estg/g08/clinica/sistema/FluxosClienteSistemaTest.kt"
+                                },
+                                "region": {
+                                    "startLine": 63,
+                                    "startColumn": 21,
+                                    "endLine": 63,
+                                    "endColumn": 29,
+                                    "charOffset": 2723,
+                                    "charLength": 8,
+                                    "snippet": {
+                                        "text": "preparar"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 61,
+                                    "endLine": 66,
+                                    "snippet": {
+                                        "text": "            override fun evaluate() {\n                try {\n                    preparar()\n                    base.evaluate()\n                } catch (falha: Throwable) {\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Make internal"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/src/androidTest/java/pt/ipp/estg/g08/clinica/sistema/FluxosClienteSistemaTest.kt"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 76,
+                                                "startColumn": 5,
+                                                "charOffset": 3034,
+                                                "endLine": 76,
+                                                "endColumn": 13,
+                                                "charLength": 8
+                                            },
+                                            "insertedContent": {
+                                                "text": "internal \n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "3b0af302563a5842"
+                    }
+                },
+                {
+                    "ruleId": "SyntheticAccessor",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "Access to private method capturarFalha of class FluxosClienteSistemaTest requires synthetic accessor",
+                        "markdown": "Access to `private` method `capturarFalha` of class `FluxosClienteSistemaTest` requires synthetic accessor"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/androidTest/java/pt/ipp/estg/g08/clinica/sistema/FluxosClienteSistemaTest.kt"
+                                },
+                                "region": {
+                                    "startLine": 66,
+                                    "startColumn": 21,
+                                    "endLine": 66,
+                                    "endColumn": 34,
+                                    "charOffset": 2835,
+                                    "charLength": 13,
+                                    "snippet": {
+                                        "text": "capturarFalha"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 64,
+                                    "endLine": 69,
+                                    "snippet": {
+                                        "text": "                    base.evaluate()\n                } catch (falha: Throwable) {\n                    capturarFalha(descricao)\n                    throw falha\n                }\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Make internal"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/src/androidTest/java/pt/ipp/estg/g08/clinica/sistema/FluxosClienteSistemaTest.kt"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 183,
+                                                "startColumn": 5,
+                                                "charOffset": 6835,
+                                                "endLine": 183,
+                                                "endColumn": 13,
+                                                "charLength": 8
+                                            },
+                                            "insertedContent": {
+                                                "text": "internal \n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "d0414b5db757397d"
+                    }
+                },
+                {
+                    "ruleId": "DuplicateStrings",
+                    "ruleIndex": 0,
+                    "message": {
+                        "text": "Duplicate string value Consultas, used in m04_titulo and nav_consultas",
+                        "markdown": "Duplicate string value `Consultas`, used in `m04_titulo` and `nav_consultas`"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/values/strings.xml"
+                                },
+                                "region": {
+                                    "startLine": 5,
+                                    "startColumn": 5,
+                                    "endLine": 5,
+                                    "endColumn": 52,
+                                    "charOffset": 136,
+                                    "charLength": 47,
+                                    "snippet": {
+                                        "text": "<string name=\"nav_consultas\">Consultas</string>"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 3,
+                                    "endLine": 8,
+                                    "snippet": {
+                                        "text": "\r\n    <string name=\"nav_animais\">Animais</string>\r\n    <string name=\"nav_consultas\">Consultas</string>\r\n    <string name=\"nav_terminar_sessao\">Terminar sessão</string>\r\n\r\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "relatedLocations": [
+                        {
+                            "id": 1,
+                            "message": {
+                                "text": "Duplicates value in nav_consultas",
+                                "markdown": "Duplicates value in `nav_consultas`"
+                            },
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/values/strings.xml"
+                                },
+                                "region": {
+                                    "startLine": 31,
+                                    "startColumn": 5,
+                                    "endLine": 31,
+                                    "endColumn": 49,
+                                    "charOffset": 1249,
+                                    "charLength": 44,
+                                    "snippet": {
+                                        "text": "<string name=\"m04_titulo\">Consultas</string>"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 29,
+                                    "endLine": 34,
+                                    "snippet": {
+                                        "text": "    </plurals>\r\n\r\n    <string name=\"m04_titulo\">Consultas</string>\r\n    <string name=\"m04_so_deste_animal\">Só as Consultas deste animal.</string>\r\n    <string name=\"m04_separador_futuras\">Próximas</string>\r\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "9dca5162e9b68e5b"
+                    }
+                },
+                {
+                    "ruleId": "DuplicateStrings",
+                    "ruleIndex": 0,
+                    "message": {
+                        "text": "Duplicate string value Histórico, used in m04_separador_historico and m06_historico",
+                        "markdown": "Duplicate string value `Histórico`, used in `m04_separador_historico` and `m06_historico`"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/values/strings.xml"
+                                },
+                                "region": {
+                                    "startLine": 34,
+                                    "startColumn": 5,
+                                    "endLine": 34,
+                                    "endColumn": 62,
+                                    "charOffset": 1438,
+                                    "charLength": 57,
+                                    "snippet": {
+                                        "text": "<string name=\"m04_separador_historico\">Histórico</string>"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 32,
+                                    "endLine": 37,
+                                    "snippet": {
+                                        "text": "    <string name=\"m04_so_deste_animal\">Só as Consultas deste animal.</string>\r\n    <string name=\"m04_separador_futuras\">Próximas</string>\r\n    <string name=\"m04_separador_historico\">Histórico</string>\r\n    <string name=\"m04_sem_futuras\">Não tem Consultas marcadas.</string>\r\n    <string name=\"m04_sem_futuras_animal\">Este animal não tem Consultas marcadas.</string>\r\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "relatedLocations": [
+                        {
+                            "id": 1,
+                            "message": {
+                                "text": "Duplicates value in m04_separador_historico",
+                                "markdown": "Duplicates value in `m04_separador_historico`"
+                            },
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/res/values/strings.xml"
+                                },
+                                "region": {
+                                    "startLine": 42,
+                                    "startColumn": 5,
+                                    "endLine": 42,
+                                    "endColumn": 52,
+                                    "charOffset": 2010,
+                                    "charLength": 47,
+                                    "snippet": {
+                                        "text": "<string name=\"m06_historico\">Histórico</string>"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 40,
+                                    "endLine": 45,
+                                    "snippet": {
+                                        "text": "    <string name=\"m06_titulo\">Boletim de vacinação e desparasitação</string>\r\n    <string name=\"m06_proximas\">Próximas administrações previstas</string>\r\n    <string name=\"m06_historico\">Histórico</string>\r\n    <string name=\"m06_vazio\">Este animal ainda não tem vacinações nem desparasitações registadas.</string>\r\n    <string name=\"m06_sem_proximas\">Não há administrações previstas.</string>\r\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "630461a4ccb92e66"
+                    }
+                },
+                {
+                    "ruleId": "UseKtx",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "Use the KTX extension function SharedPreferences.edit instead?",
+                        "markdown": "Use the KTX extension function `SharedPreferences.edit` instead?"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/androidTest/java/pt/ipp/estg/g08/clinica/sistema/FluxosClienteSistemaTest.kt"
+                                },
+                                "region": {
+                                    "startLine": 89,
+                                    "startColumn": 15,
+                                    "endLine": 89,
+                                    "endColumn": 64,
+                                    "charOffset": 3690,
+                                    "charLength": 49,
+                                    "snippet": {
+                                        "text": "contexto.getSharedPreferences(\"sessao\", 0).edit()"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 87,
+                                    "endLine": 92,
+                                    "snippet": {
+                                        "text": "        }\n        val contexto = instrumentacao.targetContext\n        check(contexto.getSharedPreferences(\"sessao\", 0).edit().clear().commit())\n        pedidos.clear()\n        montarInterface()\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Replace with the edit extension function"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/src/androidTest/java/pt/ipp/estg/g08/clinica/sistema/FluxosClienteSistemaTest.kt"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 89,
+                                                "startColumn": 58,
+                                                "charOffset": 3733,
+                                                "endLine": 89,
+                                                "endColumn": 63,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "edit\n"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 89,
+                                                "startColumn": 63,
+                                                "charOffset": 3738,
+                                                "endLine": 89,
+                                                "endColumn": 64,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": "(commit = true) {\n"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 89,
+                                                "startColumn": 64,
+                                                "charOffset": 3739,
+                                                "endLine": 89,
+                                                "endColumn": 65,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": "\n"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 89,
+                                                "startColumn": 72,
+                                                "charOffset": 3747,
+                                                "endLine": 89,
+                                                "endColumn": 81,
+                                                "charLength": 9
+                                            },
+                                            "insertedContent": {
+                                                "text": "}\n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "3312f6aeb055274d"
+                    }
+                }
+            ]
+        }
+    ]
+}

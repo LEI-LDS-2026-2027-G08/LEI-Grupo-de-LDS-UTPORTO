@@ -44,10 +44,18 @@ android {
         compose = true
         buildConfig = true
     }
+    // QG-05 (I050): todas as regras do Android Lint, incluindo as desligadas por omissão,
+    // também no código de testes; qualquer aviso bloqueia. Exceções só em lint.xml ou
+    // com @SuppressLint/tools:ignore justificados no relatório de análise estática.
     lint {
         warningsAsErrors = true
         abortOnError = true
+        checkAllWarnings = true
+        checkTestSources = true
         lintConfig = file("lint.xml")
+        htmlReport = true
+        xmlReport = true
+        sarifReport = true
     }
     testOptions {
         unitTests {
@@ -58,6 +66,11 @@ android {
 
 ktlint {
     android.set(true)
+    version.set("1.5.0")
+    reporters {
+        reporter(org.jlleitschuh.gradle.ktlint.reporter.ReporterType.PLAIN)
+        reporter(org.jlleitschuh.gradle.ktlint.reporter.ReporterType.CHECKSTYLE)
+    }
 }
 
 dependencies {

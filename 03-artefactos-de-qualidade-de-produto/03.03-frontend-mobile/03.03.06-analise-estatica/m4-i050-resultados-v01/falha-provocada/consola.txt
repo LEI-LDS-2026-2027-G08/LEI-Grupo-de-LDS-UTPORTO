@@ -1,0 +1,128 @@
+Reusing configuration cache.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:loadKtlintReporters UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:runKtlintCheckOverAndroidTestDebugSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverAndroidTestReleaseSourceSet NO-SOURCE
+> Task :app:ktlintAndroidTestReleaseSourceSetCheck SKIPPED
+> Task :app:ktlintAndroidTestDebugSourceSetCheck SKIPPED
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:runKtlintCheckOverTestFixturesSourceSet NO-SOURCE
+> Task :app:ktlintTestFixturesSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverTestFixturesReleaseSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverTestDebugSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverReleaseSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverTestReleaseSourceSet NO-SOURCE
+> Task :app:runKtlintCheckOverDebugSourceSet UP-TO-DATE
+> Task :app:ktlintDebugSourceSetCheck UP-TO-DATE
+> Task :app:ktlintTestReleaseSourceSetCheck SKIPPED
+> Task :app:runKtlintCheckOverKotlinScripts UP-TO-DATE
+> Task :app:runKtlintCheckOverAndroidTestSourceSet UP-TO-DATE
+> Task :app:ktlintTestDebugSourceSetCheck SKIPPED
+> Task :app:ktlintTestFixturesReleaseSourceSetCheck SKIPPED
+> Task :app:ktlintReleaseSourceSetCheck SKIPPED
+> Task :app:ktlintKotlinScriptCheck UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:runKtlintCheckOverTestFixturesDebugSourceSet NO-SOURCE
+> Task :app:ktlintTestFixturesDebugSourceSetCheck SKIPPED
+> Task :app:ktlintAndroidTestSourceSetCheck UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:runKtlintCheckOverTestSourceSet UP-TO-DATE
+> Task :app:ktlintTestSourceSetCheck UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:compileDebugKotlin
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:generateDebugLintReportModel
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:runKtlintCheckOverMainSourceSet
+> Task :app:ktlintMainSourceSetCheck
+> Task :app:ktlintCheck
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:lintAnalyzeDebug
+
+> Task :app:lintReportDebug
+Wrote HTML report to file:///C:/LDS/LEI-Grupo-de-LDS-UTPORTO/src/frontend-mobile/app/build/reports/lint-results-debug.html
+Wrote SARIF report to file:///C:/LDS/LEI-Grupo-de-LDS-UTPORTO/src/frontend-mobile/app/build/reports/lint-results-debug.sarif
+Lint found 1 error. First failure:
+C:\LDS\LEI-Grupo-de-LDS-UTPORTO\src\frontend-mobile\app\src\main\java\pt\ipp\estg\g08\clinica\core\api\ApiClient.kt:123: Error: Access to private method aguardar of class ApiClientKt requires synthetic accessor [SyntheticAccessor]
+This issue has been automatically fixed.
+                httpClient.newCall(pedidoFinal).aguardar()
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+> Task :app:lintDebug FAILED
+C:\LDS\LEI-Grupo-de-LDS-UTPORTO\src\frontend-mobile\app\src\main\java\pt\ipp\estg\g08\clinica\core\api\ApiClient.kt:123: Error: Access to private method aguardar of class ApiClientKt requires synthetic accessor [SyntheticAccessor]
+                httpClient.newCall(pedidoFinal).aguardar()
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SyntheticAccessor":
+   A private inner class which is accessed from the outer class will force the
+   compiler to insert a synthetic accessor; this means that you are causing
+   extra overhead. This is not important in small projects, but is important
+   for large apps running up against the 64K method handle limit, and
+   especially for libraries where you want to make sure your library is as
+   small as possible for the cases where your library is used in an app
+   running up against the 64K limit.
+
+1 error
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:lintDebug' (registered by plugin 'com.android.internal.application').
+> Lint found errors in the project; aborting build.
+  
+  Fix the issues identified by lint, or create a baseline to see only new errors.
+  To create a baseline, run `gradlew updateLintBaseline` after adding the following to the module's build.gradle file:
+  ```
+  android {
+      lint {
+          baseline = file("lint-baseline.xml")
+      }
+  }
+  ```
+  For more details, see https://developer.android.com/studio/write/lint#snapshot
+  
+  C:\LDS\LEI-Grupo-de-LDS-UTPORTO\src\frontend-mobile\app\src\main\java\pt\ipp\estg\g08\clinica\core\api\ApiClient.kt:123: Error: Access to private method aguardar of class ApiClientKt requires synthetic accessor [SyntheticAccessor]
+                  httpClient.newCall(pedidoFinal).aguardar()
+                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  
+     Explanation for issues of type "SyntheticAccessor":
+     A private inner class which is accessed from the outer class will force the
+     compiler to insert a synthetic accessor; this means that you are causing
+     extra overhead. This is not important in small projects, but is important
+     for large apps running up against the 64K method handle limit, and
+     especially for libraries where you want to make sure your library is as
+     small as possible for the cases where your library is used in an app
+     running up against the 64K limit.
+  
+  1 error
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 18s
+40 actionable tasks: 12 executed, 28 up-to-date
+Configuration cache entry reused.

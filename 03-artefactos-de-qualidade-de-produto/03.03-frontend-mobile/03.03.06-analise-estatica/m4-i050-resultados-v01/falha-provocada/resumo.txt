@@ -1,0 +1,2 @@
+﻿codigo_saida=1
+duracao_s=18
