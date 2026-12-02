@@ -1,31 +1,97 @@
 name: Mobile — CI
 
-# I050: análise estática do frontend mobile (QG-05: ktlint e Android Lint, zero violações).
-# A I143 acrescenta a este workflow a compilação do APK e os testes automáticos.
+# Pipeline do frontend mobile (I050 e I143). Em cada push e em cada Pull Request:
+#   1. análise estática (QG-05: ktlint e Android Lint, zero violações) — I050;
+#   2. testes unitários e de componentes (JUnit, MockK, Robolectric, Compose UI Test);
+#   3. compilação do APK de debug, publicado como artefacto;
+#   4. testes de sistema num emulador sem interface, contra uma API e um SQL criados na
+#      execução (workflow reutilizável mobile-sistema.yml, I137 e I138);
+#   5. «Resultado da pipeline mobile»: junta tudo numa só verificação, a exigir na proteção
+#      dos ramos (como o «Resultado da pipeline» do backend).
+# Sem filtro de caminhos no evento: a pipeline corre sempre, para a verificação obrigatória
+# nunca ficar à espera. O job «Alterações ao mobile» decide que etapas são precisas.
 
 on:
+  push:
+    branches: ["**"]
   pull_request:
     branches: [develop, main]
-    paths:
-      - "src/frontend-mobile/**"
-      - ".github/workflows/mobile-ci.yml"
-  push:
-    branches: [develop]
-    paths:
-      - "src/frontend-mobile/**"
-      - ".github/workflows/mobile-ci.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: mobile-ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: mobile-ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/develop' && github.ref != 'refs/heads/main' }}
 
 jobs:
+  alteracoes:
+    name: Alterações ao mobile
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      mobile: ${{ steps.detetar.outputs.mobile }}
+      sistema: ${{ steps.detetar.outputs.sistema }}
+    steps:
+      - name: Obter código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Detetar ficheiros alterados
+        id: detetar
+        env:
+          EVENTO: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BASE_PR: ${{ github.event.pull_request.base.sha }}
+          ANTES: ${{ github.event.before }}
+        run: |
+          base=""
+          if [ "$EVENTO" = "pull_request" ]; then
+            base="$BASE_PR"
+          elif [ "$EVENTO" = "push" ] && [ -n "$ANTES" ] && git cat-file -e "${ANTES}^{commit}" 2>/dev/null; then
+            base="$ANTES"
+          fi
+          if [ -z "$base" ]; then
+            # Execução manual ou ramo novo: corre tudo.
+            mobile=true
+            sistema=true
+            motivo="sem base de comparação ($EVENTO)"
+          else
+            alterados="$(git diff --name-only "$base" HEAD)"
+            mobile=false
+            sistema=false
+            if grep -qE '^(src/frontend-mobile/|\.github/workflows/mobile-(ci|sistema)\.yml$)' <<<"$alterados"; then
+              mobile=true
+            fi
+            if grep -qE '^(src/frontend-mobile/|src/backend/|04-artefactos-tecnicos/04\.13-scripts-de-base-de-dados/|\.github/actions/preparar-dotnet/|\.github/workflows/mobile-(ci|sistema)\.yml$)' <<<"$alterados"; then
+              sistema=true
+            fi
+            motivo="comparado com ${base:0:7}"
+          fi
+          # Os testes de sistema (emulador, cerca de 15 min) não correm em cada push de um ramo
+          # de trabalho: correm no Pull Request, em develop/main e à mão.
+          if [ "$EVENTO" = "push" ] && [ "$REF" != "refs/heads/develop" ] && [ "$REF" != "refs/heads/main" ]; then
+            sistema=false
+          fi
+          echo "mobile=$mobile" >> "$GITHUB_OUTPUT"
+          echo "sistema=$sistema" >> "$GITHUB_OUTPUT"
+          {
+            echo "### Alterações ao mobile"
+            echo ""
+            echo "| Etapas | Correm |"
+            echo "|---|---|"
+            echo "| Análise estática, testes unitários e APK | $mobile |"
+            echo "| Testes de sistema (emulador) | $sistema |"
+            echo ""
+            echo "Base: $motivo."
+          } >> "$GITHUB_STEP_SUMMARY"
+
   analise-estatica:
     name: Análise estática (QG-05)
+    needs: alteracoes
+    if: needs.alteracoes.outputs.mobile == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
@@ -36,11 +102,18 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Preparar JDK 21
+      - name: Preparar JDK 21 (com cache do Gradle)
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
+          # Cache das dependências e plugins do Gradle: evita falhas transitórias de rede
+          # ao resolver plugins (execução de 2026-12-01 na PR #306, evento push).
+          cache: gradle
+          cache-dependency-path: |
+            src/frontend-mobile/gradle/libs.versions.toml
+            src/frontend-mobile/gradle/wrapper/gradle-wrapper.properties
+            src/frontend-mobile/**/*.gradle.kts
       - name: ktlint e Android Lint (QG-05, zero violações)
         run: ./gradlew --no-daemon ktlintCheck lintDebug --continue
       - name: Publicar relatórios do ktlint e do Android Lint
@@ -53,3 +126,173 @@ jobs:
             src/frontend-mobile/app/build/reports/lint-results-debug.*
           if-no-files-found: warn
           retention-days: 30
+
+  testes-unitarios:
+    name: Testes unitários e de componentes
+    needs: alteracoes
+    if: needs.alteracoes.outputs.mobile == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: src/frontend-mobile
+    steps:
+      - name: Obter código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Preparar JDK 21 (com cache do Gradle)
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          # Cache das dependências e plugins do Gradle: evita falhas transitórias de rede
+          # ao resolver plugins (execução de 2026-12-01 na PR #306, evento push).
+          cache: gradle
+          cache-dependency-path: |
+            src/frontend-mobile/gradle/libs.versions.toml
+            src/frontend-mobile/gradle/wrapper/gradle-wrapper.properties
+            src/frontend-mobile/**/*.gradle.kts
+      - name: Cache das imagens Android do Robolectric
+        # O Robolectric descarrega o android-all do Maven Central na primeira execução; sem
+        # cache, uma falha de rede faz falhar os testes de componentes (PR #305, evento push).
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('src/frontend-mobile/gradle/libs.versions.toml') }}
+      - name: Testes unitários e de componentes (testDebugUnitTest)
+        run: ./gradlew --no-daemon testDebugUnitTest
+      - name: Resumo dos testes
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob
+          import xml.etree.ElementTree as ET
+          total = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}
+          falhados = []
+          for caminho in glob.glob("app/build/test-results/testDebugUnitTest/TEST-*.xml"):
+              raiz = ET.parse(caminho).getroot()
+              for chave in total:
+                  total[chave] += int(raiz.get(chave, 0))
+              for caso in raiz.iter("testcase"):
+                  if caso.find("failure") is not None or caso.find("error") is not None:
+                      falhados.append(caso.get("classname", "") + " › " + caso.get("name", ""))
+          print("### Testes unitários e de componentes")
+          print("")
+          print("| Testes | Falhas | Erros | Ignorados |")
+          print("|---|---|---|---|")
+          print(f"| {total['tests']} | {total['failures']} | {total['errors']} | {total['skipped']} |")
+          for nome in falhados:
+              print(f"- ❌ {nome}")
+          PY
+      - name: Publicar relatórios dos testes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: i143-testes-unitarios-mobile
+          path: |
+            src/frontend-mobile/app/build/test-results/testDebugUnitTest/
+            src/frontend-mobile/app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: warn
+          retention-days: 30
+
+  compilacao:
+    name: Compilação do APK
+    needs: alteracoes
+    if: needs.alteracoes.outputs.mobile == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: src/frontend-mobile
+    steps:
+      - name: Obter código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Preparar JDK 21 (com cache do Gradle)
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          # Cache das dependências e plugins do Gradle: evita falhas transitórias de rede
+          # ao resolver plugins (execução de 2026-12-01 na PR #306, evento push).
+          cache: gradle
+          cache-dependency-path: |
+            src/frontend-mobile/gradle/libs.versions.toml
+            src/frontend-mobile/gradle/wrapper/gradle-wrapper.properties
+            src/frontend-mobile/**/*.gradle.kts
+      - name: Compilar o APK de debug (assembleDebug)
+        # URL da API predefinida: http://10.0.2.2:5159 (backend local visto do emulador Android).
+        run: ./gradlew --no-daemon assembleDebug
+      - name: Identificar o APK
+        run: |
+          apk=app/build/outputs/apk/debug/app-debug.apk
+          test -f "$apk"
+          {
+            echo "### APK de debug"
+            echo ""
+            echo "| Ficheiro | Tamanho | SHA-256 | Commit |"
+            echo "|---|---|---|---|"
+            echo "| app-debug.apk | $(stat -c %s "$apk") bytes | \`$(sha256sum "$apk" | cut -d' ' -f1)\` | \`${GITHUB_SHA:0:7}\` |"
+            echo ""
+            echo "Instalar num emulador: \`adb install -r app-debug.apk\` (API predefinida: http://10.0.2.2:5159)."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publicar o APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: i143-apk-debug
+          path: src/frontend-mobile/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+  sistema:
+    name: Testes de sistema
+    needs: alteracoes
+    if: needs.alteracoes.outputs.sistema == 'true'
+    uses: ./.github/workflows/mobile-sistema.yml
+
+  resultado:
+    name: Resultado da pipeline mobile
+    needs: [alteracoes, analise-estatica, testes-unitarios, compilacao, sistema]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verificar o resultado de cada etapa
+        env:
+          ALTERACOES: ${{ needs.alteracoes.result }}
+          MOBILE: ${{ needs.alteracoes.outputs.mobile }}
+          SISTEMA: ${{ needs.alteracoes.outputs.sistema }}
+          ANALISE: ${{ needs.analise-estatica.result }}
+          UNITARIOS: ${{ needs.testes-unitarios.result }}
+          COMPILACAO: ${{ needs.compilacao.result }}
+          TESTES_SISTEMA: ${{ needs.sistema.result }}
+        run: |
+          falhou=0
+          {
+            echo "### Resultado da pipeline mobile"
+            echo ""
+            echo "| Etapa | Resultado |"
+            echo "|---|---|"
+          } >> "$GITHUB_STEP_SUMMARY"
+          # $1 nome; $2 resultado do job; $3 "true" se a etapa tinha de correr.
+          verificar() {
+            local estado="$2"
+            local ok=0
+            if [ "$estado" = "success" ]; then ok=1; fi
+            if [ "$estado" = "skipped" ] && [ "$3" != "true" ]; then ok=1; estado="não necessária"; fi
+            if [ "$ok" = 1 ]; then
+              echo "| $1 | ✅ $estado |" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "| $1 | ❌ $estado |" >> "$GITHUB_STEP_SUMMARY"
+              echo "::error title=Resultado da pipeline mobile::A etapa «$1» não terminou com sucesso ($2)."
+              falhou=1
+            fi
+          }
+          verificar "Alterações ao mobile" "$ALTERACOES" true
+          verificar "Análise estática (QG-05)" "$ANALISE" "$MOBILE"
+          verificar "Testes unitários e de componentes" "$UNITARIOS" "$MOBILE"
+          verificar "Compilação do APK" "$COMPILACAO" "$MOBILE"
+          verificar "Testes de sistema" "$TESTES_SISTEMA" "$SISTEMA"
+          exit "$falhou"
