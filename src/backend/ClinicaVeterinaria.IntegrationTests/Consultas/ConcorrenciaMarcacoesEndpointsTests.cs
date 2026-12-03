@@ -29,8 +29,8 @@ namespace ClinicaVeterinaria.IntegrationTests.Consultas;
 /// o estado gravado pelo outro). Em nenhum caso os dois são aceites.
 /// </para>
 /// </remarks>
-public sealed class ConcorrenciaMarcacoesEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class ConcorrenciaMarcacoesEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailRececao = "rececao@clinica-g08.test";
@@ -43,11 +43,6 @@ public sealed class ConcorrenciaMarcacoesEndpointsTests :
 
     private static readonly HttpStatusCode[] RecusasSemIfMatch =
         [HttpStatusCode.PreconditionFailed, HttpStatusCode.UnprocessableEntity];
-
-    public ConcorrenciaMarcacoesEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     [Fact(DisplayName = "IT-CONC-01 — alteração com o ETag atual: 200, alteração persistida e novo ETag")]
     public async Task AlteracaoComETagAtual()

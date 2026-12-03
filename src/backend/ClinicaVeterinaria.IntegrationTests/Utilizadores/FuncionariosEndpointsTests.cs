@@ -15,17 +15,12 @@ namespace ClinicaVeterinaria.IntegrationTests.Utilizadores;
 /// Dados de demonstração da I061: Administrador, Rececionistas Rita (ativa) e Rui (bloqueado),
 /// Veterinários Ana e Bruno, Auxiliares Carla (com apoio) e Diogo, e Clientes.
 /// </summary>
-public sealed class FuncionariosEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class FuncionariosEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailVetAna = "vet.ana@clinica-g08.test";
     private const string EmailClienteJoao = "cliente.joao@clinica-g08.test";
-
-    public FuncionariosEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     // ----- EP-004 -----
     [Fact(DisplayName = "IT-EP004-01 — Administrador lista os funcionários: 200 com envelope paginado e sem contas de Cliente")]

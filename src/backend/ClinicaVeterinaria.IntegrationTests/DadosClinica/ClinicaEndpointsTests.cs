@@ -18,14 +18,10 @@ namespace ClinicaVeterinaria.IntegrationTests.DadosClinica;
 /// (I091): por isso, cada teste que altera a clínica repõe no fim os dados lidos no início.
 /// Horário da I061: segunda a sexta 09:00–13:00 e 14:00–19:00; sábado 09:00–13:00.
 /// </summary>
-public sealed class ClinicaEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class ClinicaEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
-    public ClinicaEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     // ----- EP-009 -----
     [Fact(DisplayName = "IT-EP009-01 — configuração existente: 200 e o ClinicaDto coincide com a persistência")]

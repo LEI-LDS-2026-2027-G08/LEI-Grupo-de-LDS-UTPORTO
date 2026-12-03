@@ -10,7 +10,7 @@ using Testcontainers.MsSql;
 
 namespace ClinicaVeterinaria.IntegrationTests.Infraestrutura;
 
-public sealed class IntegracaoFixture : IAsyncLifetime
+public sealed partial class IntegracaoFixture : IAsyncLifetime
 {
     private const string ImagemSqlServer =
         "mcr.microsoft.com/mssql/server:2025-CU9-ubuntu-22.04";
@@ -121,10 +121,7 @@ public sealed class IntegracaoFixture : IAsyncLifetime
 
         var script = await File.ReadAllTextAsync(caminho);
 
-        var batches = Regex.Split(
-            script,
-            @"^\s*GO\s*;?\s*$",
-            RegexOptions.Multiline | RegexOptions.IgnoreCase);
+        var batches = MyRegex().Split(script);
 
         await using var connection =
             new SqlConnection(ConnectionString);
@@ -198,4 +195,7 @@ public sealed class IntegracaoFixture : IAsyncLifetime
         Factory?.Dispose();
         await _sqlServer.DisposeAsync();
     }
+
+    [GeneratedRegex(@"^\s*GO\s*;?\s*$", RegexOptions.IgnoreCase | RegexOptions.Multiline, "en-PT")]
+    private static partial Regex MyRegex();
 }

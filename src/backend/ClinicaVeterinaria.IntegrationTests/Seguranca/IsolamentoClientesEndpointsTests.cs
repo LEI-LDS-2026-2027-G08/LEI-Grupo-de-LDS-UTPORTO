@@ -19,17 +19,12 @@ namespace ClinicaVeterinaria.IntegrationTests.Seguranca;
 /// lidos da base pelo e-mail, para os testes não dependerem dos identificadores. A base é reposta
 /// antes de cada teste.
 /// </remarks>
-public sealed class IsolamentoClientesEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class IsolamentoClientesEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailJoao = "cliente.joao@clinica-g08.test";
     private const string EmailMaria = "cliente.maria@clinica-g08.test";
-
-    public IsolamentoClientesEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     public static TheoryData<string, string> ClienteEOutro => new()
     {

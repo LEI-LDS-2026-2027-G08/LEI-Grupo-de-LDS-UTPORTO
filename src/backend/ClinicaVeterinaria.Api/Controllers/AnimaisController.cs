@@ -11,7 +11,7 @@ namespace ClinicaVeterinaria.Api.Controllers;
 [ApiController]
 [Route("animais")]
 [Produces("application/json")]
-public sealed class AnimaisController : ControllerBase
+public sealed class AnimaisController(IAnimaisService animaisService) : ControllerBase
 {
     private const string PerfisPesquisa =
         Perfis.Rececionista + "," + Perfis.Veterinario;
@@ -19,12 +19,7 @@ public sealed class AnimaisController : ControllerBase
     private const string PerfisConsulta =
         Perfis.Rececionista + "," + Perfis.Veterinario + "," + Perfis.AuxiliarVeterinario;
 
-    private readonly IAnimaisService _animaisService;
-
-    public AnimaisController(IAnimaisService animaisService)
-    {
-        _animaisService = animaisService;
-    }
+    private readonly IAnimaisService _animaisService = animaisService;
 
     /// <summary>EP-015 — Pesquisar pacientes.</summary>
     [HttpGet]

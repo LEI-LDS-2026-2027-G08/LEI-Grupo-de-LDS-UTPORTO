@@ -1,9 +1,5 @@
 namespace ClinicaVeterinaria.Application.Exceptions;
 
-public sealed class ValidacaoException : Exception
+public sealed class ValidacaoException(string message) : Exception(message)
 {
-    public ValidacaoException(string message)
-        : base(message)
-    {
-    }
 }

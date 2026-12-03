@@ -16,8 +16,8 @@ namespace ClinicaVeterinaria.IntegrationTests.Utilizadores;
 /// Dados de demonstração da I061: um Administrador, a Rececionista Rita, a Rececionista
 /// bloqueada Rui, os Veterinários Ana e Bruno e as Auxiliares Carla (com apoio) e Diogo.
 /// </summary>
-public sealed class UtilizadoresEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class UtilizadoresEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailAdmin = "admin@clinica-g08.test";
@@ -26,11 +26,6 @@ public sealed class UtilizadoresEndpointsTests :
     private const string EmailVetAna = "vet.ana@clinica-g08.test";
     private const string EmailAuxCarla = "aux.carla@clinica-g08.test";
     private const string EmailClienteJoao = "cliente.joao@clinica-g08.test";
-
-    public UtilizadoresEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     // ----- EP-007 -----
     [Fact(DisplayName = "IT-EP007-01 — funcionário existente com dados válidos devolve 200 e persiste as alterações")]
