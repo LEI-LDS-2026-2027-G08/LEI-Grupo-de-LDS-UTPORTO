@@ -23,6 +23,7 @@
 |---|---|---|---|
 | v01 | 2026-11-04 | Gonçalo Magalhães Ribeiro | Evidências da pipeline do backend (I037): uma execução com sucesso em `develop` e três falhas provocadas (teste, compilação e QG-03). Ficheiro `m3-relatorio-evidencias-pipeline-ci-cd-v01.md`, que se mantém nesta pasta |
 | v02 | 2026-12-03 | André Filipe Moreira Mesquita | Sistema completo (I053): uma execução completa com sucesso dos três workflows no commit integrado em `main` (E1), com os resultados de todos os quality gates, e uma falha provocada por componente (E2 backend, E3 web e E4 mobile) com a demonstração do bloqueio do merge pelas três verificações obrigatórias |
+| v02 (correção da revisão) | 2026-12-03 | André Filipe Moreira Mesquita | Correções D1 a D3 da revisão preliminar (Gonçalo Dinis, PR #318): tentativas do Backend CI #555 identificadas (secção 5.1), causa da falha da tentativa #1 e correção do que dizia o registo da I145; ruleset com as três verificações obrigatórias e explicação das duas condições da caixa do merge (secção 7); resumos e anotações finais das execuções E2 a E4 (secção 6). Melhoria M2 (duração do E1 do backend na secção 4) e M1 (observação O1) |
 
 ---
 
@@ -62,7 +63,7 @@ Nas execuções de Pull Request, o GitHub testa o *merge commit* do ramo com `de
 
 | ID | Workflow e execução | Evento | Commit | Duração total | Etapa que falha | Resultado | Merge |
 |---|---|---|---|---|---|---|---|
-| **E1** | Backend CI **#555** (`46971014119`) | push em `main` | `b2a01e7` | etapas na secção 5.1 (tentativa #6: 1 min 46 s) | — | ✅ Success | Commit já integrado |
+| **E1** | Backend CI **#555** (`46971014119`), tentativas #1 e #5 | push em `main` | `b2a01e7` | Tentativa #1: 5 min 52 s (etapas 1 a 7 e «Resultado da pipeline» com sucesso; etapa 8 falhou). Tentativa #5: 1 min 50 s (só a etapa 8, com sucesso) | — | ✅ Success | Commit já integrado |
 | **E1** | Frontend web — CI **#23** (`46971014045`) | push em `main` | `b2a01e7` | 4 min 50 s | — | ✅ Success | Commit já integrado |
 | **E1** | Mobile — CI **#51** (`46971014226`) | push em `main` | `b2a01e7` | 15 min 41 s | — | ✅ Success | Commit já integrado |
 | **E2** | Backend CI **#579** (`47003856596`) | Pull Request #317 | `25590a1` | 6 min 9 s | 2 · Testes unitários (QG-02) | ❌ Failure | Bloqueado |
@@ -75,19 +76,31 @@ O mesmo commit também disparou as execuções do evento `push` no ramo, com as 
 
 ### 5.1. Backend CI #555
 
-| Etapa | Duração | Resultado |
-|---|---|---|
-| 1 · Restauro e compilação (QG-01) | 46 s | ✅ |
-| 2 · Testes unitários (QG-02) | 1 min 0 s | ✅ |
-| 3 · Testes de integração (QG-02) | 3 min 52 s | ✅ |
-| 4 · Cobertura (QG-03) | 21 s | ✅ |
-| 5 · Análise estática (QG-04) | 14 s | ✅ |
-| 6 · Formatação (QG-08) | 1 min 14 s | ✅ |
-| 7 · Collection Postman (Newman) | 4 min 34 s | ✅ |
-| Resultado da pipeline | 6 s | ✅ «Todas as etapas terminaram com sucesso» |
-| 8 · Entrega no ambiente público (I104) | 1 min 35 s | ✅ commit `b2a01e7` entregue |
+A execução #555 teve sete tentativas (anexo `…-e1-backend-46971014119-tentativas.png`). Uma nova tentativa só repete os jobs que falharam, e os jobs com sucesso de uma tentativa anterior aparecem com os mesmos resultados e durações nas seguintes.
 
-**Tentativas.** A página mostra a tentativa mais recente (#6, relançada a 2026-12-02 por Gonçalo Dinis, 1 min 46 s, 7 artefactos). Segundo o registo do ensaio de deployment da I145, a primeira tentativa falhou por um incidente do GitHub nesse dia; depois do *re-run* por Ivan, passou e fez a entrega pela etapa 8. A última tentativa relançou só a etapa 8, no regresso à versão nova depois da reversão de ensaio da I145 (registo da I145, capturas 10, 11 e 15). Os resultados das etapas 1 a 7 e do «Resultado da pipeline» são os mostrados no resumo da execução.
+| Tentativa | Lançada por | Data | Resultado | O que correu |
+|---|---|---|---|---|
+| [#1](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/actions/runs/46971014119/attempts/1) | Push de Ivan Cristiano Silva Mendes | 2026-12-02 | ❌ Failure, 5 min 52 s | **Etapas 1 a 7 e «Resultado da pipeline» com sucesso.** A etapa 8 falhou em 5 s: «Falta a variável AZURE_WEBAPP_NAME ou AZURE_WEBAPP_URL, ou o secret AZURE_WEBAPP_PUBLISH_PROFILE, no ambiente «avaliacao»» |
+| #2 a #4 | Ivan Cristiano Silva Mendes | 2026-12-02 | ❌ Failure | Repetições da etapa 8, durante a configuração do ambiente `avaliacao` |
+| [#5](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/actions/runs/46971014119/attempts/5) | Ivan Cristiano Silva Mendes | 2026-12-02 | ✅ Success, 1 min 50 s | **Etapa 8 com sucesso (1 min 41 s): primeira entrega de `b2a01e7` no ambiente público** |
+| #6 | Gonçalo Dinis Magalhães Teixeira | 2026-12-02 | ✅ Success, 1 min 46 s | Etapa 8, no regresso à versão nova depois da reversão de ensaio da I145 |
+| #7 | Gonçalo Magalhães Ribeiro | 2026-12-03 | ✅ Success | Etapa 8 (tentativa mais recente) |
+
+As etapas 1 a 7 e o «Resultado da pipeline» que contam para esta evidência são os da **tentativa #1**; a entrega é a da **tentativa #5**:
+
+| Etapa | Tentativa | Duração | Resultado |
+|---|---|---|---|
+| 1 · Restauro e compilação (QG-01) | #1 | 46 s | ✅ |
+| 2 · Testes unitários (QG-02) | #1 | 1 min 0 s | ✅ |
+| 3 · Testes de integração (QG-02) | #1 | 3 min 52 s | ✅ |
+| 4 · Cobertura (QG-03) | #1 | 21 s | ✅ |
+| 5 · Análise estática (QG-04) | #1 | 14 s | ✅ |
+| 6 · Formatação (QG-08) | #1 | 1 min 14 s | ✅ |
+| 7 · Collection Postman (Newman) | #1 | 4 min 34 s | ✅ |
+| Resultado da pipeline | #1 | 6 s | ✅ «Todas as etapas terminaram com sucesso» |
+| 8 · Entrega no ambiente público (I104) | #5 | 1 min 41 s | ✅ commit `b2a01e7` entregue |
+
+**Causa da falha da tentativa #1.** O ambiente GitHub `avaliacao` ainda não tinha a configuração da entrega (variáveis `AZURE_WEBAPP_NAME` e `AZURE_WEBAPP_URL` ou o secret do perfil de publicação). O registo do ensaio de deployment da I145 atribui a falha a «um incidente do GitHub nesse dia, segundo Ivan»; a anotação da tentativa #1 mostra que a causa foi a configuração do ambiente. A falha da etapa 8 não alterou a verificação obrigatória, que é o «Resultado da pipeline» (com sucesso na tentativa #1), como descrito na I144, secção 5.9.
 
 ### 5.2. Frontend web — CI #23
 
@@ -112,6 +125,8 @@ O mesmo commit também disparou as execuções do evento `push` no ramo, com as 
 | **Total** | **15 min 41 s** | ✅ Success, 4 artefactos |
 
 ### 5.4. Resultados dos quality gates na execução com sucesso
+
+No backend, as capturas dos resumos das etapas 1 a 8 foram tiradas na vista da tentativa mais recente do #555. Uma nova tentativa só repete a etapa 8, por isso os resumos das etapas 1 a 7 são os da tentativa #1, e o da etapa 8 é o da última entrega (secção 5.1).
 
 | Gate | Componente | Limite | Valor medido em E1 | Resultado | Evidência |
 |---|---|---|---|---|---|
@@ -147,7 +162,7 @@ O mesmo commit também disparou as execuções do evento `push` no ramo, com as 
 | 8 · Entrega no ambiente público | — | ⊘ *skipped* (não é push para `main`) |
 | **Total** | **6 min 9 s** | ❌ Failure |
 
-A falha é a do teste acrescentado: as restantes etapas, que não dependem dele, terminaram com sucesso, e nenhuma versão com falha chega à entrega.
+Resumo da etapa 2: **760 testes, 760 executados, 759 aprovados, 1 falhado**, 0 não executados; teste falhado `ClinicaVeterinaria.UnitTests.FalhaProvocadaI053Tests.FalhaProvocadaI053`, com a mensagem «I053 — falha provocada de propósito (não integrar).». O «Resultado da pipeline» termina com «A pipeline falhou: o merge fica bloqueado até todas as etapas terminarem com sucesso.» A falha é a do teste acrescentado: as restantes etapas terminaram com sucesso, e nenhuma versão com falha chega à entrega. Anexos: `…-e2-backend-47003856596-resumo.png`, `-unitarios.png` e `-resultado.png`.
 
 ### 6.2. E3 — frontend web: ESLint (Frontend web — CI #45)
 
@@ -159,7 +174,7 @@ A falha é a do teste acrescentado: as restantes etapas, que não dependem dele,
 | Resultado da pipeline web | 4 s | ❌ «Pelo menos uma etapa obrigatória do frontend web não passou.» |
 | **Total** | **4 min 36 s** | ❌ Failure |
 
-O TypeScript aceita o `any` (a compilação passou); é o ESLint, com `--max-warnings 0` e a regra `@typescript-eslint/no-explicit-any`, que o recusa. O workflow complementar «Frontend Web — Análise estática (I046)» #15 também falhou (27 s), pela mesma razão.
+O TypeScript aceita o `any` (a compilação passou); é o ESLint, com `--max-warnings 0` e a regra `@typescript-eslint/no-explicit-any`, que o recusa. A tabela «Resultado da pipeline web» mostra só a etapa 2 em `failure`. Anexos: `…-e3-web-47003856704-resumo.png`, `-anotacoes.png` (4 erros) e `-resultado.png`. O workflow complementar «Frontend Web — Análise estática (I046)» #15 também falhou (27 s), pela mesma razão.
 
 ### 6.3. E4 — frontend mobile: ktlint (Mobile — CI #73)
 
@@ -173,21 +188,31 @@ O TypeScript aceita o `any` (a compilação passou); é o ESLint, com `--max-war
 | Resultado da pipeline mobile | 4 s | ❌ «A etapa «Análise estática (QG-05)» não terminou com sucesso (failure).» |
 | **Total** | **16 min 6 s** | ❌ Failure |
 
-O Kotlin compila com o espaço a mais (o APK foi gerado e os testes passaram); é o ktlint que o recusa. A captura dos jobs do E4 foi tirada com os testes de sistema ainda a correr; o resultado final está na página da execução (ligação na secção 10) e na lista das verificações da PR (anexo `…-e2e4-pr317-checks-2-bloqueado.png`).
+O Kotlin compila com o espaço a mais (o APK foi gerado e os testes unitários e de sistema passaram); é o ktlint que o recusa. A tabela «Resultado da pipeline mobile» mostra só a análise estática em `failure`. Anexos: `…-e4-mobile-47003856620-resumo.png` (execução terminada, 4 artefactos), `-anotacoes.png` (3 erros e 1 aviso de Node.js 20, ver O4) e `-resultado.png`; a captura `-jobs-pr-em-curso.png` é da mesma execução, ainda com os testes de sistema a correr.
 
 ## 7. Bloqueio da integração
 
-O ruleset **«G08 - Proteger main e develop»** exige, para `develop` e `main`, Pull Request com aprovação de alguém que não fez o último push e as três verificações obrigatórias. Na PR #317:
+O ruleset **«G08 - Proteger main e develop»** aplica-se a `develop` e `main` e exige, na regra «Require status checks to pass», as três verificações **«Resultado da pipeline»**, **«Resultado da pipeline mobile»** e **«Resultado da pipeline web»** (anexo `…-e2e4-ruleset-verificacoes-obrigatorias.png`, visto a 2026-12-03 na página de regras do repositório). Exige também Pull Request com a aprovação de alguém que não fez o último push.
 
-| Verificação obrigatória | Evento `pull_request` | Evento `push` | Etiqueta |
-|---|---|---|---|
-| Backend CI / Resultado da pipeline | ❌ Failing after 4 s | ❌ Failing after 3 s | **Required** |
-| Frontend web — CI / Resultado da pipeline web | ❌ Failing after 4 s | ❌ Failing after 3 s | **Required** |
-| Mobile — CI / Resultado da pipeline mobile | ❌ Failing | ❌ Failing | **Required** |
+Na PR #317, as três verificações obrigatórias falharam nos dois eventos:
 
-Totais na PR: **14 verificações falhadas**, 3 ignoradas e 24 com sucesso (as falhas são, nos dois eventos, as etapas provocadas, os três «Resultado» e o workflow complementar da I046). A caixa do merge mostra **«Merging is blocked»**, com o botão «Squash and merge» inativo.
+| Verificação obrigatória | Evento `pull_request` | Evento `push` | Etiqueta | Evidência |
+|---|---|---|---|---|
+| Backend CI / Resultado da pipeline | ❌ Failing after 4 s | ❌ Failing after 3 s | **Required** | `…-e2e4-pr317-checks-1.png`; tabela no anexo `…-e2-backend-47003856596-resultado.png` |
+| Frontend web — CI / Resultado da pipeline web | ❌ Failing after 4 s | ❌ Failing after 3 s | **Required** | `…-e2e4-pr317-checks-2-bloqueado.png`; `…-e3-web-47003856704-resultado.png` |
+| Mobile — CI / Resultado da pipeline mobile | ❌ Failing | ❌ Failing | **Required** (no ruleset; a linha aparece cortada na captura da PR) | `…-e2e4-ruleset-verificacoes-obrigatorias.png`; `…-e4-mobile-47003856620-resultado.png` |
 
-Confirma-se assim que a verificação «Resultado da pipeline web» passou a obrigatória (correção D2 da revisão da I142, lacuna L2 da I144), ao lado da do backend e da do mobile (I143). Uma falha em qualquer um dos três componentes impede a integração.
+Totais na PR: **14 verificações falhadas**, 3 ignoradas e 24 com sucesso (nos dois eventos: as etapas provocadas, os três «Resultado» e o workflow complementar da I046).
+
+**As duas condições da caixa do merge.** A caixa mostra «Review required» e **«Merging is blocked»**, com a nota «New changes require approval from someone other than the last pusher.», e o botão «Squash and merge» inativo. Ou seja, a PR #317 estava bloqueada por **duas** condições do ruleset ao mesmo tempo: a falta de aprovação e as verificações obrigatórias a falhar. A captura da caixa, por si só, não separa as duas. O bloqueio pelas verificações demonstra-se com:
+
+- o ruleset, que exige as três verificações (anexo acima);
+- as etiquetas **Required** nas verificações que falharam;
+- o próprio «Resultado» de cada workflow, que termina com erro (no backend: «o merge fica bloqueado até todas as etapas terminarem com sucesso»).
+
+Uma aprovação não desbloquearia a PR, porque as verificações obrigatórias continuariam a falhar.
+
+A PR #317 foi fechada sem merge («Closed with unmerged commits») e o ramo `77-i053-falhas-provocadas` foi apagado (anexo `…-e2e4-pr317-fechada-sem-merge.png`). Confirma-se que a verificação «Resultado da pipeline web» passou a obrigatória (correção D2 da revisão da I142, lacuna L2 da I144). Uma falha em qualquer um dos três componentes impede a integração.
 
 ## 8. Falhas provocadas anteriores (complementares)
 
@@ -205,7 +230,12 @@ Todos os anexos estão no repositório, e portanto no ZIP da entrega; as ligaç�
 
 | Ficheiro (sem o prefixo) | Conteúdo |
 |---|---|
-| `e1-backend-46971014119-resumo.png` | E1: Backend CI #555, jobs e tentativa #6 |
+| `e1-backend-46971014119-resumo.png` | E1: Backend CI #555, jobs (vista da tentativa #6) |
+| `e1-backend-46971014119-tentativas.png` | E1: lista das sete tentativas do #555 |
+| `e1-backend-46971014119-tentativa1.png` | E1: tentativa #1 (etapas 1 a 7 e Resultado com sucesso, etapa 8 falhada, 5 min 52 s) |
+| `e1-backend-46971014119-tentativa1-erro.png` | E1: anotação do erro da etapa 8 na tentativa #1 |
+| `e1-backend-46971014119-tentativa5.png` | E1: tentativa #5 (entrega com sucesso, 1 min 50 s) |
+| `e1-backend-46971014119-tentativa5-resultado.png` | E1: tabela «Resultado da pipeline» vista na tentativa #5 |
 | `e1-backend-46971014119-1-compilacao.png` a `-8-entrega.png` | E1: resumo de cada etapa do backend (QG-01, QG-02, QG-03, QG-04, QG-08, Newman e entrega) |
 | `e1-backend-46971014119-resultado.png` | E1: tabela «Resultado da pipeline» |
 | `e1-web-46971014045-resumo.png` | E1: Frontend web — CI #23, jobs e duração |
@@ -218,19 +248,30 @@ Todos os anexos estão no repositório, e portanto no ZIP da entrega; as ligaç�
 | `e1-mobile-46971014226-resultado.png` | E1: «Resultado da pipeline mobile» |
 | `e1-mobile-46971014226-testes-sistema/` | E1: `resultado.json` e JUnit das duas execuções dos testes de sistema (artefacto `i137-testes-sistema-mobile`) |
 | `e2-backend-47003856596-jobs-pr.png` | E2: jobs do Backend CI #579 (pull_request) |
+| `e2-backend-47003856596-resumo.png` | E2: Backend CI #579, estado, duração e diagrama |
+| `e2-backend-47003856596-unitarios.png` | E2: resumo da etapa 2 (760 / 759 / 1 e o teste falhado) |
+| `e2-backend-47003856596-resultado.png` | E2: tabela «Resultado da pipeline» |
 | `e2-backend-jobs-push.png` | E2: jobs do Backend CI no evento push do mesmo commit |
 | `e3-web-47003856704-jobs-pr.png` | E3: jobs do Frontend web — CI #45 (pull_request) |
+| `e3-web-47003856704-resumo.png` | E3: Frontend web — CI #45, estado, duração e jobs |
+| `e3-web-47003856704-anotacoes.png` | E3: anotações, com «Unexpected any» |
+| `e3-web-47003856704-resultado.png` | E3: tabela «Resultado da pipeline web» |
 | `e3-web-i046-47003856700-complementar.png` | E3: workflow complementar I046 #15 com falha |
 | `e4-mobile-47003856620-jobs-pr-em-curso.png` | E4: jobs do Mobile — CI #73, com os testes de sistema ainda a correr |
+| `e4-mobile-47003856620-resumo.png` | E4: Mobile — CI #73 terminada, estado, duração e jobs |
+| `e4-mobile-47003856620-anotacoes.png` | E4: anotações (3 erros e 1 aviso) |
+| `e4-mobile-47003856620-resultado.png` | E4: tabela «Resultado da pipeline mobile» |
 | `e2e4-pr317-checks-1.png` | PR #317: verificações do backend e do web, com «Required» no «Resultado da pipeline» |
 | `e2e4-pr317-checks-2-bloqueado.png` | PR #317: verificações do web e do mobile, com «Required», e «Merging is blocked» |
+| `e2e4-ruleset-verificacoes-obrigatorias.png` | Ruleset «G08 - Proteger main e develop»: as três verificações obrigatórias |
+| `e2e4-pr317-fechada-sem-merge.png` | PR #317 fechada sem merge e ramo apagado |
 | `SHA256-evidencias.txt` (sem prefixo) | Somas SHA-256 dos anexos |
 
 ## 10. Ligações aos commits e às execuções
 
 | ID | Commit | Execução |
 |---|---|---|
-| E1 | [`b2a01e7`](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/commit/b2a01e765705c49a01d29509fb3ab1bcf06abf52) | [Backend CI #555](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/actions/runs/46971014119) · [Frontend web — CI #23](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/actions/runs/46971014045) · [Mobile — CI #51](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/actions/runs/46971014226) |
+| E1 | [`b2a01e7`](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/commit/b2a01e765705c49a01d29509fb3ab1bcf06abf52) | Backend CI #555, [tentativa #1](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/actions/runs/46971014119/attempts/1) e [tentativa #5](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/actions/runs/46971014119/attempts/5) · [Frontend web — CI #23](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/actions/runs/46971014045) · [Mobile — CI #51](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/actions/runs/46971014226) |
 | E2 | [`25590a1`](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/commit/25590a15b7d5b85407bf98e9d2e1177ba81222a7) | [Backend CI #579](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/actions/runs/47003856596) — [PR #317](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/pull/317) |
 | E3 | `25590a1` | [Frontend web — CI #45](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/actions/runs/47003856704) — PR #317 (complementar: [I046 #15](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/actions/runs/47003856700)) |
 | E4 | `25590a1` | [Mobile — CI #73](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/actions/runs/47003856620) — PR #317 |
@@ -244,14 +285,14 @@ O commit `25590a1` continua acessível pela PR #317 fechada, mesmo depois de o r
 | 1. Pelo menos uma execução completa com sucesso do sistema e execuções com falha provocada por componente (backend, web e mobile) | E1: os três workflows com sucesso no commit integrado em `main`, incluindo a entrega e os testes de sistema web e mobile. E2 (backend), E3 (web) e E4 (mobile), uma falha provocada em cada | 3 a 6 |
 | 2. Cada execução identificada por commit, etapas, duração e resultado, com ligação ao registo ou captura arquivados | Tabelas por etapa de cada execução, com o commit e a ligação; uma captura por execução e os resultados dos testes de sistema do mobile | 4 a 6, 9, 10 |
 | 3. Resultados dos quality gates na execução com sucesso | QG-01 a QG-08, Collection Postman, entrega e limpeza de credenciais, com os valores medidos | 5.4 |
-| 4. Todos os anexos dentro do ZIP | 25 capturas e 3 ficheiros dos testes de sistema do mobile na pasta `m4-s08-i053-evidencias/`, com somas SHA-256; nenhuma evidência depende só de uma ligação externa | 9 |
+| 4. Todos os anexos dentro do ZIP | 41 capturas e 3 ficheiros dos testes de sistema do mobile na pasta `m4-s08-i053-evidencias/`, com somas SHA-256; nenhuma evidência depende só de uma ligação externa | 9 |
 | Descrição: a pipeline bloqueia efetivamente os incumprimentos | Três verificações obrigatórias a falhar e «Merging is blocked» na PR #317 | 7 |
 
 ## 12. Observações
 
 | Ref. | Observação |
 |---|---|
-| O1 | Em todas as execuções da E1, o runner (`ubuntu26`) usou o **SDK do .NET 11.0.100**: o `src/backend/global.json` pede `10.0.100` com `rollForward: latestFeature`, e a ação `preparar-dotnet` instala `10.0.x`, mas o SDK 11 já instalado no runner foi o escolhido. Todos os quality gates passaram; fica como sugestão fixar o SDK (por exemplo, `rollForward: latestPatch`) numa próxima versão da pipeline, para a versão do SDK não mudar com a imagem do runner. |
-| O2 | A execução Backend CI #555 teve várias tentativas (secção 5.1). A primeira falhou por um incidente do GitHub, segundo o registo da I145; a tentativa que conta é a que passou, no mesmo commit. |
+| O1 | Em todas as execuções da E1, o runner (`ubuntu26`) usou o **SDK do .NET 11.0.100**: o `src/backend/global.json` pede `10.0.100` com `rollForward: latestFeature`, e a ação `preparar-dotnet` instala `10.0.x`, mas o SDK 11 já instalado no runner foi o escolhido. Todos os quality gates passaram; fica como proposta de Issue para a pipeline, ligada à lacuna L1 da I144 (melhoria M1 da revisão): fixar o SDK (por exemplo, `rollForward: latestPatch`), para a versão do SDK não mudar com a imagem do runner. |
+| O2 | A execução Backend CI #555 teve sete tentativas (secção 5.1). A tentativa #1 falhou só na entrega, por falta da configuração do ambiente `avaliacao`, e não por um incidente do GitHub, como diz o registo da I145; o grupo pode corrigir esse registo numa versão seguinte. |
 | O3 | No push do ramo `77-i053-falhas-provocadas`, o GitHub assinalou 3 vulnerabilidades do Dependabot no ramo predefinido (1 crítica e 2 moderadas). Não têm relação com esta tarefa; ficam registadas para o grupo decidir o tratamento. |
 | O4 | Os workflows usam ações em Node.js 20 que o GitHub já força a correr em Node.js 24 (avisos em `actions/upload-artifact` do workflow da I046 e em `actions/cache` do mobile). Não afetam os resultados; ligado à lacuna L1 da I144. |
