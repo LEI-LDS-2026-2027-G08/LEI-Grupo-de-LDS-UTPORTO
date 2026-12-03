@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.features.consultas.ConsultasServiceTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:33.696Z" hostname="runnervm3lb7s" time="0.054">
+  <properties/>
+  <testcase name="sem marcacoes devolve lista vazia" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasServiceTest" time="0.011"/>
+  <testcase name="campos que a API venha a acrescentar sao ignorados" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasServiceTest" time="0.008"/>
+  <testcase name="especie do animal pode vir a null ou faltar" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasServiceTest" time="0.006"/>
+  <testcase name="data invalida na resposta da erro de resposta inesperada" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasServiceTest" time="0.004"/>
+  <testcase name="le as marcacoes pela ordem da API, com a data em UTC" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasServiceTest" time="0.003"/>
+  <testcase name="estado desconhecido na resposta da erro de resposta inesperada" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasServiceTest" time="0.004"/>
+  <testcase name="historico de um animal envia tipo=historico e o animalId" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasServiceTest" time="0.004"/>
+  <testcase name="nenhum pedido envia o identificador do Cliente (RNF002)" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasServiceTest" time="0.004"/>
+  <testcase name="animalId de outro Cliente da 403 (UC11 E1)" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasServiceTest" time="0.004"/>
+  <testcase name="futuras de todos os animais pedem EP-030 com tipo=futuras e sem animalId" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasServiceTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

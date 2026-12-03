@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.core.formatacao.FormatadoresTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:20.100Z" hostname="runnervm3lb7s" time="0.056">
+  <properties/>
+  <testcase name="peso inteiro sem casas decimais e sem separador de milhares" classname="pt.ipp.estg.g08.clinica.core.formatacao.FormatadoresTest" time="0.042"/>
+  <testcase name="datas no formato dd-MM-aaaa" classname="pt.ipp.estg.g08.clinica.core.formatacao.FormatadoresTest" time="0.0"/>
+  <testcase name="data e hora seguem o fuso indicado, incluindo a mudanca de dia" classname="pt.ipp.estg.g08.clinica.core.formatacao.FormatadoresTest" time="0.012"/>
+  <testcase name="data e hora na hora de Lisboa, com e sem hora de verao" classname="pt.ipp.estg.g08.clinica.core.formatacao.FormatadoresTest" time="0.001"/>
+  <testcase name="peso com virgula decimal e ate duas casas" classname="pt.ipp.estg.g08.clinica.core.formatacao.FormatadoresTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

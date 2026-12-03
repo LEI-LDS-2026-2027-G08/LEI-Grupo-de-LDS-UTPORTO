@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.features.login.LoginConteudoTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:33.873Z" hostname="runnervm3lb7s" time="0.944">
+  <properties/>
+  <testcase name="o texto escrito no email chega ao ecra" classname="pt.ipp.estg.g08.clinica.features.login.LoginConteudoTest" time="0.407"/>
+  <testcase name="mostra o aviso de sessao terminada" classname="pt.ipp.estg.g08.clinica.features.login.LoginConteudoTest" time="0.067"/>
+  <testcase name="mostra os erros de preenchimento por campo" classname="pt.ipp.estg.g08.clinica.features.login.LoginConteudoTest" time="0.097"/>
+  <testcase name="durante o pedido o botao fica inativo" classname="pt.ipp.estg.g08.clinica.features.login.LoginConteudoTest" time="0.143"/>
+  <testcase name="mostra os campos e o botao Entrar com as etiquetas do modelo" classname="pt.ipp.estg.g08.clinica.features.login.LoginConteudoTest" time="0.085"/>
+  <testcase name="o acesso ao ecra tecnico so aparece quando e fornecido" classname="pt.ipp.estg.g08.clinica.features.login.LoginConteudoTest" time="0.073"/>
+  <testcase name="mostra o erro do inicio de sessao" classname="pt.ipp.estg.g08.clinica.features.login.LoginConteudoTest" time="0.064"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

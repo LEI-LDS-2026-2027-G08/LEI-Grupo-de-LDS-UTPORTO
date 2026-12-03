@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.features.consultas.ConsultasConteudoTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:32.414Z" hostname="runnervm3lb7s" time="1.279">
+  <properties/>
+  <testcase name="sem Consultas futuras mostra a mensagem do separador" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasConteudoTest" time="0.247"/>
+  <testcase name="sem acoes de marcar, alterar, confirmar ou cancelar (RF028)" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasConteudoTest" time="0.119"/>
+  <testcase name="especie em falta e omitida e a hora e a de Lisboa" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasConteudoTest" time="0.073"/>
+  <testcase name="erro mostra so a mensagem e Tentar novamente pede a lista do separador" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasConteudoTest" time="0.131"/>
+  <testcase name="de todos os animais nao tem Voltar nem subtitulo" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasConteudoTest" time="0.073"/>
+  <testcase name="abre no separador Proximas com as Consultas futuras (RF028)" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasConteudoTest" time="0.077"/>
+  <testcase name="as listas seguem a ordem devolvida pela API" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasConteudoTest" time="0.098"/>
+  <testcase name="so de um animal tem subtitulo, mensagens proprias e Voltar" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasConteudoTest" time="0.085"/>
+  <testcase name="sem historico mostra a mensagem do separador" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasConteudoTest" time="0.084"/>
+  <testcase name="so mostra informacao administrativa (RF029)" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasConteudoTest" time="0.099"/>
+  <testcase name="o separador Historico mostra as marcacoes passadas (RF029)" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasConteudoTest" time="0.116"/>
+  <testcase name="a carregar mostra o indicador de progresso" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasConteudoTest" time="0.055"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

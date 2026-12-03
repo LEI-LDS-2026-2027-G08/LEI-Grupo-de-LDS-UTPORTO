@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.features.animais.AnimaisServiceTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:29.149Z" hostname="runnervm3lb7s" time="0.051">
+  <properties/>
+  <testcase name="listar pede EP-019 com o token e sem identificar o Cliente" classname="pt.ipp.estg.g08.clinica.features.animais.AnimaisServiceTest" time="0.024"/>
+  <testcase name="animal de outro Cliente da 403 com mensagem de acesso recusado" classname="pt.ipp.estg.g08.clinica.features.animais.AnimaisServiceTest" time="0.007"/>
+  <testcase name="animal inexistente da 404" classname="pt.ipp.estg.g08.clinica.features.animais.AnimaisServiceTest" time="0.005"/>
+  <testcase name="obter aceita os campos opcionais a null" classname="pt.ipp.estg.g08.clinica.features.animais.AnimaisServiceTest" time="0.006"/>
+  <testcase name="obter pede EP-020 e le os dados basicos do animal" classname="pt.ipp.estg.g08.clinica.features.animais.AnimaisServiceTest" time="0.004"/>
+  <testcase name="listar devolve lista vazia quando o Cliente nao tem animais" classname="pt.ipp.estg.g08.clinica.features.animais.AnimaisServiceTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

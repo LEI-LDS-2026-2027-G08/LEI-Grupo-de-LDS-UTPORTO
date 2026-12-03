@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.features.boletim.BoletimServiceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:32.151Z" hostname="runnervm3lb7s" time="0.045">
+  <properties/>
+  <testcase name="animal sem registos devolve as duas listas vazias" classname="pt.ipp.estg.g08.clinica.features.boletim.BoletimServiceTest" time="0.014"/>
+  <testcase name="boletim de animal de outro Cliente da 403" classname="pt.ipp.estg.g08.clinica.features.boletim.BoletimServiceTest" time="0.008"/>
+  <testcase name="obter pede EP-044 do animal indicado" classname="pt.ipp.estg.g08.clinica.features.boletim.BoletimServiceTest" time="0.01"/>
+  <testcase name="data invalida na resposta da erro de resposta inesperada" classname="pt.ipp.estg.g08.clinica.features.boletim.BoletimServiceTest" time="0.007"/>
+  <testcase name="le o historico e as proximas administracoes pela ordem da API" classname="pt.ipp.estg.g08.clinica.features.boletim.BoletimServiceTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

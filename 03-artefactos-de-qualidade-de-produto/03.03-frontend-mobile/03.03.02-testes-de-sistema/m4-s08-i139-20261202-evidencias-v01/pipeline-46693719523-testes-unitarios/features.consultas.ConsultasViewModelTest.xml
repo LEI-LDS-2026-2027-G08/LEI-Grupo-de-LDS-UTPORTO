@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.features.consultas.ConsultasViewModelTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:33.752Z" hostname="runnervm3lb7s" time="0.117">
+  <properties/>
+  <testcase name="animal de outro Cliente mostra acesso recusado sem dados (UC11 E1)" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasViewModelTest" time="0.06"/>
+  <testcase name="ao abrir pede as futuras e o historico de todos os animais" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasViewModelTest" time="0.016"/>
+  <testcase name="Tentar novamente volta a pedir so a lista indicada" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasViewModelTest" time="0.01"/>
+  <testcase name="cada lista vazia tem o seu estado Vazio" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasViewModelTest" time="0.004"/>
+  <testcase name="a ordem das listas e a da API, sem reordenar" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasViewModelTest" time="0.005"/>
+  <testcase name="um erro numa lista nao esconde a outra" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasViewModelTest" time="0.005"/>
+  <testcase name="aberto a partir de M03 pede so as marcacoes desse animal" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasViewModelTest" time="0.009"/>
+  <testcase name="pedidos repetidos da mesma lista sao ignorados enquanto decorrem" classname="pt.ipp.estg.g08.clinica.features.consultas.ConsultasViewModelTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

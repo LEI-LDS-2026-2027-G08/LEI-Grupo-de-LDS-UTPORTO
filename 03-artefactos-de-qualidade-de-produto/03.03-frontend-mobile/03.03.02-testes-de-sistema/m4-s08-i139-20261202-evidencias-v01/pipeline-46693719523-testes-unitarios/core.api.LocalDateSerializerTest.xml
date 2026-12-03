@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.core.api.LocalDateSerializerTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:20.094Z" hostname="runnervm3lb7s" time="0.004">
+  <properties/>
+  <testcase name="data noutro formato da SerializationException" classname="pt.ipp.estg.g08.clinica.core.api.LocalDateSerializerTest" time="0.001"/>
+  <testcase name="aceita null nos campos opcionais" classname="pt.ipp.estg.g08.clinica.core.api.LocalDateSerializerTest" time="0.001"/>
+  <testcase name="escreve AAAA-MM-DD e volta a ler a mesma data" classname="pt.ipp.estg.g08.clinica.core.api.LocalDateSerializerTest" time="0.001"/>
+  <testcase name="le datas simples AAAA-MM-DD" classname="pt.ipp.estg.g08.clinica.core.api.LocalDateSerializerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
