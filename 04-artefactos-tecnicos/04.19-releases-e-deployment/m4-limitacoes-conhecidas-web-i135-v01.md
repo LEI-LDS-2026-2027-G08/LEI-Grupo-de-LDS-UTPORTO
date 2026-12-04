@@ -10,7 +10,7 @@
 
 ## Limitações e ocorrências
 
-- **Sessão:** refreshes rápidos podem conduzir ao início de sessão. Causa não determinada; funcionamento normal e resultado da reprodução complementar descritos no relatório.
+- **Sessão:** recarregamentos rápidos podem conduzir ao início de sessão. Causa não determinada; funcionamento normal e resultado da reprodução complementar descritos no relatório.
 - **Auxiliar:** a página de preparação não oferece caminho para a ficha/histórico clínico do paciente. O AT-WEB-17 não foi concluído e mantém resultado Não aceite. Não se concluiu sobre autorização da API ou acesso por endereço direto.
 - **Especificação:** o AT-WEB-17 da I134 v01 pede notas clínicas e diagnóstico ao Auxiliar, em divergência com a leitura reduzida descrita na implementação e I128 v02. A divergência é mantida explícita nesta entrega.
 - **Vacinação:** o primeiro registo ficou sem intervalo; uma nova administração com 365 dias apresentou a próxima data correta. Causa do primeiro resultado por determinar; não se declara correção de código.
@@ -18,4 +18,4 @@
 
 ## Efeito na conclusão
 
-A aceitação global não foi demonstrada. Documentar estas limitações não converte um cenário Não aceite em Aceite nem substitui revisão e auditoria. Este ficheiro é um anexo das limitações observadas na I135, não uma afirmação de que as Notas de Release finais do sistema estão aprovadas.
+A aceitação global não foi demonstrada. Documentar estas limitações não converte um cenário Não aceite em Aceite nem substitui revisão e auditoria. Este ficheiro é um anexo das limitações observadas na I135, não uma afirmação de que as Notas de Versão finais do sistema estão aprovadas.

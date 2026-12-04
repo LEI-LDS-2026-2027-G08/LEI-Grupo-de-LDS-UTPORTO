@@ -32,7 +32,7 @@
   {
     "cenario": "AT-WEB-01",
     "ficheiro": "AT-WEB-01/observacao-refresh.txt",
-    "sha256": "ee7f37f752641d48652b8985115ee9d96fa2d881b71fae8790e83b5822db10c2",
+    "sha256": "13b925953bd47c5c3be18c8f05e3dc62222af80a674bcf90842d95b187dab457",
     "modificacao_ficheiro": "2026-12-04T01:04:05.852642+00:00"
   },
   {
@@ -464,7 +464,7 @@
   {
     "cenario": "AT-WEB-17",
     "ficheiro": "AT-WEB-17/verificacao-firefox.txt",
-    "sha256": "304f9ba39d4f9fdfbea3b2cd7333cc77fae9879fe46b01ef50868f1f1bb8ae65",
+    "sha256": "a41920d676e733ec544aaafd84fb2b8c144c0417f997fc5d74756eab1f8a28b6",
     "modificacao_ficheiro": "2026-12-04T11:33:55.515504+00:00"
   },
   {

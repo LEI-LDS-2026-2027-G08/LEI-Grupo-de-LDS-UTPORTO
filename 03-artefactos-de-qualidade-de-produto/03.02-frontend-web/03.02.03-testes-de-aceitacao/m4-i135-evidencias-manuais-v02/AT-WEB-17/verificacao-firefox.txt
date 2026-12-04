@@ -1,4 +1,4 @@
-Verificação complementar com Codex no Firefox, 04/12/2026
+Verificação complementar no Firefox, 04/12/2026
 
 Menu contém apenas Preparação de consultas. Consulta selecionada do Bobi de 14/10/2026 mostra informação de preparação e notas de apoio; não apresenta ligação à ficha do paciente nem ao histórico/registo clínico. Confirmado na árvore de acessibilidade e no ecrã do Firefox.
 

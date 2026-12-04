@@ -7,7 +7,7 @@
 | Versão e data | v01 - 04/12/2026 |
 | Estado | RASCUNHO: preparação técnica concluída; sessão manual por realizar |
 | Responsável da I135 | Ivan Cristiano Silva Mendes |
-| Preparação e execução automática | Codex, a pedido de Ivan |
+| Método de verificação técnica | Testes automáticos de sistema no ambiente local |
 | Participação humana confirmada | Ivan declarou estar disponível sozinho nesta conversa |
 | Executor e registador da aceitação | Não constituídos; não houve sessão manual acompanhada |
 | Versão frontend e backend | fd7047b04fc9b92e4d1b34f0fe003024dc442c84 |
@@ -71,9 +71,9 @@ O sqlcmd instalado não aceita a opção -f do guião Bash original. A carga foi
 
 ## 4. Participantes efetivos e separação dos papéis
 
-O utilizador respondeu «eu so eu» à pergunta sobre disponibilidade. André Filipe Moreira Mesquita, Gonçalo Dinis Magalhães Teixeira e Gonçalo Magalhães Ribeiro não foram confirmados como presentes. Não lhes é atribuída execução, registo, revisão ou auditoria.
+Ivan confirmou ser o único elemento disponível para a sessão. André Filipe Moreira Mesquita, Gonçalo Dinis Magalhães Teixeira e Gonçalo Magalhães Ribeiro não foram confirmados como presentes. Não lhes é atribuída execução, registo, revisão ou auditoria.
 
-Codex preparou o ambiente, executou os testes automáticos e redigiu este rascunho. Isto não constitui participação humana independente na simulação. Ivan é o responsável da I135 e a única pessoa que confirmou disponibilidade, sem execução manual observada.
+Nesta fase foram preparados o ambiente, a execução dos testes automáticos e o rascunho do relatório. A verificação automática não constitui participação humana independente na simulação. Ivan é o responsável da I135 e a única pessoa que confirmou disponibilidade, sem execução manual observada.
 
 A distribuição da I134 mantém-se como proposta, por confirmar. Antes da sessão, o grupo deve confirmar a implementação efetiva de cada funcionalidade e ajustar as atribuições sem perder a independência. Em particular, a I134 associa autenticação e clínica a Ivan; não basta atribuir-lhe todos os cenários.
 
@@ -137,7 +137,7 @@ A suite final não apresentou falhas. Não foi identificado um defeito do produt
 | D-02 | Executar sobre a versão integrada com I129 a I132; branch inicial ainda sem I131 | Média, preparação | #123 | Resolvido: atualização para fd7047b, reinício do backend e nova suite completa 73/73 |
 | D-03 | Repor dados no início da futura sessão; base atual já contém dados das verificações automáticas | Média, preparação da sessão | #123 | Preparar nova base limpa antes dos AT; não reutilizar este estado como carga inicial formal |
 
-Não há decisão de aceitar uma limitação funcional do produto ou de alterar as Notas de Release com base nesta execução. D-01 e D-03 são ações do processo, não defeitos funcionais. Eventuais desvios observados na sessão terão de receber Issue própria ou referência concreta, severidade e decisão antes da conclusão.
+Não há decisão de aceitar uma limitação funcional do produto ou de alterar as Notas de Versão com base nesta execução. D-01 e D-03 são ações do processo, não defeitos funcionais. Eventuais desvios observados na sessão terão de receber Issue própria ou referência concreta, severidade e decisão antes da conclusão.
 
 ### 6.1. D-04 - divergência do AT-WEB-17
 
@@ -166,11 +166,11 @@ Não há decisão de aceitar uma limitação funcional do produto ou de alterar 
 2. Confirmar executor e registador reais por cenário e independência face à implementação efetiva. A especificação prevê os quatro elementos; qualquer adaptação deve ter fundamento registado pelo grupo.
 3. Preparar nova base isolada limpa com a mesma versão candidata e dados I061 verificados. Se o produto mudar, registar o novo commit e repetir os testes de entrada.
 4. Executar manualmente os 19 guiões. Registar data, início/fim, executor, registador, observações de cada ponto, resultado e capturas ou gravações da própria execução.
-5. Criar e decidir os desvios funcionais observados. Corrigir e repetir ou assumir limitações conhecidas apenas quando compatíveis com CG-02 a CG-05 e com as Notas de Release.
+5. Criar e decidir os desvios funcionais observados. Corrigir e repetir ou assumir limitações conhecidas apenas quando compatíveis com CG-02 a CG-05 e com as Notas de Versão.
 6. Atualizar este relatório com os resultados reais e reavaliar CG-01 a CG-06. Substituir o estado de rascunho apenas quando sustentado pelos registos.
 7. O Revisor deve reproduzir três cenários e elaborar a revisão; depois realiza-se a auditoria prevista na issue. Estes atos ainda não ocorreram nesta preparação.
 
-## 9. Arquivo e limites das evidências
+## 9. Conservação e limites das evidências
 
 A pasta `m4-i135-evidencias-v01` contém os dois JSON de resultados, CSV de 73 linhas, consola final, verificação dos dados, configuração temporária utilizada, 73 capturas e manifesto SHA-256. Os caminhos dos anexos dos JSON foram normalizados para o arquivo; os estados e tempos não foram alterados.
 

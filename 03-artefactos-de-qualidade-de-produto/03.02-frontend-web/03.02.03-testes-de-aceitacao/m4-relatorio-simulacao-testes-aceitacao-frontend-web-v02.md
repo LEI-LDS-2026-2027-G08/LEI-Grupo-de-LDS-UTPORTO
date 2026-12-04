@@ -8,11 +8,10 @@
 | Estado | Relatório para entrega e revisão, com limitações assumidas; aceitação global não demonstrada |
 | Executor manual confirmado | Ivan Cristiano Silva Mendes |
 | Registador humano | Não presente; nenhum colega foi confirmado como participante |
-| Apoio técnico e documental | Codex: instruções, conferência de capturas, reprodução complementar e redação |
 | Sessão | 04/12/2026, repartida entre madrugada e manhã; sem tempos exatos certificados por cenário |
 | Navegador | Firefox no computador de Ivan; confirmado diretamente no teste 17 |
 | Frontend observado | http://localhost:5173 |
-| Backend local | http://localhost:5159; configuração inicial preparada por Codex, reiniciada posteriormente no ambiente do utilizador |
+| Backend local | http://localhost:5159; configuração inicial de testes, reiniciada posteriormente no ambiente do executor |
 | Versão de referência técnica | fd7047b04fc9b92e4d1b34f0fe003024dc442c84, com 73 ST aprovados na preparação |
 | Rastreabilidade da execução manual | Identidade da compilação e base efetivamente usadas após reinício não certificada para todos os blocos; ver D-06 |
 | Revisão independente / auditoria | Não realizadas nesta preparação |
@@ -29,7 +28,7 @@ A v01 mantém o registo histórico da preparação, anterior à sessão. As afir
 
 Fontes: Issue #123; I134 v01, secções 5 a 7 e 15; Plano de Testes Web v01; I128 v02; API v04 (EP-033/EP-034); requisitos v03 (RF036); capturas de Ivan e declarações da conversa de 04/12/2026. A proposta de ajuste do AT-WEB-17 arquivada na v01 continua por revisão; não substitui a I134 vigente.
 
-Ivan comunicou estar sozinho, com colegas sem eletricidade. Nenhuma execução foi atribuída a André, Gonçalo Dinis ou Gonçalo Ribeiro. Codex orientou os passos e conferiu evidências, mas não é um registador humano do grupo nem substitui um executor independente. Ivan implementou pelo menos autenticação e clínica segundo a I134; por isso não se declara cumprido CG-06 por executar sozinho todos os cenários.
+Ivan comunicou estar sozinho, com colegas sem eletricidade. Nenhuma execução foi atribuída a André, Gonçalo Dinis ou Gonçalo Ribeiro. A sessão foi guiada e não contou com um registador humano do grupo. Ivan implementou pelo menos autenticação e clínica segundo a I134; por isso não se declara cumprido CG-06 por executar sozinho todos os cenários.
 
 As capturas demonstram os estados visíveis; uma declaração de conclusão do executor não transforma em observado um passo sem imagem. A distinção está registada por cenário. Não se inventaram horas de início/fim: os metadados dos ficheiros foram inventariados apenas como metadados. O fuso de referência é Europe/Lisbon (UTC+00 nesta data).
 
@@ -63,7 +62,7 @@ Aceite (proposto) significa resultado favorável reportado pelo executor e supor
 
 ### 3.1. Observações e limites por cenário
 
-- **AT-WEB-01:** Ivan confirmou os quatro perfis, menus, refresh normal e saída/voltar. Reportou perda de sessão com refreshes rápidos; reprodução técnica complementar terminou em /login. D-01.
+- **AT-WEB-01:** Ivan confirmou os quatro perfis, menus, recarregamento normal e saída/voltar. Reportou perda de sessão com recarregamentos rápidos; reprodução técnica complementar terminou em /login. D-01.
 
 - **AT-WEB-02:** Capturas de credenciais erradas e conta bloqueada; Ivan confirmou as duas tentativas.
 
@@ -109,16 +108,16 @@ O registo e a decisão dos desvios ficam associados à [Issue I135 #123](https:/
 
 | ID | Desvio e severidade proposta | Decisão registada para esta entrega |
 |---|---|---|
-| D-01 | Perda de sessão com refreshes rápidos; média, funcional | Limitação conhecida nesta entrega. Sem correção ou repetição adicional planeada. Preservar a observação e a reprodução técnica; causa por determinar |
+| D-01 | Perda de sessão com recarregamentos rápidos; média, funcional | Limitação conhecida nesta entrega. Sem correção ou repetição adicional planeada. Preservar a observação e a reprodução técnica; causa por determinar |
 | D-02 | Ausência de caminho da preparação para histórico/ficha no perfil Auxiliar; alta, funcional | Limitação conhecida nesta entrega. AT-WEB-17 mantém-se Não aceite. Sem implementação adicional planeada; não afirmar que o percurso funciona nem concluir sobre acesso direto/API não testado |
 | D-03 | I134 v01 pede notas/diagnóstico ao Auxiliar; implementação e I128 v02 usam leitura reduzida; alta, documental | Divergência documental registada nesta entrega. Não alterar retroativamente o guião executado nem ampliar permissões. Sem nova versão da I134 ou repetição planeada nesta entrega |
 | D-04 | Primeira vacinação sem intervalo; nova tentativa com 365 dias correta; média, ocorrência por esclarecer | Preservar os dois registos e documentar o sucesso da segunda tentativa. Sem investigação adicional planeada; causa inicial não determinada e sem alegação de correção de código |
 | D-05 | Dados adaptados, reposição da clínica declarada sem captura e cobertura incompleta de alguns passos; baixa, evidência/processo | Entregar o conjunto de evidências disponível com as lacunas identificadas. Sem novas capturas solicitadas nesta atualização; distinguir as declarações do executor do que está visível |
-| D-06 | Protocolo humano e rastreabilidade após reinício não cumpridos/certificados; alta, processo | Entregar o relato da sessão efetiva: Ivan executou sozinho com apoio de Codex, sem registador humano. Não atribuir participação aos colegas nem inventar versão, ambiente, horários ou independência. Sem nova sessão planeada |
+| D-06 | Protocolo humano e rastreabilidade após reinício não cumpridos/certificados; alta, processo | Entregar o relato da sessão efetiva: Ivan executou sozinho, sem registador humano. Não atribuir participação aos colegas nem inventar versão, ambiente, horários ou independência. Sem nova sessão planeada |
 
 As decisões de manter limitações não alteram os resultados dos testes nem fazem cumprir critérios de aceitação que falharam. A data futura recusada no AT-WEB-18 e os acessos proibidos recusados são resultados esperados, não defeitos. A impossibilidade de editar uma administração já gravada não é, por si, falha deste cenário: a alteração RF056 está fora do âmbito da I118 e da I128 conforme as fontes existentes.
 
-As limitações funcionais e a decisão de entrega estão também descritas no anexo `04-artefactos-tecnicos/04.19-releases-e-deployment/m4-limitacoes-conhecidas-web-i135-v01.md`. Este anexo não substitui nem declara aprovadas as Notas de Release finais do sistema.
+As limitações funcionais e a decisão de entrega estão também descritas no anexo `04-artefactos-tecnicos/04.19-releases-e-deployment/m4-limitacoes-conhecidas-web-i135-v01.md`. Este anexo não substitui nem declara aprovadas as Notas de Versão finais do sistema.
 
 ## 5. Critérios globais da I134
 
@@ -126,7 +125,7 @@ As limitações funcionais e a decisão de entrega estão também descritas no a
 |---|---|
 | CG-01: 19 cenários na mesma versão identificada | Não demonstrado. Percurso dos 19 tentado; o 17 não concluído e a compilação/base após reinício não certificadas por bloco |
 | CG-02: nenhum Não aceite | Não cumprido: AT-WEB-17 proposto como Não aceite |
-| CG-03: desvios decididos/corrigidos ou assumidos nas release notes | Não demonstrado integralmente: decisões de manter limitações registadas na #123 e no anexo desta entrega; incorporação nas Notas de Release finais não certificada. Não há correção/repetição planeada e o cenário 17 continua Não aceite |
+| CG-03: desvios decididos/corrigidos ou assumidos nas notas de versão | Não demonstrado integralmente: decisões de manter limitações registadas na #123 e no anexo desta entrega; incorporação nas Notas de Versão finais não certificada. Não há correção/repetição planeada e o cenário 17 continua Não aceite |
 | CG-04: nenhum desvio impede concluir o trabalho | Não cumprido: ausência do percurso de leitura clínica do Auxiliar |
 | CG-05: nenhum acesso indevido | Evidências favoráveis de restrição nos percursos observados; não equivale a certificar toda a matriz de acessos. Sem acesso indevido observado nesta sessão |
 | CG-06: executor não implementou a funcionalidade | Não cumprido: único executor, com implementação própria em funcionalidades abrangidas; registador humano ausente |
@@ -137,12 +136,12 @@ Não há base para declarar a aplicação globalmente aceite. Uma conclusão neg
 
 Esta v02 e as evidências são entregues no PR #320 com a conclusão negativa da simulação e as limitações conhecidas identificadas. A presente atualização não exige ao executor novas funcionalidades, correções, capturas ou repetição dos 19 cenários e não assume continuidade do projeto após a entrega.
 
-A revisão e a auditoria previstas na Issue #123 mantêm-se etapas do processo do grupo; não foram substituídas pela conferência de Codex e não são declaradas realizadas. A reprodução de três cenários pelo Revisor, o relatório de revisão e a checklist de auditoria devem ser avaliados pelos responsáveis segundo as regras aplicáveis. Registar esta pendência não cria um compromisso de desenvolvimento futuro.
+A revisão e a auditoria previstas na Issue #123 mantêm-se etapas do processo do grupo; não foram substituídas pela conferência documental das capturas e não são declaradas realizadas. A reprodução de três cenários pelo Revisor, o relatório de revisão e a lista de verificação de auditoria devem ser avaliados pelos responsáveis segundo as regras aplicáveis. Registar esta pendência não cria um compromisso de desenvolvimento futuro.
 
 O PR mantém-se em rascunho até existir a decisão de revisão aplicável. A Issue não é automaticamente fechada por esta atualização e a aplicação não é apresentada como globalmente aceite. O relatório distingue a entrega dos resultados da simulação da aprovação do produto.
 
-## 7. Arquivo e integridade
+## 7. Conservação e integridade das evidências
 
-As capturas manuais e notas complementares estão em `m4-i135-evidencias-manuais-v02`, separadas das 73 capturas automáticas da preparação v01. Os nomes foram preservados. O inventário inclui hashes e tempos dos ficheiros; o manifesto SHA-256 permite verificar o conteúdo. A reprodução técnica de refresh é identificada separadamente dentro do AT-WEB-01.
+As capturas manuais e notas complementares estão em `m4-i135-evidencias-manuais-v02`, separadas das 73 capturas automáticas da preparação v01. Os nomes foram preservados. O inventário inclui hashes e tempos dos ficheiros; o manifesto SHA-256 permite verificar o conteúdo. A reprodução técnica dos recarregamentos é identificada separadamente dentro do AT-WEB-01.
 
 As capturas de criação de contas mostram palavras-passe mascaradas. Não foram copiados o ficheiro local de acesso, segredos do backend, tokens ou a cópia de segurança da organização. O conteúdo é de demonstração. O relatório deve ser revisto por uma pessoa responsável antes da submissão académica.

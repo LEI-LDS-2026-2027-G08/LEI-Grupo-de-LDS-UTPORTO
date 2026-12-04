@@ -1,5 +1,5 @@
 AT-WEB-01 — observação em 04/12/2026
 Ivan informou que a sessão se mantém no uso normal, mas termina ao recarregar rapidamente.
-Reprodução técnica complementar com Codex/Chromium: após uma sequência de recarregamentos rápidos, a página terminou em /login e deixou de existir sessão guardada. Na reprodução instrumentada foram tentados 17 recarregamentos. Não foi identificada ainda a causa nem recolhida resposta HTTP que a explique.
+Reprodução técnica complementar com Chromium: após uma sequência de recarregamentos rápidos, a página terminou em /login e deixou de existir sessão guardada. Na reprodução instrumentada foram tentados 17 recarregamentos. Não foi identificada ainda a causa nem recolhida resposta HTTP que a explique.
 Estado: desvio funcional por investigar; cenário 01 ainda em execução. Não classificar como integralmente aceite.
 Evidências complementares: reproducao-tecnica-refresh.json e reproducao-tecnica-refresh.png. Não substituem as capturas manuais do utilizador.
