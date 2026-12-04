@@ -1,0 +1,27 @@
+{
+  "base": "b2a01e765705c49a01d29509fb3ab1bcf06abf52",
+  "data": "2026-12-02T21:23:34.616595+00:00",
+  "sql_image": "mcr.microsoft.com/mssql/server:2025-latest",
+  "execucoes": [
+    {
+      "execucao": 1,
+      "codigo": 0,
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passou": true
+    },
+    {
+      "execucao": 2,
+      "codigo": 0,
+      "tests": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passou": true
+    }
+  ],
+  "erros_limpeza": [],
+  "ambiente": "API e contentor SQL descartáveis; emulador Android sem interface"
+}
