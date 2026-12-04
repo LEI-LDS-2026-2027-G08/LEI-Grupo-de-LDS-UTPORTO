@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Projeto / Grupo | Gestão de Clínica Veterinária - LDS G08 |
-| Issue | I135 - GitHub #123; PR #320 em rascunho |
+| Issue | I135 - GitHub #123; PR #320 |
 | Versão / data | v02 - 04/12/2026 |
 | Estado | Relatório para entrega e revisão, com limitações assumidas; aceitação global não demonstrada |
 | Executor manual confirmado | Ivan Cristiano Silva Mendes |
@@ -138,7 +138,7 @@ Esta v02 e as evidências são entregues no PR #320 com a conclusão negativa da
 
 A revisão e a auditoria previstas na Issue #123 mantêm-se etapas do processo do grupo; não foram substituídas pela conferência documental das capturas e não são declaradas realizadas. A reprodução de três cenários pelo Revisor, o relatório de revisão e a lista de verificação de auditoria devem ser avaliados pelos responsáveis segundo as regras aplicáveis. Registar esta pendência não cria um compromisso de desenvolvimento futuro.
 
-O PR mantém-se em rascunho até existir a decisão de revisão aplicável. A Issue não é automaticamente fechada por esta atualização e a aplicação não é apresentada como globalmente aceite. O relatório distingue a entrega dos resultados da simulação da aprovação do produto.
+O PR é apresentado para revisão, ficando a integração sujeita à decisão aplicável. A Issue não é automaticamente fechada por esta atualização e a aplicação não é apresentada como globalmente aceite. O relatório distingue a entrega dos resultados da simulação da aprovação do produto.
 
 ## 7. Conservação e integridade das evidências
 
