@@ -32,7 +32,7 @@
 | Frontend web | **m4** (primeira versão) — `package.json` sem número de versão próprio (`0.0.0`) | Mesmo commit (`src/frontend`) |
 | Aplicação Android | **1.0** (`versionName` 1.0, `versionCode` 1), `pt.ipp.estg.g08.clinica` (primeira versão) | Mesmo commit (`src/frontend-mobile`) |
 
-`develop` em `fd7047b` (2026-12-03, integração da I139) tem o mesmo conteúdo de `src` que `main` em `b2a01e7`: as integrações seguintes só acrescentam documentação e um ajuste de formatação num teste do backend (`392a40b`). Estas notas descrevem esse código. A versão entregue na m4 é a que o grupo promover para `main` com a etiqueta `m4`; se o código mudar antes disso, esta secção é atualizada.
+`develop` em `fd7047b` (2026-12-03, integração da I139) tem o mesmo conteúdo de `src` que `main` em `b2a01e7`, ignorando os fins de linha (`git diff --ignore-cr-at-eol --stat b2a01e7 fd7047b -- src` sem diferenças): as integrações seguintes só acrescentam documentação e um ajuste de formatação num teste do backend (`392a40b`), que em `main` já tinha sido feito. Estas notas descrevem esse código. A versão entregue na m4 é a que o grupo promover para `main` com a etiqueta `m4`; se o código mudar antes disso, esta secção é atualizada.
 
 | Elemento | Valor |
 |---|---|
@@ -40,7 +40,7 @@
 | API pública (Swagger em `/swagger`) | https://clinica-g08-api-ehf2bfe5fweuaner.spaincentral-01.azurewebsites.net |
 | Frontend web público | https://white-tree-0e6639710.8.azurestaticapps.net |
 | Aplicação Android | APK de debug compilado para a API pública (Guia de Deployment, P5); disponibilizado com a submissão da m4 (README final, I146) |
-| Contrato da API | Documentação da API v04 (`04.11-documentacao-de-api/m4-documentacao-api-v04.md`): 38 endpoints (EP-001 a EP-034 e EP-042 a EP-052) |
+| Contrato da API | Documentação da API v04 (`04.11-documentacao-de-api/m4-documentacao-api-v04.md`): 38 endpoints (EP-001 a EP-034, EP-042 a EP-044 e EP-052) |
 | Requisitos e rastreabilidade | Especificação de Requisitos v03 e RTM v03 (I051) |
 | Âmbito | Declaração de Âmbito v05 |
 
