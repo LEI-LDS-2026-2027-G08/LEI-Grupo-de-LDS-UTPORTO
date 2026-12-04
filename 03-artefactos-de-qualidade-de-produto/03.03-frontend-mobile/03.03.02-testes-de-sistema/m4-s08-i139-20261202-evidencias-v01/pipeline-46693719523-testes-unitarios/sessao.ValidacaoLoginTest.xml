@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.sessao.ValidacaoLoginTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:36.260Z" hostname="runnervm3lb7s" time="0.001">
+  <properties/>
+  <testcase name="palavra-passe so com espacos conta como vazia" classname="pt.ipp.estg.g08.clinica.sessao.ValidacaoLoginTest" time="0.0"/>
+  <testcase name="campos vazios dao erro em ambos" classname="pt.ipp.estg.g08.clinica.sessao.ValidacaoLoginTest" time="0.0"/>
+  <testcase name="email e palavra-passe preenchidos e validos nao dao erros" classname="pt.ipp.estg.g08.clinica.sessao.ValidacaoLoginTest" time="0.0"/>
+  <testcase name="email so com espacos conta como vazio e espacos a volta sao ignorados" classname="pt.ipp.estg.g08.clinica.sessao.ValidacaoLoginTest" time="0.0"/>
+  <testcase name="email sem formato valido" classname="pt.ipp.estg.g08.clinica.sessao.ValidacaoLoginTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,4026 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node@24/24.22.3_1/bin/node",
+      "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/node_modules/.bin/playwright",
+      "test",
+      "--config=.i135.playwright.config.ts",
+      "--project=sistema",
+      "--workers=2"
+    ],
+    "configFile": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/.i135.playwright.config.ts",
+    "rootDir": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/apoio/verificarAmbiente.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/lds-i135-evidencias/capturas-sistema",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "sistema",
+        "name": "sistema",
+        "testDir": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema",
+        "testIgnore": [
+          "/\\.exclusivo\\.spec\\.ts$/"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/tmp/lds-i135-evidencias/capturas-sistema",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "sistema-exclusivo",
+        "name": "sistema-exclusivo",
+        "testDir": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema",
+        "testIgnore": [],
+        "testMatch": [
+          "/\\.exclusivo\\.spec\\.ts$/"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/lds-i135-evidencias/capturas-sistema",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "name": "sistema",
+        "testDir": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema",
+        "snapshotDir": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema",
+        "testIgnore": {},
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:5173",
+          "headless": true,
+          "locale": "pt-PT",
+          "timezoneId": "Europe/Lisbon",
+          "screenshot": "on",
+          "trace": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "sistema"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/tmp/lds-i135-evidencias/sistema-sistema.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 2,
+    "webServer": {
+      "command": "npm run dev",
+      "url": "http://localhost:5173",
+      "reuseExistingServer": true,
+      "env": {
+        "VITE_API_URL": "http://localhost:5159"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "f001-clientes.spec.ts",
+      "file": "f001-clientes.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-WEB-F001-13 — Registar um Cliente com conta de acesso (Rececionista)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2049,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:12:18.894Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F001-13.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1fba06cd87f66410550-c59d858683b562e97316",
+          "file": "f001-clientes.spec.ts",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F001-14 — Registar um Cliente com NIF e morada (Administrador)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1996,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:12:18.874Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F001-14.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1fba06cd87f66410550-3d3f72d7d0f7d5dc68b0",
+          "file": "f001-clientes.spec.ts",
+          "line": 67,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F001-15 — Recusar o registo de um Cliente com dados inválidos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1054,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "2. formulário vazio",
+                      "duration": 36
+                    },
+                    {
+                      "title": "3. NIF inválido",
+                      "duration": 64
+                    },
+                    {
+                      "title": "4. telefone inválido",
+                      "duration": 45
+                    },
+                    {
+                      "title": "5. palavra-passe fraca",
+                      "duration": 34
+                    },
+                    {
+                      "title": "6. e-mail já registado (409)",
+                      "duration": 50
+                    },
+                    {
+                      "title": "7. nenhum Cliente criado",
+                      "duration": 214
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:21.255Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F001-15.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1fba06cd87f66410550-ffe5baf398ecdc062596",
+          "file": "f001-clientes.spec.ts",
+          "line": 95,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F001-16 — Atualizar os dados de um Cliente",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1256,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:12:21.313Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F001-16.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1fba06cd87f66410550-2eb8f209cf5dca24bfef",
+          "file": "f001-clientes.spec.ts",
+          "line": 173,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F001-17 — Recusar a atualização de um Cliente com dados inválidos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1268,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. nome vazio",
+                      "duration": 34
+                    },
+                    {
+                      "title": "2. e-mail já registado (409)",
+                      "duration": 47
+                    },
+                    {
+                      "title": "3. nada foi gravado",
+                      "duration": 70
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:22.319Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F001-17.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1fba06cd87f66410550-0da2f2986618335a52e9",
+          "file": "f001-clientes.spec.ts",
+          "line": 198,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F001-18 — Pesquisar Clientes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 626,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:12:22.576Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F001-18.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b1fba06cd87f66410550-791c11a349105f5170c4",
+          "file": "f001-clientes.spec.ts",
+          "line": 236,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "f001-funcionarios.spec.ts",
+      "file": "f001-funcionarios.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-WEB-F001-06 — Listar e pesquisar funcionários",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 766,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. colunas da lista",
+                      "duration": 3
+                    },
+                    {
+                      "title": "2. pesquisa «Carla»",
+                      "duration": 76
+                    },
+                    {
+                      "title": "3. filtro Perfil = Auxiliar Veterinário",
+                      "duration": 72
+                    },
+                    {
+                      "title": "4. filtro Estado = Bloqueado",
+                      "duration": 78
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:23.217Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F001-06.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "53a68442a62464359244-ebc5422ee08d385e65b0",
+          "file": "f001-funcionarios.spec.ts",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F001-07 — Criar uma conta de funcionário e atribuir-lhe um perfil",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1010,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:12:23.602Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F001-07.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "53a68442a62464359244-6c2908cd983d8cce43ea",
+          "file": "f001-funcionarios.spec.ts",
+          "line": 94,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F001-08 — Recusar a criação de funcionário com dados inválidos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 835,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "2. formulário vazio",
+                      "duration": 58
+                    },
+                    {
+                      "title": "3. palavra-passe fraca (400)",
+                      "duration": 72
+                    },
+                    {
+                      "title": "4. e-mail já registado (409)",
+                      "duration": 53
+                    },
+                    {
+                      "title": "5. nenhuma conta criada",
+                      "duration": 191
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:23.989Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F001-08.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "53a68442a62464359244-9361cc4af05ddbe7a97a",
+          "file": "f001-funcionarios.spec.ts",
+          "line": 120,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F001-09 — Atualizar uma conta de funcionário e a autorização de apoio",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1454,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "2. sem autorização na lista",
+                      "duration": 78
+                    },
+                    {
+                      "title": "3. alterar telefone e autorização",
+                      "duration": 270
+                    },
+                    {
+                      "title": "4. lista e ficha depois de recarregar",
+                      "duration": 328
+                    },
+                    {
+                      "title": "5. mudar para Veterinário",
+                      "duration": 161
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:24.623Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F001-09.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "53a68442a62464359244-84001b67beb72d2d22b0",
+          "file": "f001-funcionarios.spec.ts",
+          "line": 179,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F001-10 — Mostrar a autorização de apoio só ao Auxiliar Veterinário",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 569,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:12:24.835Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F001-10.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "53a68442a62464359244-8578d2f9179a7304bad0",
+          "file": "f001-funcionarios.spec.ts",
+          "line": 228,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F001-11 — Bloquear uma conta de funcionário",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1061,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "2-3. bloquear com motivo",
+                      "duration": 208
+                    },
+                    {
+                      "title": "4. ficha da conta bloqueada",
+                      "duration": 89
+                    },
+                    {
+                      "title": "5. a conta bloqueada não entra",
+                      "duration": 169
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:25.412Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F001-11.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "53a68442a62464359244-8e6aca2fe3756ccf5d29",
+          "file": "f001-funcionarios.spec.ts",
+          "line": 267,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F001-12 — Recusar o bloqueio da própria conta do Administrador",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 756,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:12:26.087Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F001-12.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "53a68442a62464359244-5a9863d110cdd6e0584a",
+          "file": "f001-funcionarios.spec.ts",
+          "line": 303,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "f001-sessao.spec.ts",
+      "file": "f001-sessao.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-WEB-F001-01 — Iniciar sessão com cada perfil interno",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1208,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "admin@clinica-g08.test",
+                      "duration": 336
+                    },
+                    {
+                      "title": "rececao@clinica-g08.test",
+                      "duration": 339
+                    },
+                    {
+                      "title": "vet.ana@clinica-g08.test",
+                      "duration": 223
+                    },
+                    {
+                      "title": "aux.carla@clinica-g08.test",
+                      "duration": 256
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:26.483Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F001-01.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "acdc93895f4e4d77edff-855bbda41019f8bfc46b",
+          "file": "f001-sessao.spec.ts",
+          "line": 11,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F001-02 — Recusar credenciais inválidas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 521,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "rececao@clinica-g08.test",
+                      "duration": 149
+                    },
+                    {
+                      "title": "naoexiste.f001-02-179634314657@clinica-g08.test",
+                      "duration": 114
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:26.852Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F001-02.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "acdc93895f4e4d77edff-25874c5ba6cf852dcd4d",
+          "file": "f001-sessao.spec.ts",
+          "line": 47,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F001-03 — Recusar o início de sessão de uma conta bloqueada",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 363,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:12:27.377Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F001-03.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "acdc93895f4e4d77edff-d8b6e13acf807a992664",
+          "file": "f001-sessao.spec.ts",
+          "line": 73,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "f002-pacientes.spec.ts",
+      "file": "f002-pacientes.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-WEB-F002-01 — Registar um paciente associado a um Cliente (Rececionista)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1140,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:12:27.700Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F002-01.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c7b5a330c396cbd0324-28ae550989efa6b84399",
+          "file": "f002-pacientes.spec.ts",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F002-02 — Registar um paciente a partir da pesquisa por proprietário (Veterinário)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1437,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "3. novo paciente com o proprietário já escolhido",
+                      "duration": 200
+                    },
+                    {
+                      "title": "4. pesquisa pelo proprietário",
+                      "duration": 224
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:27.753Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F002-02.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c7b5a330c396cbd0324-1adefc683ad2c4407be9",
+          "file": "f002-pacientes.spec.ts",
+          "line": 45,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F002-03 — Recusar o registo de um paciente com dados inválidos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1282,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. formulário vazio",
+                      "duration": 31
+                    },
+                    {
+                      "title": "2. data futura e peso 0",
+                      "duration": 202
+                    },
+                    {
+                      "title": "3. espécie e raça inexistentes (400)",
+                      "duration": 114
+                    },
+                    {
+                      "title": "4. nenhum paciente criado",
+                      "duration": 176
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:28.847Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F002-03.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c7b5a330c396cbd0324-e23a35902e03bfa32dcf",
+          "file": "f002-pacientes.spec.ts",
+          "line": 90,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F002-04 — Consultar a ficha administrativa do paciente",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 945,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:12:29.198Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F002-04.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c7b5a330c396cbd0324-627db79a25dc8021fe6b",
+          "file": "f002-pacientes.spec.ts",
+          "line": 161,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F002-05 — Abrir a ficha de um paciente inexistente",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 583,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. /pacientes/999999 (404 da API)",
+                      "duration": 79
+                    },
+                    {
+                      "title": "2. /pacientes/abc (endereço inválido)",
+                      "duration": 67
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:30.134Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F002-05.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c7b5a330c396cbd0324-c770fab1aa3af017ad72",
+          "file": "f002-pacientes.spec.ts",
+          "line": 207,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F002-06 — Atualizar os dados administrativos do paciente",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1837,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:12:30.148Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F002-06.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c7b5a330c396cbd0324-e9d6e43232a547b53ad0",
+          "file": "f002-pacientes.spec.ts",
+          "line": 231,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F002-07 — Recusar a atualização do paciente com dados inválidos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1086,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:12:30.723Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F002-07.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c7b5a330c396cbd0324-5aef9c63f025e74d986c",
+          "file": "f002-pacientes.spec.ts",
+          "line": 260,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F002-08 — Pesquisar os pacientes de um proprietário",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 896,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:12:31.818Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F002-08.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c7b5a330c396cbd0324-a452b83787523c4a849b",
+          "file": "f002-pacientes.spec.ts",
+          "line": 286,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F002-09 — Pesquisa por proprietário sem resultados",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1045,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:12:31.990Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F002-09.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c7b5a330c396cbd0324-e477bf5a740d2b37d5d2",
+          "file": "f002-pacientes.spec.ts",
+          "line": 317,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "f003-agenda.spec.ts",
+      "file": "f003-agenda.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-WEB-F003-03 — Consultar a disponibilidade de um Veterinário",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1264,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:12:32.728Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F003-03.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "762f649ada2547f1e33d-7cde13ca12301abc9185",
+          "file": "f003-agenda.spec.ts",
+          "line": 67,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F003-04 — A disponibilidade exclui as marcações não canceladas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2154,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. PC-05 às 10:00 com o Dr. Bruno",
+                      "duration": 468
+                    },
+                    {
+                      "title": "2. o horário ocupado não aparece",
+                      "duration": 248
+                    },
+                    {
+                      "title": "3. cancelar a marcação",
+                      "duration": 207
+                    },
+                    {
+                      "title": "4. o horário volta a aparecer",
+                      "duration": 255
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:33.054Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F003-04.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "762f649ada2547f1e33d-319cb9c92f221a669680",
+          "file": "f003-agenda.spec.ts",
+          "line": 105,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F003-05 — Criar uma marcação",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1465,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. detalhe da marcação criada",
+                      "duration": 11
+                    },
+                    {
+                      "title": "2. a marcação aparece na agenda de {D}",
+                      "duration": 97
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:33.997Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F003-05.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "762f649ada2547f1e33d-e2683db7480f902aede2",
+          "file": "f003-agenda.spec.ts",
+          "line": 141,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F003-06 — Recusar uma marcação incompleta ou numa vaga ocupada",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "slow",
+                  "location": {
+                    "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f003-agenda.spec.ts",
+                    "line": 186,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2347,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. criar sem preencher nada",
+                      "duration": 32
+                    },
+                    {
+                      "title": "3. a segunda janela ocupa o mesmo horário",
+                      "duration": 820
+                    },
+                    {
+                      "title": "4. criar na primeira janela: vaga ocupada",
+                      "duration": 81
+                    },
+                    {
+                      "title": "uma única marcação nesse horário",
+                      "duration": 123
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:35.213Z",
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f003-agenda.spec.ts",
+                        "line": 186,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F003-06.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F003-06.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "762f649ada2547f1e33d-abb35bb47946b1433a63",
+          "file": "f003-agenda.spec.ts",
+          "line": 182,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F003-07 — Alterar uma marcação",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "slow",
+                  "location": {
+                    "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f003-agenda.spec.ts",
+                    "line": 247,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2088,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1–2. alterar só o motivo",
+                      "duration": 180
+                    },
+                    {
+                      "title": "3. mudar para o segundo horário livre",
+                      "duration": 346
+                    },
+                    {
+                      "title": "4. recarregar o detalhe e a agenda",
+                      "duration": 237
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:35.469Z",
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f003-agenda.spec.ts",
+                        "line": 247,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F003-07.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "762f649ada2547f1e33d-aaea48ad725658e2c121",
+          "file": "f003-agenda.spec.ts",
+          "line": 246,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F003-08 — Recusar a alteração concorrente ou de uma marcação final",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "slow",
+                  "location": {
+                    "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f003-agenda.spec.ts",
+                    "line": 321,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2407,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. «Editar marcação» nas duas janelas",
+                      "duration": 271
+                    },
+                    {
+                      "title": "2. a janela B guarda primeiro",
+                      "duration": 125
+                    },
+                    {
+                      "title": "3. a janela A guarda depois: 412",
+                      "duration": 77
+                    },
+                    {
+                      "title": "4. a janela B cancela a marcação",
+                      "duration": 77
+                    },
+                    {
+                      "title": "5. /agenda/{id}/editar da marcação cancelada",
+                      "duration": 124
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:37.562Z",
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f003-agenda.spec.ts",
+                        "line": 321,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F003-08.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F003-08.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "762f649ada2547f1e33d-7140b8717bd25b54e872",
+          "file": "f003-agenda.spec.ts",
+          "line": 317,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F003-09 — Atualizar o estado da marcação segundo as transições permitidas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1867,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. Pendente: só Confirmar e Cancelar",
+                      "duration": 3
+                    },
+                    {
+                      "title": "2. confirmar com observação",
+                      "duration": 153
+                    },
+                    {
+                      "title": "3. marcar como realizada",
+                      "duration": 140
+                    },
+                    {
+                      "title": "4. recarregar: estado final",
+                      "duration": 148
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:37.567Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F003-09.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "762f649ada2547f1e33d-33ca8ffc99c90c7e9bac",
+          "file": "f003-agenda.spec.ts",
+          "line": 388,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F003-10 — Não oferecer transições de estado não previstas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1557,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. Pendente não passa a Realizada",
+                      "duration": 3
+                    },
+                    {
+                      "title": "2. cancelar com motivo",
+                      "duration": 92
+                    },
+                    {
+                      "title": "3. recarregar: Cancelada, sem ações",
+                      "duration": 128
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:39.441Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F003-10.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "762f649ada2547f1e33d-0baee07fe75c2e94a258",
+          "file": "f003-agenda.spec.ts",
+          "line": 439,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F003-11 — Consultar a agenda da clínica (Rececionista)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "slow",
+                  "location": {
+                    "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f003-agenda.spec.ts",
+                    "line": 486,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2180,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. agenda de {D} com as duas marcações",
+                      "duration": 108
+                    },
+                    {
+                      "title": "2. filtro Veterinário = Dra. Ana",
+                      "duration": 31
+                    },
+                    {
+                      "title": "3. Veterinário Todos e estado Pendente",
+                      "duration": 47
+                    },
+                    {
+                      "title": "filtro sem resultados",
+                      "duration": 40
+                    },
+                    {
+                      "title": "4. dia seguinte e dia anterior, com os filtros",
+                      "duration": 99
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:39.976Z",
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f003-agenda.spec.ts",
+                        "line": 486,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F003-11.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "762f649ada2547f1e33d-d30584e769d1cf7c0ece",
+          "file": "f003-agenda.spec.ts",
+          "line": 483,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F003-12 — O Veterinário vê só as consultas que lhe estão atribuídas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "slow",
+                  "location": {
+                    "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f003-agenda.spec.ts",
+                    "line": 568,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2273,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. agenda da Dra. Ana em {D}",
+                      "duration": 63
+                    },
+                    {
+                      "title": "2. detalhe sem «Ações» e com a ficha do paciente",
+                      "duration": 100
+                    },
+                    {
+                      "title": "3. /agenda/nova",
+                      "duration": 63
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:41.003Z",
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f003-agenda.spec.ts",
+                        "line": 568,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F003-12.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "762f649ada2547f1e33d-ed9d2d6cb70dcbf5de42",
+          "file": "f003-agenda.spec.ts",
+          "line": 565,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F003-13 — Registar a chegada à consulta",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1950,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. registar a chegada",
+                      "duration": 57
+                    },
+                    {
+                      "title": "2. recarregar o detalhe e a agenda de {D}",
+                      "duration": 270
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:42.160Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F003-13.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "762f649ada2547f1e33d-ebf93e7ba70ee2037977",
+          "file": "f003-agenda.spec.ts",
+          "line": 614,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F003-14 — Não registar a chegada fora de uma marcação Confirmada nem duas vezes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "slow",
+                  "location": {
+                    "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f003-agenda.spec.ts",
+                    "line": 660,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2288,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. Pendente: sem «Registar chegada»",
+                      "duration": 3
+                    },
+                    {
+                      "title": "2. PC-06",
+                      "duration": 94
+                    },
+                    {
+                      "title": "3. chegada na janela B e depois na janela A",
+                      "duration": 380
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:43.291Z",
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f003-agenda.spec.ts",
+                        "line": 660,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F003-14.png"
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F003-14.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "762f649ada2547f1e33d-3b7bce72e4803bb45769",
+          "file": "f003-agenda.spec.ts",
+          "line": 656,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "f003-preparacao.spec.ts",
+      "file": "f003-preparacao.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-WEB-F003-15 — Consultar a informação de preparação da consulta",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1863,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. PC-01 com aux.carla@: «Preparação de consultas»",
+                      "duration": 216
+                    },
+                    {
+                      "title": "2. selecionar a consulta de teste em {D}",
+                      "duration": 78
+                    },
+                    {
+                      "title": "informação de preparação, sem informação clínica",
+                      "duration": 20
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:44.121Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F003-15.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "461af1f687979b99f415-b8b545551126d355a758",
+          "file": "f003-preparacao.spec.ts",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F003-16 — Registar informação não clínica de apoio com autorização",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "slow",
+                  "location": {
+                    "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f003-preparacao.spec.ts",
+                    "line": 90,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2196,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. PC-01 com aux.carla@ e selecionar a consulta",
+                      "duration": 260
+                    },
+                    {
+                      "title": "2. guardar sem texto",
+                      "duration": 44
+                    },
+                    {
+                      "title": "3. guardar a nota",
+                      "duration": 76
+                    },
+                    {
+                      "title": "4. a Rececionista vê a nota no detalhe",
+                      "duration": 283
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:45.596Z",
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f003-preparacao.spec.ts",
+                        "line": 90,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F003-16.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "461af1f687979b99f415-ebf64c5a9e902c41dfb7",
+          "file": "f003-preparacao.spec.ts",
+          "line": 87,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F003-17 — Recusar a nota de apoio sem autorização ou numa marcação cancelada",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "slow",
+                  "location": {
+                    "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f003-preparacao.spec.ts",
+                    "line": 148,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2706,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. aux.diogo@ (sem autorização): 403",
+                      "duration": 345
+                    },
+                    {
+                      "title": "2. aux.carla@ numa marcação Cancelada: 422",
+                      "duration": 355
+                    },
+                    {
+                      "title": "3. a primeira marcação continua sem a nota",
+                      "duration": 62
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:45.989Z",
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f003-preparacao.spec.ts",
+                        "line": 148,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F003-17.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "461af1f687979b99f415-2113f85bca852320e86b",
+          "file": "f003-preparacao.spec.ts",
+          "line": 145,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "f004-registo-clinico.spec.ts",
+      "file": "f004-registo-clinico.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-WEB-F004-01 — Registar notas clínicas, diagnóstico, tratamento e prescrição numa consulta",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "slow",
+                  "location": {
+                    "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f004-registo-clinico.spec.ts",
+                    "line": 139,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2768,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. ficha do paciente → «Registo clínico»",
+                      "duration": 465
+                    },
+                    {
+                      "title": "2. consulta de {D} (na Agenda) e os quatro elementos",
+                      "duration": 376
+                    },
+                    {
+                      "title": "3. gravar, recarregar e voltar a abrir",
+                      "duration": 342
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:47.807Z",
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f004-registo-clinico.spec.ts",
+                        "line": 139,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F004-01.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "11c2c3a910c7d575b4de-8200a52ad47c7c45323d",
+          "file": "f004-registo-clinico.spec.ts",
+          "line": 136,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F004-02 — Recusar registos clínicos inválidos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "slow",
+                  "location": {
+                    "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f004-registo-clinico.spec.ts",
+                    "line": 236,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2721,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. «Registo clínico» do paciente de teste",
+                      "duration": 93
+                    },
+                    {
+                      "title": "2a. registo sem nenhum elemento clínico",
+                      "duration": 39
+                    },
+                    {
+                      "title": "2b. prescrição sem dosagem",
+                      "duration": 69
+                    },
+                    {
+                      "title": "3. registo válido e segundo registo da mesma consulta",
+                      "duration": 134
+                    },
+                    {
+                      "title": "4. a consulta Pendente não recebe registo clínico",
+                      "duration": 141
+                    },
+                    {
+                      "title": "o histórico tem um único registo",
+                      "duration": 67
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:48.709Z",
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f004-registo-clinico.spec.ts",
+                        "line": 236,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F004-02.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "11c2c3a910c7d575b4de-4bcf7d8a81e8cd6a0ca1",
+          "file": "f004-registo-clinico.spec.ts",
+          "line": 233,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F004-03 — Atualizar um registo clínico",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "slow",
+                  "location": {
+                    "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f004-registo-clinico.spec.ts",
+                    "line": 326,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 2322,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. novo diagnóstico e segundo tratamento",
+                      "duration": 52
+                    },
+                    {
+                      "title": "2. gravar, recarregar e abrir o histórico",
+                      "duration": 248
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:50.582Z",
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/f004-registo-clinico.spec.ts",
+                        "line": 326,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F004-03.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "11c2c3a910c7d575b4de-6a65ddfa307be00e4ff4",
+          "file": "f004-registo-clinico.spec.ts",
+          "line": 325,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F004-04 — Não permitir alterar o registo clínico de outro Veterinário",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 848,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. o Dr. Bruno lê o registo de 2026-10-14",
+                      "duration": 196
+                    },
+                    {
+                      "title": "2. tentar alterá-lo: 403",
+                      "duration": 71
+                    },
+                    {
+                      "title": "o registo mantém «Otite externa»",
+                      "duration": 146
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:51.435Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F004-04.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "11c2c3a910c7d575b4de-aa7d3dfc6eda7ecc7582",
+          "file": "f004-registo-clinico.spec.ts",
+          "line": 395,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F004-05 — Consultar o histórico clínico do paciente",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 758,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. ficha do Bobi → «Registo clínico»",
+                      "duration": 214
+                    },
+                    {
+                      "title": "2. filtrar de 2026-10-01 a 2026-10-31",
+                      "duration": 60
+                    },
+                    {
+                      "title": "3. abrir o registo de 2026-10-14",
+                      "duration": 59
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:52.289Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F004-05.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "11c2c3a910c7d575b4de-408aca87acbd0d5b295e",
+          "file": "f004-registo-clinico.spec.ts",
+          "line": 441,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F004-06 — Recusar um intervalo de datas inválido no histórico",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 659,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. histórico clínico do Bobi",
+                      "duration": 85
+                    },
+                    {
+                      "title": "2. data de fim anterior à de início",
+                      "duration": 120
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:52.910Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F004-06.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "11c2c3a910c7d575b4de-ac71b32b68bed42f4b36",
+          "file": "f004-registo-clinico.spec.ts",
+          "line": 505,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F004-07 — O Auxiliar Veterinário consulta só a informação clínica autorizada",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 681,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. ficha do Bobi → «Registo clínico»",
+                      "duration": 160
+                    },
+                    {
+                      "title": "2. abrir o registo de 2026-10-14, só de leitura",
+                      "duration": 69
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:53.052Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F004-07.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "11c2c3a910c7d575b4de-62df5356358554a773ad",
+          "file": "f004-registo-clinico.spec.ts",
+          "line": 542,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "f006-vacinacao.spec.ts",
+      "file": "f006-vacinacao.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-WEB-F006-01 — Registar uma vacinação com intervalo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1636,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. ficha → «Vacinação»",
+                      "duration": 420
+                    },
+                    {
+                      "title": "2. registar a vacinação de 2026-10-01 com 120 dias",
+                      "duration": 148
+                    },
+                    {
+                      "title": "3. recarregar a página",
+                      "duration": 72
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:53.580Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F006-01.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "de39e3224c96cdf036af-b5ea47cd851335b1302a",
+          "file": "f006-vacinacao.spec.ts",
+          "line": 79,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F006-02 — Registar uma desparasitação sem próxima administração",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1389,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. «Vacinação» do paciente de teste",
+                      "duration": 302
+                    },
+                    {
+                      "title": "2. registar a desparasitação sem intervalo",
+                      "duration": 149
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:53.744Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F006-02.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "de39e3224c96cdf036af-a193711ec0fdb6d3c2e4",
+          "file": "f006-vacinacao.spec.ts",
+          "line": 149,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F006-03 — Recusar administrações inválidas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1568,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. «Vacinação» do paciente de teste",
+                      "duration": 281
+                    },
+                    {
+                      "title": "2a. sem produto",
+                      "duration": 67
+                    },
+                    {
+                      "title": "2b. sem lote",
+                      "duration": 50
+                    },
+                    {
+                      "title": "2c. data de amanhã: recusa da API",
+                      "duration": 67
+                    },
+                    {
+                      "title": "2d. intervalo 0",
+                      "duration": 53
+                    },
+                    {
+                      "title": "3. recarregar: o boletim continua vazio",
+                      "duration": 87
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:55.142Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F006-03.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "de39e3224c96cdf036af-308f4ac84aac61506ab3",
+          "file": "f006-vacinacao.spec.ts",
+          "line": 202,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F006-04 — Consultar o boletim completo do paciente",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 673,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "1. PC-01 com vet.bruno@: ficha do Bobi → «Vacinação»",
+                      "duration": 463
+                    },
+                    {
+                      "title": "próximas administrações a partir de hoje",
+                      "duration": 5
+                    },
+                    {
+                      "title": "2. filtrar por Vacina e depois por Desparasitação",
+                      "duration": 66
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:55.220Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F006-04.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "de39e3224c96cdf036af-b29a83849e3fd5018542",
+          "file": "f006-vacinacao.spec.ts",
+          "line": 275,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "trv-perfis.spec.ts",
+      "file": "trv-perfis.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-WEB-TRV-01 — Menu de cada perfil sem entradas de outros perfis",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 1117,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "admin@clinica-g08.test",
+                      "duration": 347
+                    },
+                    {
+                      "title": "rececao@clinica-g08.test",
+                      "duration": 230
+                    },
+                    {
+                      "title": "vet.ana@clinica-g08.test",
+                      "duration": 223
+                    },
+                    {
+                      "title": "aux.carla@clinica-g08.test",
+                      "duration": 262
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:55.905Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-TRV-01.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "871597027fc6059ab2dc-80b386229c4c9ff30d26",
+          "file": "trv-perfis.spec.ts",
+          "line": 55,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-TRV-02 — Recusar o acesso por endereço direto a rotas de outro perfil",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "slow",
+                  "location": {
+                    "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/trv-perfis.spec.ts",
+                    "line": 73,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3080,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "admin@clinica-g08.test",
+                      "duration": 897,
+                      "steps": [
+                        {
+                          "title": "/agenda",
+                          "duration": 130
+                        },
+                        {
+                          "title": "/agenda/nova",
+                          "duration": 77
+                        },
+                        {
+                          "title": "/pacientes",
+                          "duration": 91
+                        },
+                        {
+                          "title": "/pacientes/1",
+                          "duration": 79
+                        },
+                        {
+                          "title": "/preparacao",
+                          "duration": 113
+                        }
+                      ]
+                    },
+                    {
+                      "title": "rececao@clinica-g08.test",
+                      "duration": 592,
+                      "steps": [
+                        {
+                          "title": "/funcionarios",
+                          "duration": 95
+                        },
+                        {
+                          "title": "/funcionarios/novo",
+                          "duration": 82
+                        },
+                        {
+                          "title": "/clinica",
+                          "duration": 82
+                        },
+                        {
+                          "title": "/preparacao",
+                          "duration": 66
+                        }
+                      ]
+                    },
+                    {
+                      "title": "vet.ana@clinica-g08.test",
+                      "duration": 715,
+                      "steps": [
+                        {
+                          "title": "/clientes",
+                          "duration": 71
+                        },
+                        {
+                          "title": "/clientes/novo",
+                          "duration": 85
+                        },
+                        {
+                          "title": "/funcionarios",
+                          "duration": 84
+                        },
+                        {
+                          "title": "/clinica",
+                          "duration": 69
+                        },
+                        {
+                          "title": "/agenda/nova",
+                          "duration": 68
+                        },
+                        {
+                          "title": "/preparacao",
+                          "duration": 75
+                        }
+                      ]
+                    },
+                    {
+                      "title": "aux.carla@clinica-g08.test",
+                      "duration": 812,
+                      "steps": [
+                        {
+                          "title": "/agenda",
+                          "duration": 87
+                        },
+                        {
+                          "title": "/agenda/1",
+                          "duration": 79
+                        },
+                        {
+                          "title": "/pacientes",
+                          "duration": 65
+                        },
+                        {
+                          "title": "/pacientes/novo",
+                          "duration": 107
+                        },
+                        {
+                          "title": "/clientes",
+                          "duration": 75
+                        },
+                        {
+                          "title": "/funcionarios",
+                          "duration": 63
+                        },
+                        {
+                          "title": "/clinica",
+                          "duration": 77
+                        }
+                      ]
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:56.720Z",
+                  "annotations": [
+                    {
+                      "type": "slow",
+                      "location": {
+                        "file": "/Users/ivan/nerd_ivanations/repositorio-lds/src/frontend/tests/sistema/trv-perfis.spec.ts",
+                        "line": 73,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-TRV-02.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "871597027fc6059ab2dc-060021fbe80685b5b57f",
+          "file": "trv-perfis.spec.ts",
+          "line": 69,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-TRV-03 — Rotas protegidas sem sessão levam ao início de sessão",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 379,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "/funcionarios",
+                      "duration": 156
+                    },
+                    {
+                      "title": "/clientes/1",
+                      "duration": 55
+                    },
+                    {
+                      "title": "/agenda",
+                      "duration": 58
+                    },
+                    {
+                      "title": "/preparacao",
+                      "duration": 46
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:57.027Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-TRV-03.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "871597027fc6059ab2dc-3dbe50a9e33a87647f87",
+          "file": "trv-perfis.spec.ts",
+          "line": 133,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-TRV-04 — O Cliente não usa a aplicação web",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 385,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:12:57.412Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-TRV-04.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "871597027fc6059ab2dc-853acb69ceefcdc7caef",
+          "file": "trv-perfis.spec.ts",
+          "line": 154,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-TRV-12 — Endereço inexistente",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 573,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:12:57.802Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-TRV-12.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "871597027fc6059ab2dc-4f06617ce42d0e306839",
+          "file": "trv-perfis.spec.ts",
+          "line": 172,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F002-10 — Ficha do paciente só em leitura para o Auxiliar Veterinário",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 846,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "ficha do Bobi só de leitura",
+                      "duration": 135
+                    },
+                    {
+                      "title": "/pacientes",
+                      "duration": 64
+                    },
+                    {
+                      "title": "/pacientes/novo",
+                      "duration": 76
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:58.379Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F002-10.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "871597027fc6059ab2dc-c4caeaa6ef6392f5a8e7",
+          "file": "trv-perfis.spec.ts",
+          "line": 183,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F004-08 — Recusar o acesso ao registo clínico a quem não o pode ver",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 889,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "rececao@clinica-g08.test",
+                      "duration": 445
+                    },
+                    {
+                      "title": "admin@clinica-g08.test",
+                      "duration": 304
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:59.232Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F004-08.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "871597027fc6059ab2dc-88db3c9703150361bd1d",
+          "file": "trv-perfis.spec.ts",
+          "line": 218,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F006-05 — Recusar o boletim web a quem não é Veterinário",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1160,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "rececao@clinica-g08.test",
+                      "duration": 626
+                    },
+                    {
+                      "title": "aux.carla@clinica-g08.test",
+                      "duration": 402
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:12:59.805Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F006-05.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "871597027fc6059ab2dc-f5b167710a6823957d31",
+          "file": "trv-perfis.spec.ts",
+          "line": 235,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "trv-rede-erros.spec.ts",
+      "file": "trv-rede-erros.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-WEB-TRV-07 — Backend indisponível ao abrir uma página",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 578,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "«Clínica e horários» sem ligação",
+                      "duration": 62
+                    },
+                    {
+                      "title": "«Funcionários» sem ligação",
+                      "duration": 34
+                    },
+                    {
+                      "title": "repor a ligação e «Tentar novamente»",
+                      "duration": 128
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:13:00.133Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-TRV-07.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b194d286ba4c877286e3-680ea74bf5efc832e629",
+          "file": "trv-rede-erros.spec.ts",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-TRV-08 — Backend indisponível ao guardar um formulário",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 766,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "«Registar cliente» sem ligação",
+                      "duration": 58
+                    },
+                    {
+                      "title": "repor a ligação e registar de novo",
+                      "duration": 217
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:13:00.716Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-TRV-08.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b194d286ba4c877286e3-6ed3d1d8082dbbee7286",
+          "file": "trv-rede-erros.spec.ts",
+          "line": 66,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-TRV-09 — Mostrar os erros da API sem detalhes técnicos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 545,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "/clientes/999999",
+                      "duration": 81
+                    },
+                    {
+                      "title": "/pacientes/999999",
+                      "duration": 63
+                    },
+                    {
+                      "title": "/agenda/999999",
+                      "duration": 72
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:13:00.977Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-TRV-09.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b194d286ba4c877286e3-95daff6490a5bd5537d7",
+          "file": "trv-rede-erros.spec.ts",
+          "line": 106,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-TRV-10 — Estados de carregamento e botões inativos durante os pedidos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 679,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "«Funcionários» enquanto espera pela lista",
+                      "duration": 75
+                    },
+                    {
+                      "title": "«Clínica e horários» enquanto espera pelos dados",
+                      "duration": 87
+                    },
+                    {
+                      "title": "«Guardar» sem alterações enquanto espera pela resposta",
+                      "duration": 122
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:13:01.487Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-TRV-10.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b194d286ba4c877286e3-3864443aa0d2258c1968",
+          "file": "trv-rede-erros.spec.ts",
+          "line": 158,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "trv-sessao.spec.ts",
+      "file": "trv-sessao.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "ST-WEB-F001-04 — Terminar sessão e não voltar a páginas protegidas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 841,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "botão «Retroceder» do navegador",
+                      "duration": 8
+                    },
+                    {
+                      "title": "abrir /clientes diretamente",
+                      "duration": 54
+                    },
+                    {
+                      "title": "novo início de sessão",
+                      "duration": 172
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:13:01.531Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F001-04.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dcb25e5c4a9020fd8763-b2d6dd8af0b04973a3a3",
+          "file": "trv-sessao.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-F001-05 — Manter a sessão ao navegar e ao recarregar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 768,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Pacientes",
+                      "duration": 48
+                    },
+                    {
+                      "title": "Agenda",
+                      "duration": 74
+                    },
+                    {
+                      "title": "Pacientes",
+                      "duration": 59
+                    },
+                    {
+                      "title": "recarregar a página (F5)",
+                      "duration": 89
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:13:02.175Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-F001-05.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dcb25e5c4a9020fd8763-869d84ab3c5e6c04cad6",
+          "file": "trv-sessao.spec.ts",
+          "line": 58,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-TRV-05 — Sessão revogada durante a utilização",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 511,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "revogar o token fora do ecrã (EP-002)",
+                      "duration": 16
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:13:02.378Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-TRV-05.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dcb25e5c4a9020fd8763-1cb2dea1d43ca1386ca6",
+          "file": "trv-sessao.spec.ts",
+          "line": 91,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-TRV-06 — Sessão inválida ao recarregar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 581,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T00:13:02.896Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-TRV-06.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dcb25e5c4a9020fd8763-0eac2644064c49b5c286",
+          "file": "trv-sessao.spec.ts",
+          "line": 120,
+          "column": 1
+        },
+        {
+          "title": "ST-WEB-TRV-11 — Palavras-passe e tokens não ficam expostos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "sistema",
+              "projectName": "sistema",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 571,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "iniciar sessão",
+                      "duration": 315
+                    },
+                    {
+                      "title": "palavra-passe inicial de um Cliente novo",
+                      "duration": 108
+                    }
+                  ],
+                  "startTime": "2026-12-04T00:13:02.949Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "capturas/ST-WEB-TRV-11.png"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dcb25e5c4a9020fd8763-ae2921c39ab107d5a3d0",
+          "file": "trv-sessao.spec.ts",
+          "line": 154,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T00:12:17.291Z",
+    "duration": 46275.5,
+    "expected": 68,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

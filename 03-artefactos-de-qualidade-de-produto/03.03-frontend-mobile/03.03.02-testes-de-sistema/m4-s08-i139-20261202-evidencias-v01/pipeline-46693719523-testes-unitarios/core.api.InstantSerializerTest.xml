@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.core.api.InstantSerializerTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:20.063Z" hostname="runnervm3lb7s" time="0.029">
+  <properties/>
+  <testcase name="data invalida da SerializationException" classname="pt.ipp.estg.g08.clinica.core.api.InstantSerializerTest" time="0.027"/>
+  <testcase name="escreve em UTC e volta a ler o mesmo instante" classname="pt.ipp.estg.g08.clinica.core.api.InstantSerializerTest" time="0.001"/>
+  <testcase name="le datas em UTC e com desvio explicito" classname="pt.ipp.estg.g08.clinica.core.api.InstantSerializerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

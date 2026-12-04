@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.features.animais.AnimalDetalheConteudoTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:30.713Z" hostname="runnervm3lb7s" time="0.741">
+  <properties/>
+  <testcase name="nao ha acoes para criar, alterar ou eliminar o animal" classname="pt.ipp.estg.g08.clinica.features.animais.AnimalDetalheConteudoTest" time="0.244"/>
+  <testcase name="Tentar novamente volta a pedir o animal" classname="pt.ipp.estg.g08.clinica.features.animais.AnimalDetalheConteudoTest" time="0.092"/>
+  <testcase name="dados opcionais em falta aparecem como Sem informacao" classname="pt.ipp.estg.g08.clinica.features.animais.AnimalDetalheConteudoTest" time="0.104"/>
+  <testcase name="as ligacoes abrem o boletim e as Consultas do animal" classname="pt.ipp.estg.g08.clinica.features.animais.AnimalDetalheConteudoTest" time="0.111"/>
+  <testcase name="mostra os dados basicos do animal (UC08 passo 5)" classname="pt.ipp.estg.g08.clinica.features.animais.AnimalDetalheConteudoTest" time="0.102"/>
+  <testcase name="animal de outro Cliente mostra so a mensagem, sem dados (UC08 E1)" classname="pt.ipp.estg.g08.clinica.features.animais.AnimalDetalheConteudoTest" time="0.076"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
