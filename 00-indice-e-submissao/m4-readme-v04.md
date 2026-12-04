@@ -156,7 +156,7 @@ Convocatórias e atas em PDF, na pasta [01.03-reunioes-de-grupo](../01-artefacto
 | S08    | Backlog Refinement             | [PDF](../01-artefactos-de-gestao/01.03-reunioes-de-grupo/m4-s08-20261121-backlog-refinement-convocatoria-v01.pdf) | [PDF](../01-artefactos-de-gestao/01.03-reunioes-de-grupo/m4-s08-20261122-backlog-refinement-ata-v01.pdf) | Sim        |
 | S08    | Sprint Planning                | [PDF](../01-artefactos-de-gestao/01.03-reunioes-de-grupo/m4-s08-20261125-sprint-planning-convocatoria-v01.pdf)    | [PDF](../01-artefactos-de-gestao/01.03-reunioes-de-grupo/m4-s08-20261125-sprint-planning-ata-v01.pdf)    | Sim        |
 | S08 | Sprint Review | [Convocatória](../01-artefactos-de-gestao/01.03-reunioes-de-grupo/m4-s08-20261204-sprint-review-convocatoria-v01.pdf) | [Ata](../01-artefactos-de-gestao/01.03-reunioes-de-grupo/m4-s08-20261204-sprint-review-ata-v01.pdf) | Sim |
-| m4 | Controlo Final da M4 e fecho do Momento de Avaliação | Não indicada como ficheiro autónomo nesta versão | [Ata](../01-artefactos-de-gestao/01.03-reunioes-de-grupo/m4-s08-20261204-controlo-final-milestone-ata-v01.pdf) | Sim |
+| m4 | Controlo Final da M4 e fecho do Momento de Avaliação | [Convocatória](../01-artefactos-de-gestao/01.03-reunioes-de-grupo/m4-s08-20261204-controlo-final-milestone-convocatoria-v01.pdf) | [Ata](../01-artefactos-de-gestao/01.03-reunioes-de-grupo/m4-s08-20261204-controlo-final-milestone-ata-v01.pdf) | Sim |
 
 ### 4.5. Revisões e auditorias de qualidade
 
