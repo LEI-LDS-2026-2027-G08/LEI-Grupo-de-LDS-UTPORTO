@@ -1,0 +1,13 @@
+FONTES DA ENTREGA M4 — frontend-mobile
+
+Origem: main, commit b2a01e765705c49a01d29509fb3ab1bcf06abf52.
+Pasta de origem: src/frontend-mobile.
+Data desta sincronização: 04/12/2026.
+
+O ZIP m4-frontend-mobile-fontes-v01.zip foi gerado com git archive a partir desse commit. Extrair numa pasta nova: mantém os caminhos src/frontend-mobile e os ficheiros de configuração necessários na raiz. Os três ZIP podem ser extraídos na mesma pasta; os ficheiros de configuração comuns são idênticos. Os serviços e a base de dados são configurados pelo Manual de Instalação v02/Guia de Deployment; os pacotes não contêm os user secrets ou dependências descarregadas.
+
+A pasta expandida contém os mesmos ficheiros versionados de src/frontend-mobile, com conteúdo binariamente idêntico. O manifesto m4-fontes-manifesto-sha256.txt permite verificar cada ficheiro, e m4-fontes-origem-v01.json identifica o commit, a árvore Git e o hash do ZIP. Os documentos e evidências antigos mantêm a sua data e alcance originais. A sincronização não é uma nova execução dos testes nem uma homologação.
+
+No checkout completo, a pasta expandida do backend usa os ficheiros de apoio copiados para 04-artefactos-tecnicos/Directory.Build.props e .editorconfig. No ZIP, os mesmos ficheiros estão na raiz, respeitando a estrutura original src/backend. Não é preciso alterar os imports do código.
+
+Executar o projeto dentro de src/frontend-mobile após extrair o ZIP, ou na raiz desta pasta expandida. Não usar os manifestos históricos de I125/I127/I137 como hash deste novo pacote; usar o ficheiro .sha256 junto ao ZIP e os manifestos desta sincronização.

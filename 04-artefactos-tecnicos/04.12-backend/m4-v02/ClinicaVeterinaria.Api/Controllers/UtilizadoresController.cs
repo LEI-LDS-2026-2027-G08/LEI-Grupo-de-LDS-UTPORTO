@@ -13,14 +13,9 @@ namespace ClinicaVeterinaria.Api.Controllers;
 [Route("utilizadores")]
 [Produces("application/json")]
 [Authorize(Policy = PoliticasAutorizacao.Administrador)]
-public sealed class UtilizadoresController : ControllerBase
+public sealed class UtilizadoresController(IUtilizadoresService utilizadoresService) : ControllerBase
 {
-    private readonly IUtilizadoresService _utilizadoresService;
-
-    public UtilizadoresController(IUtilizadoresService utilizadoresService)
-    {
-        _utilizadoresService = utilizadoresService;
-    }
+    private readonly IUtilizadoresService _utilizadoresService = utilizadoresService;
 
     /// <summary>EP-004 — Listar contas de funcionários (Administrador).</summary>
     /// <response code="200">Página de contas, ordenada por nome e identificador.</response>

@@ -22,19 +22,14 @@ namespace ClinicaVeterinaria.IntegrationTests.Vacinacoes;
 /// Os dados da I061 incluem duas vacinas e uma desparasitação do Bobi, uma desparasitação
 /// do Kiko sem intervalo e a Mia sem registos. O script calcula as datas à data de carga.
 /// </remarks>
-public sealed class VacinacoesEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class VacinacoesEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailVetAna = "vet.ana@clinica-g08.test";
     private const string EmailVetBruno = "vet.bruno@clinica-g08.test";
     private const string EmailJoao = "cliente.joao@clinica-g08.test";
     private const string EmailMaria = "cliente.maria@clinica-g08.test";
-
-    public VacinacoesEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     // ----- EP-042 — Consultar boletim do paciente (web) -----
     [Fact(DisplayName = "IT-EP042-01 — animal com administrações: 200 com o histórico (mais recente primeiro) e as próximas")]

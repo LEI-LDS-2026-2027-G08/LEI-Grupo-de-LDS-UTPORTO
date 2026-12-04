@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.features.boletim.BoletimViewModelTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:32.198Z" hostname="runnervm3lb7s" time="0.2">
+  <properties/>
+  <testcase name="ao abrir pede o boletim do animal e mostra historico e proximas" classname="pt.ipp.estg.g08.clinica.features.boletim.BoletimViewModelTest" time="0.16"/>
+  <testcase name="boletim de animal de outro Cliente mostra acesso recusado sem dados (UC17 E1)" classname="pt.ipp.estg.g08.clinica.features.boletim.BoletimViewModelTest" time="0.007"/>
+  <testcase name="pedidos repetidos sao ignorados e Tentar novamente volta a pedir" classname="pt.ipp.estg.g08.clinica.features.boletim.BoletimViewModelTest" time="0.017"/>
+  <testcase name="com historico e sem proximas o boletim e mostrado" classname="pt.ipp.estg.g08.clinica.features.boletim.BoletimViewModelTest" time="0.008"/>
+  <testcase name="sem historico nem proximas o estado e Vazio (UC17 A1)" classname="pt.ipp.estg.g08.clinica.features.boletim.BoletimViewModelTest" time="0.003"/>
+  <testcase name="sem historico e com proximas o boletim e mostrado" classname="pt.ipp.estg.g08.clinica.features.boletim.BoletimViewModelTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

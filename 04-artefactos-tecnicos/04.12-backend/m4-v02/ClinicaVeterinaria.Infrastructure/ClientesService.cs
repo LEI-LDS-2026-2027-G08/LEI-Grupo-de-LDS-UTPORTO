@@ -13,7 +13,10 @@ namespace ClinicaVeterinaria.Infrastructure;
 /// Gestão das contas de Cliente (EP-011 a EP-014). O e-mail do Cliente é o da
 /// conta <c>Utilizador</c> associada, que é a fonte única do dado.
 /// </summary>
-public sealed class ClientesService : IClientesService
+public sealed class ClientesService(
+    ClinicaDbContext db,
+    IPasswordHasher<Utilizador> passwordHasher,
+    TimeProvider relogio) : IClientesService
 {
     private const string MensagemNaoEncontrado = "O cliente indicado não existe.";
     private const string MensagemEmailRegistado = "Já existe uma conta registada com este e-mail.";
@@ -23,19 +26,9 @@ public sealed class ClientesService : IClientesService
     private const int ErroChaveDuplicada = 2601;
     private const int ErroRestricaoUnica = 2627;
 
-    private readonly ClinicaDbContext _db;
-    private readonly IPasswordHasher<Utilizador> _passwordHasher;
-    private readonly TimeProvider _relogio;
-
-    public ClientesService(
-        ClinicaDbContext db,
-        IPasswordHasher<Utilizador> passwordHasher,
-        TimeProvider relogio)
-    {
-        _db = db;
-        _passwordHasher = passwordHasher;
-        _relogio = relogio;
-    }
+    private readonly ClinicaDbContext _db = db;
+    private readonly IPasswordHasher<Utilizador> _passwordHasher = passwordHasher;
+    private readonly TimeProvider _relogio = relogio;
 
     public async Task<PaginaClientes> PesquisarAsync(PesquisaClientes filtro)
     {

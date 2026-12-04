@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.sessao.AuthServiceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:35.650Z" hostname="runnervm3lb7s" time="0.028">
+  <properties/>
+  <testcase name="login reconhece os perfis internos devolvidos pela API" classname="pt.ipp.estg.g08.clinica.sessao.AuthServiceTest" time="0.008"/>
+  <testcase name="logout envia POST para EP-002 com o token" classname="pt.ipp.estg.g08.clinica.sessao.AuthServiceTest" time="0.004"/>
+  <testcase name="login envia email e palavra-passe para EP-001 sem token e le a resposta" classname="pt.ipp.estg.g08.clinica.sessao.AuthServiceTest" time="0.007"/>
+  <testcase name="credenciais incorretas dao 401 sem terminar nenhuma sessao" classname="pt.ipp.estg.g08.clinica.sessao.AuthServiceTest" time="0.003"/>
+  <testcase name="me consulta EP-003 com o token e le o perfil" classname="pt.ipp.estg.g08.clinica.sessao.AuthServiceTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.features.animais.AnimaisConteudoTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:20.335Z" hostname="runnervm3lb7s" time="8.812">
+  <properties/>
+  <testcase name="dados opcionais em falta nao aparecem na lista" classname="pt.ipp.estg.g08.clinica.features.animais.AnimaisConteudoTest" time="5.616"/>
+  <testcase name="mostra os animais do Cliente com as etiquetas do modelo" classname="pt.ipp.estg.g08.clinica.features.animais.AnimaisConteudoTest" time="0.216"/>
+  <testcase name="so ha acoes para abrir os animais, sem criar, alterar ou eliminar" classname="pt.ipp.estg.g08.clinica.features.animais.AnimaisConteudoTest" time="0.104"/>
+  <testcase name="tocar num animal abre o respetivo detalhe" classname="pt.ipp.estg.g08.clinica.features.animais.AnimaisConteudoTest" time="0.146"/>
+  <testcase name="sem animais mostra o estado vazio (UC08 A1)" classname="pt.ipp.estg.g08.clinica.features.animais.AnimaisConteudoTest" time="0.066"/>
+  <testcase name="erro mostra a mensagem e Tentar novamente volta a pedir" classname="pt.ipp.estg.g08.clinica.features.animais.AnimaisConteudoTest" time="0.114"/>
+  <testcase name="a carregar mostra o indicador de progresso" classname="pt.ipp.estg.g08.clinica.features.animais.AnimaisConteudoTest" time="0.075"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -20,7 +20,7 @@ namespace ClinicaVeterinaria.Api.Controllers;
 [Route("registos-clinicos")]
 [Produces("application/json")]
 [Authorize(Roles = PerfisLeitura)]
-public sealed class RegistosClinicosController : ControllerBase
+public sealed class RegistosClinicosController(IRegistosClinicosService registosClinicosService) : ControllerBase
 {
     /// <summary>Perfis que leem o registo clínico e o histórico (EP-033, EP-034).</summary>
     public const string PerfisLeitura = Perfis.Veterinario + "," + Perfis.AuxiliarVeterinario;
@@ -28,12 +28,7 @@ public sealed class RegistosClinicosController : ControllerBase
     private const string MensagemSemVeterinario =
         "O utilizador autenticado não está associado a um Veterinário.";
 
-    private readonly IRegistosClinicosService _registosClinicosService;
-
-    public RegistosClinicosController(IRegistosClinicosService registosClinicosService)
-    {
-        _registosClinicosService = registosClinicosService;
-    }
+    private readonly IRegistosClinicosService _registosClinicosService = registosClinicosService;
 
     /// <summary>EP-031 — Criar registo clínico (só Veterinário).</summary>
     /// <remarks>

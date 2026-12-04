@@ -11,14 +11,9 @@ using Microsoft.Extensions.Options;
 namespace ClinicaVeterinaria.UnitTests.Seguranca;
 
 /// <summary>Relógio fixo para testar a validade dos tokens sem esperar 8 horas.</summary>
-internal sealed class RelogioFixo : TimeProvider
+internal sealed class RelogioFixo(DateTimeOffset agora) : TimeProvider
 {
-    private readonly DateTimeOffset _agora;
-
-    public RelogioFixo(DateTimeOffset agora)
-    {
-        _agora = agora;
-    }
+    private readonly DateTimeOffset _agora = agora;
 
     public override DateTimeOffset GetUtcNow() => _agora;
 }

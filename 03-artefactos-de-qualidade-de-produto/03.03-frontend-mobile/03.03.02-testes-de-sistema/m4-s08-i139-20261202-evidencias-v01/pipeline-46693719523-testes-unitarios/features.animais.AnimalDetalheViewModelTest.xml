@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.features.animais.AnimalDetalheViewModelTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:31.456Z" hostname="runnervm3lb7s" time="0.106">
+  <properties/>
+  <testcase name="Tentar novamente volta a pedir o mesmo animal" classname="pt.ipp.estg.g08.clinica.features.animais.AnimalDetalheViewModelTest" time="0.094"/>
+  <testcase name="animal de outro Cliente mostra acesso recusado sem dados (UC08 E1)" classname="pt.ipp.estg.g08.clinica.features.animais.AnimalDetalheViewModelTest" time="0.003"/>
+  <testcase name="ao abrir pede o animal indicado e mostra os dados basicos" classname="pt.ipp.estg.g08.clinica.features.animais.AnimalDetalheViewModelTest" time="0.005"/>
+  <testcase name="animal inexistente mostra que a informacao ja nao existe (UC08 E2)" classname="pt.ipp.estg.g08.clinica.features.animais.AnimalDetalheViewModelTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

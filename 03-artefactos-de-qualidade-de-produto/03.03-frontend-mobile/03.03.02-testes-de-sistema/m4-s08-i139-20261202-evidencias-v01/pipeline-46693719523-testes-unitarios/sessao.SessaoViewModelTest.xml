@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:35.712Z" hostname="runnervm3lb7s" time="0.547">
+  <properties/>
+  <testcase name="credenciais incorretas mostram mensagem que nao revela o campo errado" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.244"/>
+  <testcase name="validacao local impede o pedido com campos em falta ou email invalido" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.006"/>
+  <testcase name="token revogado no servidor termina a sessao no arranque" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.115"/>
+  <testcase name="sessao guardada expirada e apagada sem chamar a API" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.009"/>
+  <testcase name="sem ligacao no arranque mantem a sessao e permite tentar novamente" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.009"/>
+  <testcase name="resposta 401 a um pedido posterior termina a sessao e avisa" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.009"/>
+  <testcase name="terminar sessao sem rede limpa a sessao local na mesma" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.063"/>
+  <testcase name="sem sessao guardada mostra o inicio de sessao sem aviso" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.004"/>
+  <testcase name="terminar sessao revoga o token na API e limpa a sessao local" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.01"/>
+  <testcase name="conta que deixou de ser Cliente termina a sessao no arranque" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.008"/>
+  <testcase name="falta de rede, dados invalidos e erro do servidor mostram mensagens em portugues" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.006"/>
+  <testcase name="conta bloqueada mostra mensagem propria" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.005"/>
+  <testcase name="terminar sessao com token ja revogado mostra o aviso de fim pelo utilizador" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.007"/>
+  <testcase name="sessao guardada valida e confirmada pela API fica autenticada" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.007"/>
+  <testcase name="perfil interno e recusado, o token e revogado e nada fica guardado" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.011"/>
+  <testcase name="os quatro perfis internos sao recusados" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.009"/>
+  <testcase name="a sessao termina quando o token expira com a aplicacao aberta" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.005"/>
+  <testcase name="login de Cliente guarda a sessao cifrada e autentica" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.008"/>
+  <testcase name="ao voltar a primeiro plano com o token expirado a sessao termina" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.004"/>
+  <testcase name="novo login depois de terminar sessao limpa o aviso" classname="pt.ipp.estg.g08.clinica.sessao.SessaoViewModelTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

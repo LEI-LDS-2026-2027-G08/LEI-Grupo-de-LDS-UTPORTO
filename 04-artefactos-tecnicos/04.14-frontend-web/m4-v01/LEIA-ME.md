@@ -1,17 +1,12 @@
-# I125 — Arquivo de fontes do frontend web
+# Fontes do frontend web — entrega M4
 
-Estado: arquivo submetido, pendente de correção e aceitação na revisão.
+Pacote sincronizado em 04/12/2026 com `main` no commit `b2a01e765705c49a01d29509fb3ab1bcf06abf52`, incluindo as alterações integradas da I126.
 
-Origem do arquivo: preparado em 22/11/2026 a partir da base 55c4c9f e das alterações locais que deram origem ao commit 16c8513. Foi depois submetido no PR #283. Não foi regenerado nesta conversão documental. A observação do Revisor sobre a base antiga continua por resolver.
+- ZIP: `m4-frontend-web-fontes-v01.zip`; hash no ficheiro `.sha256` adjacente.
+- Fontes expandidas: ficheiros versionados de `src/frontend`, copiados sem alterações de conteúdo.
+- Origem e integridade: `m4-fontes-origem-v01.json` e `m4-fontes-manifesto-sha256.txt`.
+- Utilização: `m4-fontes-instrucoes-v01.txt` e README das fontes.
 
-## ARQUIVO
+Extrair o ZIP para uma pasta nova. São preservados os caminhos `src/frontend` e os ficheiros de configuração da raiz. Configurar a API conforme o Manual de Instalação v02.
 
-m4-frontend-web-fontes-v01.zip SHA-256: 7ddc36b2ef9a94cc2e37b24954eff5ebf34bbf181974e1242bc79be56c55ac77 O manifesto interno permite verificar a integridade dos conteúdos, não a sua atualidade nem aprovação.
-
-## UTILIZAÇÃO
-
-Extrair os caminhos relativos à raiz do repositório numa pasta nova. Configurar o ambiente seguindo o README das fontes.
-
-## LIMITES
-
-Não são incluídos ficheiros privados de configuração, palavras-passe ou pastas de compilação. A configuração de ligação e a chave JWT incluídas nas fontes do backend foram limpas. O arquivo m3-v01 foi preservado. Este pacote não constitui aprovação ou homologação.
+As evidências e relatórios da I125/I126 permanecem como registo histórico; esta sincronização não declara novas execuções nem altera as limitações conhecidas da entrega.

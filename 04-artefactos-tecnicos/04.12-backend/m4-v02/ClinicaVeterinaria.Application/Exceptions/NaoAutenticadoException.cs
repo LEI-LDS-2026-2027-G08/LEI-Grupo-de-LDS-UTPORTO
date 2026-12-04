@@ -1,9 +1,5 @@
 namespace ClinicaVeterinaria.Application.Exceptions;
 
-public sealed class NaoAutenticadoException : Exception
+public sealed class NaoAutenticadoException(string message) : Exception(message)
 {
-    public NaoAutenticadoException(string message)
-        : base(message)
-    {
-    }
 }

@@ -7,7 +7,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ClinicaVeterinaria.Infrastructure;
 
-public sealed class AnimaisService : IAnimaisService
+public sealed class AnimaisService(
+    ClinicaDbContext db,
+    TimeProvider relogio) : IAnimaisService
 {
     private const string MensagemAnimalNaoEncontrado =
         "O animal indicado não existe.";
@@ -18,16 +20,8 @@ public sealed class AnimaisService : IAnimaisService
     private const string MensagemClienteNaoEncontrado =
         "O cliente indicado não existe.";
 
-    private readonly ClinicaDbContext _db;
-    private readonly TimeProvider _relogio;
-
-    public AnimaisService(
-        ClinicaDbContext db,
-        TimeProvider relogio)
-    {
-        _db = db;
-        _relogio = relogio;
-    }
+    private readonly ClinicaDbContext _db = db;
+    private readonly TimeProvider _relogio = relogio;
 
     public async Task<PaginaResultados<ResumoAnimal>> PesquisarAsync(
         PesquisaAnimais filtro)
@@ -177,31 +171,8 @@ public sealed class AnimaisService : IAnimaisService
 
         ValidarDadosAdministrativos(pedido);
 
-        var clienteExiste = await _db.Clientes
-            .AnyAsync(c => c.Id == pedido.ClienteId);
-
-        if (!clienteExiste)
-        {
-            throw new NaoEncontradoException(MensagemClienteNaoEncontrado);
-        }
-
-        var especie = await _db.Especies
-            .FirstOrDefaultAsync(e => e.Nome == pedido.Especie.Trim())
-            ?? throw new ValidacaoException("A espécie indicada não existe.");
-
-        int? racaId = null;
-
-        if (!string.IsNullOrWhiteSpace(pedido.Raca))
-        {
-            var raca = await _db.Racas
-                .FirstOrDefaultAsync(r =>
-                    r.EspecieId == especie.Id
-                    && r.Nome == pedido.Raca.Trim())
-                ?? throw new ValidacaoException(
-                    "A raça indicada não existe para a espécie selecionada.");
-
-            racaId = raca.Id;
-        }
+        var (especie, racaId) = await ObterEspecieERacaAsync(
+            pedido.ClienteId, pedido.Especie, pedido.Raca);
 
         var agora = Agora();
 
@@ -235,31 +206,8 @@ public sealed class AnimaisService : IAnimaisService
 
         ValidarDadosAdministrativos(pedido);
 
-        var clienteExiste = await _db.Clientes
-            .AnyAsync(c => c.Id == pedido.ClienteId);
-
-        if (!clienteExiste)
-        {
-            throw new NaoEncontradoException(MensagemClienteNaoEncontrado);
-        }
-
-        var especie = await _db.Especies
-            .FirstOrDefaultAsync(e => e.Nome == pedido.Especie.Trim())
-            ?? throw new ValidacaoException("A espécie indicada não existe.");
-
-        int? racaId = null;
-
-        if (!string.IsNullOrWhiteSpace(pedido.Raca))
-        {
-            var raca = await _db.Racas
-                .FirstOrDefaultAsync(r =>
-                    r.EspecieId == especie.Id
-                    && r.Nome == pedido.Raca.Trim())
-                ?? throw new ValidacaoException(
-                    "A raça indicada não existe para a espécie selecionada.");
-
-            racaId = raca.Id;
-        }
+        var (especie, racaId) = await ObterEspecieERacaAsync(
+            pedido.ClienteId, pedido.Especie, pedido.Raca);
 
         paciente.ClienteId = pedido.ClienteId;
         paciente.Nome = pedido.Nome.Trim();
@@ -402,4 +350,37 @@ public sealed class AnimaisService : IAnimaisService
             agora.Ticks - (agora.Ticks % TimeSpan.TicksPerSecond),
             DateTimeKind.Utc);
     }
+
+    private async Task<(ClinicaVeterinaria.Domain.Entities.Especie Especie, int? RacaId)>
+        ObterEspecieERacaAsync(int? clienteId, string nomeEspecie, string? nomeRaca)
+    {
+        var clienteExiste = await _db.Clientes
+            .AnyAsync(c => c.Id == clienteId);
+
+        if (!clienteExiste)
+        {
+            throw new NaoEncontradoException(MensagemClienteNaoEncontrado);
+        }
+
+        var especie = await _db.Especies
+            .FirstOrDefaultAsync(e => e.Nome == nomeEspecie.Trim())
+            ?? throw new ValidacaoException("A espécie indicada não existe.");
+
+        int? racaId = null;
+
+        if (!string.IsNullOrWhiteSpace(nomeRaca))
+        {
+            var raca = await _db.Racas
+                .FirstOrDefaultAsync(r =>
+                    r.EspecieId == especie.Id
+                    && r.Nome == nomeRaca.Trim())
+                ?? throw new ValidacaoException(
+                    "A raça indicada não existe para a espécie selecionada.");
+
+            racaId = raca.Id;
+        }
+
+        return (especie, racaId);
+    }
+
 }

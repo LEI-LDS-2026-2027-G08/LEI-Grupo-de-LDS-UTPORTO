@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuites tests="30" failures="0" errors="0" skipped="0" time="0.000" timestamp="2026-12-02T21:19:14" hostname="localhost">
+  <testsuite name="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" tests="18" failures="0" errors="0" skipped="0" time="153.710" timestamp="2026-12-02T21:19:14" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="ST-MOB-F001-01" classname="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" time="11.505" />
+    <testcase name="ST-MOB-F001-02" classname="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" time="10.083" />
+    <testcase name="ST-MOB-F001-03" classname="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" time="7.147" />
+    <testcase name="ST-MOB-F001-04" classname="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" time="7.046" />
+    <testcase name="ST-MOB-F002-01" classname="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" time="7.808" />
+    <testcase name="ST-MOB-F002-02" classname="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" time="8.502" />
+    <testcase name="ST-MOB-F002-03" classname="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" time="8.031" />
+    <testcase name="ST-MOB-F002-04" classname="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" time="8.144" />
+    <testcase name="ST-MOB-F003-01" classname="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" time="7.929" />
+    <testcase name="ST-MOB-F003-02" classname="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" time="7.881" />
+    <testcase name="ST-MOB-F003-03" classname="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" time="8.388" />
+    <testcase name="ST-MOB-F003-04" classname="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" time="9.668" />
+    <testcase name="ST-MOB-F003-05" classname="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" time="9.736" />
+    <testcase name="ST-MOB-F003-06" classname="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" time="7.875" />
+    <testcase name="ST-MOB-F006-01" classname="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" time="8.883" />
+    <testcase name="ST-MOB-F006-02" classname="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" time="8.062" />
+    <testcase name="ST-MOB-F006-03" classname="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" time="9.354" />
+    <testcase name="ST-MOB-F006-04" classname="pt.ipp.estg.g08.clinica.sistema.FluxosClienteSistemaTest" time="7.668" />
+  </testsuite>
+  <testsuite name="pt.ipp.estg.g08.clinica.sistema.FluxosTransversaisSistemaTest" tests="12" failures="0" errors="0" skipped="0" time="101.719" timestamp="2026-12-02T21:19:14" hostname="localhost">
+    <properties>
+      <property name="device" value="emulator-5554" />
+    </properties>
+    <testcase name="ST-MOB-TRV-01" classname="pt.ipp.estg.g08.clinica.sistema.FluxosTransversaisSistemaTest" time="10.778" />
+    <testcase name="ST-MOB-TRV-02" classname="pt.ipp.estg.g08.clinica.sistema.FluxosTransversaisSistemaTest" time="9.620" />
+    <testcase name="ST-MOB-TRV-03" classname="pt.ipp.estg.g08.clinica.sistema.FluxosTransversaisSistemaTest" time="8.846" />
+    <testcase name="ST-MOB-TRV-04" classname="pt.ipp.estg.g08.clinica.sistema.FluxosTransversaisSistemaTest" time="9.471" />
+    <testcase name="ST-MOB-TRV-05" classname="pt.ipp.estg.g08.clinica.sistema.FluxosTransversaisSistemaTest" time="7.238" />
+    <testcase name="ST-MOB-TRV-06" classname="pt.ipp.estg.g08.clinica.sistema.FluxosTransversaisSistemaTest" time="7.620" />
+    <testcase name="ST-MOB-TRV-07" classname="pt.ipp.estg.g08.clinica.sistema.FluxosTransversaisSistemaTest" time="7.229" />
+    <testcase name="ST-MOB-F001-05" classname="pt.ipp.estg.g08.clinica.sistema.FluxosTransversaisSistemaTest" time="12.819" />
+    <testcase name="ST-MOB-F001-06" classname="pt.ipp.estg.g08.clinica.sistema.FluxosTransversaisSistemaTest" time="7.582" />
+    <testcase name="ST-MOB-F001-07" classname="pt.ipp.estg.g08.clinica.sistema.FluxosTransversaisSistemaTest" time="7.084" />
+    <testcase name="ST-MOB-F001-08" classname="pt.ipp.estg.g08.clinica.sistema.FluxosTransversaisSistemaTest" time="6.016" />
+    <testcase name="ST-MOB-F001-09" classname="pt.ipp.estg.g08.clinica.sistema.FluxosTransversaisSistemaTest" time="7.416" />
+  </testsuite>
+</testsuites>

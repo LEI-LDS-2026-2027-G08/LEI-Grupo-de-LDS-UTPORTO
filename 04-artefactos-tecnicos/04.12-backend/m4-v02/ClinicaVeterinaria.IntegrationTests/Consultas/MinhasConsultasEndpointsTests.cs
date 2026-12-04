@@ -17,8 +17,8 @@ namespace ClinicaVeterinaria.IntegrationTests.Consultas;
 /// Mia (M2 Cancelada); Maria tem Kiko (M3 Confirmada). Como as datas da I061 são fixas, cada teste
 /// acrescenta marcações relativas ao instante atual, para não depender do dia em que corre.
 /// </summary>
-public sealed class MinhasConsultasEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class MinhasConsultasEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailJoao = "cliente.joao@clinica-g08.test";
@@ -29,11 +29,6 @@ public sealed class MinhasConsultasEndpointsTests :
     private static readonly string[] EstadosFuturos = ["Pendente", "Confirmada"];
 
     private static readonly string[] CamposPermitidos = ["animal", "dataHora", "estado", "id", "veterinario"];
-
-    public MinhasConsultasEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     [Fact(DisplayName = "IT-EP030-01 — tipo=futuras devolve só as marcações futuras do Cliente, por data crescente")]
     public async Task FuturasSoDoCliente()

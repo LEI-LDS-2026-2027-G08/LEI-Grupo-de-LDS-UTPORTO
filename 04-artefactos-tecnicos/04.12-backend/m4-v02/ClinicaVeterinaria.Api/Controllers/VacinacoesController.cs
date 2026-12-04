@@ -20,17 +20,12 @@ namespace ClinicaVeterinaria.Api.Controllers;
 [Route("animais/{id:int}/vacinacoes")]
 [Produces("application/json")]
 [Authorize(Policy = PoliticasAutorizacao.Veterinario)]
-public sealed class VacinacoesController : ControllerBase
+public sealed class VacinacoesController(IVacinacoesService vacinacoesService) : ControllerBase
 {
     private const string MensagemSemVeterinario =
         "O utilizador autenticado não está associado a um Veterinário.";
 
-    private readonly IVacinacoesService _vacinacoesService;
-
-    public VacinacoesController(IVacinacoesService vacinacoesService)
-    {
-        _vacinacoesService = vacinacoesService;
-    }
+    private readonly IVacinacoesService _vacinacoesService = vacinacoesService;
 
     /// <summary>EP-042 — Consultar boletim do paciente (web).</summary>
     /// <remarks>

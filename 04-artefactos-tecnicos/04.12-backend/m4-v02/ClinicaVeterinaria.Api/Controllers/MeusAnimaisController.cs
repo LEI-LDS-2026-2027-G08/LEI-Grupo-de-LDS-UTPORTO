@@ -13,14 +13,9 @@ namespace ClinicaVeterinaria.Api.Controllers;
 /// </summary>
 [Route("me/animais")]
 [Produces("application/json")]
-public sealed class MeusAnimaisController : ClienteAutenticadoControllerBase
+public sealed class MeusAnimaisController(IAnimaisService animaisService) : ClienteAutenticadoControllerBase
 {
-    private readonly IAnimaisService _animaisService;
-
-    public MeusAnimaisController(IAnimaisService animaisService)
-    {
-        _animaisService = animaisService;
-    }
+    private readonly IAnimaisService _animaisService = animaisService;
 
     /// <summary>EP-019 — Listar os meus animais (Cliente).</summary>
     /// <response code="200">Animais da conta do Cliente autenticado; lista vazia se não tiver animais.</response>

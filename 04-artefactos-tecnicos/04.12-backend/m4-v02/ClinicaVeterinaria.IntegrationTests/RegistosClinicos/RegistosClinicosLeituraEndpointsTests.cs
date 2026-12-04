@@ -24,8 +24,8 @@ namespace ClinicaVeterinaria.IntegrationTests.RegistosClinicos;
 /// ao Bobi uma consulta Realizada do vet.bruno a 2026-09-02 com registo (a base é reposta antes de
 /// cada teste).
 /// </remarks>
-public sealed class RegistosClinicosLeituraEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class RegistosClinicosLeituraEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailVetAna = "vet.ana@clinica-g08.test";
@@ -38,11 +38,6 @@ public sealed class RegistosClinicosLeituraEndpointsTests :
 
     // 2026-09-02 09:00 em Lisboa (hora de verão, UTC+1).
     private static readonly DateTime InicioSetembro = new(2026, 9, 2, 8, 0, 0);
-
-    public RegistosClinicosLeituraEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     // ----- EP-033 — Consultar registo clínico -----
     [Fact(DisplayName = "IT-EP033-01 — o Veterinário consulta o registo da M1: 200 com notas, diagnóstico, tratamentos e prescrições")]

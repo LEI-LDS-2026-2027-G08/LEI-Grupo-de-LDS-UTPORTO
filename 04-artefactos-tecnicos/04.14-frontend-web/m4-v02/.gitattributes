@@ -1,0 +1,4 @@
+# I142: finais de linha LF em todos os ficheiros de texto do frontend web, também
+# no Windows, para que o Prettier (format:check) dê o mesmo resultado no computador
+# de cada elemento e na pipeline. Os ficheiros binários são detetados pelo Git.
+* text=auto eol=lf

@@ -14,18 +14,13 @@ namespace ClinicaVeterinaria.IntegrationTests.Animais;
 /// I070 — /me/animais (EP-019, EP-020). Dados de demonstração da I061:
 /// João tem Bobi e Mia, Maria tem Kiko e Rui tem Luna (sem data de nascimento nem peso).
 /// </summary>
-public sealed class MeusAnimaisEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class MeusAnimaisEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailJoao = "cliente.joao@clinica-g08.test";
     private const string EmailMaria = "cliente.maria@clinica-g08.test";
     private const string EmailRui = "cliente.rui@clinica-g08.test";
-
-    public MeusAnimaisEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     [Fact(DisplayName = "IT-EP019-01 — lista só os animais do Cliente autenticado, por nome")]
     public async Task ListaSoOsAnimaisDoClienteAutenticado()

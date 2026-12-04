@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.features.animais.AnimaisViewModelTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:29.203Z" hostname="runnervm3lb7s" time="1.502">
+  <properties/>
+  <testcase name="erro do servidor mostra a mensagem em portugues sem detalhes tecnicos" classname="pt.ipp.estg.g08.clinica.features.animais.AnimaisViewModelTest" time="1.456"/>
+  <testcase name="sem ligacao mostra o erro e Tentar novamente volta a pedir" classname="pt.ipp.estg.g08.clinica.features.animais.AnimaisViewModelTest" time="0.021"/>
+  <testcase name="ao abrir pede a lista e mostra os animais do Cliente" classname="pt.ipp.estg.g08.clinica.features.animais.AnimaisViewModelTest" time="0.005"/>
+  <testcase name="sem animais o estado e Vazio (UC08 A1)" classname="pt.ipp.estg.g08.clinica.features.animais.AnimaisViewModelTest" time="0.007"/>
+  <testcase name="enquanto espera pela API o estado e ACarregar e pedidos repetidos sao ignorados" classname="pt.ipp.estg.g08.clinica.features.animais.AnimaisViewModelTest" time="0.013"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[WARNING: A Java agent has been loaded dynamically (/home/runner/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.18.2/62f38a6faf7f069d661b79a07d566f504b0b20c4/byte-buddy-agent-1.18.2.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>

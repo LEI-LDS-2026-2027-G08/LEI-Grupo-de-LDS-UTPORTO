@@ -15,7 +15,10 @@ namespace ClinicaVeterinaria.Infrastructure;
 /// EP-008). Só são consideradas as contas com registo em <c>Funcionario</c>; as
 /// contas de Cliente são geridas em EP-011 a EP-014.
 /// </summary>
-public sealed class UtilizadoresService : IUtilizadoresService
+public sealed class UtilizadoresService(
+    ClinicaDbContext db,
+    IPasswordHasher<Utilizador> passwordHasher,
+    TimeProvider relogio) : IUtilizadoresService
 {
     private const string MensagemNaoEncontrado = "A conta de funcionário indicada não existe.";
     private const string MensagemEmailRegistado = "Já existe uma conta registada com este e-mail.";
@@ -28,19 +31,9 @@ public sealed class UtilizadoresService : IUtilizadoresService
 
     private static readonly IReadOnlyList<string> Estados = [EstadosUtilizador.Ativo, EstadosUtilizador.Bloqueado];
 
-    private readonly ClinicaDbContext _db;
-    private readonly IPasswordHasher<Utilizador> _passwordHasher;
-    private readonly TimeProvider _relogio;
-
-    public UtilizadoresService(
-        ClinicaDbContext db,
-        IPasswordHasher<Utilizador> passwordHasher,
-        TimeProvider relogio)
-    {
-        _db = db;
-        _passwordHasher = passwordHasher;
-        _relogio = relogio;
-    }
+    private readonly ClinicaDbContext _db = db;
+    private readonly IPasswordHasher<Utilizador> _passwordHasher = passwordHasher;
+    private readonly TimeProvider _relogio = relogio;
 
     public async Task<PaginaResultados<ResumoUtilizador>> ListarAsync(PesquisaUtilizadores filtro)
     {

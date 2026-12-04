@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pt.ipp.estg.g08.clinica.core.storage.TokenStorageCifradoTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-01T16:41:20.159Z" hostname="runnervm3lb7s" time="0.028">
+  <properties/>
+  <testcase name="guardar de novo substitui a sessao anterior" classname="pt.ipp.estg.g08.clinica.core.storage.TokenStorageCifradoTest" time="0.012"/>
+  <testcase name="sem sessao guardada devolve null" classname="pt.ipp.estg.g08.clinica.core.storage.TokenStorageCifradoTest" time="0.002"/>
+  <testcase name="o token nunca fica em texto simples" classname="pt.ipp.estg.g08.clinica.core.storage.TokenStorageCifradoTest" time="0.002"/>
+  <testcase name="dados cifrados com outra chave sao tratados como sem sessao e apagados" classname="pt.ipp.estg.g08.clinica.core.storage.TokenStorageCifradoTest" time="0.003"/>
+  <testcase name="guardar e obter devolve a mesma sessao" classname="pt.ipp.estg.g08.clinica.core.storage.TokenStorageCifradoTest" time="0.003"/>
+  <testcase name="limpar remove todos os dados de autenticacao" classname="pt.ipp.estg.g08.clinica.core.storage.TokenStorageCifradoTest" time="0.003"/>
+  <testcase name="dados corrompidos sao tratados como sem sessao e apagados" classname="pt.ipp.estg.g08.clinica.core.storage.TokenStorageCifradoTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

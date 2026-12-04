@@ -1,0 +1,7 @@
+
+> frontend@0.0.0 format:check
+> prettier --check .
+
+Checking formatting...
+[warn] src/falha-provocada-i142.ts
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.

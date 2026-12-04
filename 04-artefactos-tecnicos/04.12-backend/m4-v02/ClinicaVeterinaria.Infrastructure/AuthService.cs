@@ -15,7 +15,12 @@ namespace ClinicaVeterinaria.Infrastructure;
 /// Autenticação (EP-001, EP-003), fim de sessão com revogação do token (EP-002, I064)
 /// e validação da sessão em cada pedido autenticado.
 /// </summary>
-public sealed class AuthService : IAuthService
+public sealed class AuthService(
+    ClinicaDbContext db,
+    IPasswordHasher<Utilizador> passwordHasher,
+    IJwtTokenService jwtTokenService,
+    ILogger<AuthService> logger,
+    TimeProvider relogio) : IAuthService
 {
     private const string MensagemCredenciaisInvalidas = "Credenciais inválidas.";
     private const string MensagemSessaoInvalida = "A sessão já não é válida. Inicie sessão novamente.";
@@ -44,25 +49,11 @@ public sealed class AuthService : IAuthService
             new EventId(3003, "SessaoTerminada"),
             "Sessão terminada pelo utilizador {UtilizadorId}; o token fica revogado até expirar");
 
-    private readonly ClinicaDbContext _db;
-    private readonly IPasswordHasher<Utilizador> _passwordHasher;
-    private readonly IJwtTokenService _jwtTokenService;
-    private readonly ILogger<AuthService> _logger;
-    private readonly TimeProvider _relogio;
-
-    public AuthService(
-        ClinicaDbContext db,
-        IPasswordHasher<Utilizador> passwordHasher,
-        IJwtTokenService jwtTokenService,
-        ILogger<AuthService> logger,
-        TimeProvider relogio)
-    {
-        _db = db;
-        _passwordHasher = passwordHasher;
-        _jwtTokenService = jwtTokenService;
-        _logger = logger;
-        _relogio = relogio;
-    }
+    private readonly ClinicaDbContext _db = db;
+    private readonly IPasswordHasher<Utilizador> _passwordHasher = passwordHasher;
+    private readonly IJwtTokenService _jwtTokenService = jwtTokenService;
+    private readonly ILogger<AuthService> _logger = logger;
+    private readonly TimeProvider _relogio = relogio;
 
     public async Task<SessaoIniciada> LoginAsync(Credenciais pedido)
     {
