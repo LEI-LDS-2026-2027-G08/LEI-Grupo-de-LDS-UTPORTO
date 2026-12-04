@@ -112,7 +112,7 @@ Passos: como Rececionista, consultar disponibilidade e mudar Veterinário/perío
 
 ## LOCALIZAÇÃO DAS EVIDÊNCIAS
 
-Os caminhos evidencias/... acima são internos ao ficheiro m4-i125-evidencias-v01.zip, nesta mesma pasta. As capturas manuais anexadas pelo Executor estão no PR: https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/pull/283 O roteiro dos restantes fluxos e resultados está em [m4-i125-roteiro-resultados-v01.md](m4-i125-roteiro-resultados-v01.md).
+Os caminhos evidencias/... acima estão disponíveis na pasta evidencias/, extraídos sem alterações do antigo arquivo m4-i125-evidencias-v01.zip. As capturas manuais anexadas pelo Executor estão no PR: https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/pull/283 O roteiro dos restantes fluxos e resultados está em [m4-i125-roteiro-resultados-v01.md](m4-i125-roteiro-resultados-v01.md).
 
 ## ESTADO DA ENTREGA
 

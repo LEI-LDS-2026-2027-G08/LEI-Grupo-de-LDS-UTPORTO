@@ -1,0 +1,8 @@
+{
+  "status": 422,
+  "corpo": {
+    "code": 422,
+    "message": "Não foi possível processar os dados fornecidos.",
+    "detail": "O veterinário já tem uma marcação que se sobrepõe a esse horário."
+  }
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "etapa": "edicao-clinica",
+    "registoId": 1002,
+    "tratamentos": 1,
+    "prescricoes": 1,
+    "sessaoRestaurada": true
+  },
+  {
+    "etapa": "auxiliar-tratamentos-prescricoes",
+    "leitura": true
+  }
+]
