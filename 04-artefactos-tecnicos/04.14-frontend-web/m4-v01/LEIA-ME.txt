@@ -1,0 +1,2 @@
+I125, execução local de 22/11/2026. Consultar roteiro para distinguir API real
+e falhas simuladas. Revisão/auditoria ainda não concluídas.

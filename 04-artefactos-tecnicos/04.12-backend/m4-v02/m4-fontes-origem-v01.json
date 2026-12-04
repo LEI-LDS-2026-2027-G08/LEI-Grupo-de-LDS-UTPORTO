@@ -5,7 +5,6 @@
   "pasta_origem": "src/backend",
   "arvore_git": "1ac5c3d1e0f7574a85c47e4545999e0c7aca4754",
   "ficheiros_fontes": 344,
-  "zip": "m4-backend-fontes-v02.zip",
   "zip_sha256": "04e184e0f099f520d17249f455620b5f147927c90467b632f347d98642ea19ce",
   "ficheiros_zip": 346,
   "configuracao_raiz_zip": [
@@ -15,5 +14,9 @@
   "conteudos_fontes": "Todos os ficheiros versionados da pasta de origem; conteúdos binariamente idênticos ao commit indicado.",
   "evidencias_historicas": "Documentos, imagens e manifestos I125/I126/I127/I137/I138 preservados; não são apresentados como novas execuções.",
   "verificacao": "Integridade ZIP e comparação de todos os ficheiros com git show do commit de origem; comparação da pasta expandida com a mesma origem.",
-  "compilacao_testes": "Não repetidos nesta sincronização; código e testes copiados do commit publicado, sem alteração."
+  "compilacao_testes": "Não repetidos nesta sincronização; código e testes copiados do commit publicado, sem alteração.",
+  "arquivo_zip_original": "m4-backend-fontes-v02.zip",
+  "arquivo_zip_incluido_na_entrega": false,
+  "pasta_arquivo_original_extraido": "m4-backend-fontes-v02-extraido",
+  "nota_extracao": "Conteúdo do arquivo original preservado em pasta; SHA-256 do ZIP mantido apenas como referência histórica."
 }

@@ -1,0 +1,50 @@
+[
+  {
+    "conta": "Admin",
+    "status": 200,
+    "rota": "/clientes",
+    "texto": "Clínica Veterinária\nAdministração (demonstração) · Administrador\nTerminar sessão\nClientes\nFuncionários\nClínica e horários\nClientes\nNovo cliente\nPesquisar (nome, NIF, telefone ou e-mail)\nPesquisar\nNome\tNIF\tTelefone\tE-mail\tAnimais\tAções\nJoão Costa (demonstração)\t210000015\t960000001\tcliente.joao@clinica-g08.test\t2\tVer / editar\nMaria Silva (demonstração)\t210000023\t960000002\tcliente.maria@clinica-g08.test\t1\tVer / editar\nRui Santos (demonstração)\t—\t960000003\tcliente.rui@clinica-g08.test\t1\tVer / editar\nTeste I125 3014066\t—\t912345678\ti125.3014066@clinica-g08.test\t1\tVer / editar\nAnterior\nPágina 1 de 1 · 4 clientes\nSeguinte"
+  },
+  {
+    "conta": "Receção",
+    "status": 200,
+    "rota": "/agenda",
+    "texto": "Clínica Veterinária\nRita Rececionista (demonstração) · Rececionista\nTerminar sessão\nAgenda\nPacientes\nClientes\nAgenda\nNova marcação\nDia\nVeterinário\nTodos\nDr. Bruno Veterinário (demonstração)\nDra. Ana Veterinária (demonstração)\nEstado\nTodos\nPendente\nConfirmada\nRealizada\nCancelada\nDia anterior\nHoje\nDia seguinte\ndomingo, 22/11/2026\n\nNão há marcações neste dia com estes filtros."
+  },
+  {
+    "conta": "Veterinária Ana",
+    "status": 200,
+    "rota": "/agenda",
+    "texto": "Clínica Veterinária\nDra. Ana Veterinária (demonstração) · Veterinário\nTerminar sessão\nAgenda\nPacientes\nAgenda\n\nMostra só as consultas que lhe estão atribuídas.\n\nDia\nEstado\nTodos\nPendente\nConfirmada\nRealizada\nCancelada\nDia anterior\nHoje\nDia seguinte\ndomingo, 22/11/2026\n\nNão há marcações neste dia com estes filtros."
+  },
+  {
+    "conta": "Veterinário Bruno",
+    "status": 200,
+    "rota": "/agenda",
+    "texto": "Clínica Veterinária\nDr. Bruno Veterinário (demonstração) · Veterinário\nTerminar sessão\nAgenda\nPacientes\nAgenda\n\nMostra só as consultas que lhe estão atribuídas.\n\nDia\nEstado\nTodos\nPendente\nConfirmada\nRealizada\nCancelada\nDia anterior\nHoje\nDia seguinte\ndomingo, 22/11/2026\n\nNão há marcações neste dia com estes filtros."
+  },
+  {
+    "conta": "Auxiliar Carla",
+    "status": 200,
+    "rota": "/preparacao",
+    "texto": "Clínica Veterinária\nCarla Auxiliar (com apoio) · Auxiliar veterinário\nTerminar sessão\nPreparação de consultas\nPreparação de consultas\nDia\nEstado\nTodos\nPendente\nConfirmada\nRealizada\nCancelada\nDia anterior\nDia seguinte\n\ndomingo, 22/11/2026\n\nNão há consultas neste dia com estes filtros."
+  },
+  {
+    "conta": "Auxiliar Diogo",
+    "status": 200,
+    "rota": "/preparacao",
+    "texto": "Clínica Veterinária\nDiogo Auxiliar (sem apoio) · Auxiliar veterinário\nTerminar sessão\nPreparação de consultas\nPreparação de consultas\nDia\nEstado\nTodos\nPendente\nConfirmada\nRealizada\nCancelada\nDia anterior\nDia seguinte\n\ndomingo, 22/11/2026\n\nNão há consultas neste dia com estes filtros."
+  },
+  {
+    "conta": "Cliente João",
+    "status": 200,
+    "rota": "/login",
+    "texto": "Iniciar sessão\nOs Clientes não têm acesso à aplicação web. Utilize a aplicação móvel.\nEmail\nPalavra-passe\nEntrar"
+  },
+  {
+    "conta": "Rececionista Bloqueado",
+    "status": 403,
+    "rota": "/login",
+    "texto": "Iniciar sessão\nEsta conta está bloqueada. Contacte o administrador da clínica.\nEmail\nPalavra-passe\nEntrar"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "etapa": "auxiliar-sem-apoio",
+    "status": 403
+  },
+  {
+    "etapa": "auxiliar-acesso-clinico",
+    "diagnosticoVisivel": false,
+    "notasClinicasVisiveis": false
+  },
+  {
+    "etapa": "rota-sem-permissao",
+    "perfil": "Rececionista",
+    "rota": "/funcionarios"
+  },
+  {
+    "etapa": "registo-duplicado",
+    "status": 409,
+    "corpo": {
+      "code": 409,
+      "message": "Conflito ao processar o pedido.",
+      "detail": "A consulta já tem registo clínico. Para o alterar, use PUT /registos-clinicos/{id}."
+    }
+  },
+  {
+    "etapa": "logout",
+    "protegido": true
+  }
+]

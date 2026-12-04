@@ -1,0 +1,38 @@
+{
+  "data": "2026-11-22",
+  "backendUnitarios": {
+    "passaram": 751,
+    "falharam": 0,
+    "ignorados": 0
+  },
+  "backendIntegracao": {
+    "passaram": 470,
+    "falharam": 0,
+    "ignorados": 0
+  },
+  "frontend": {
+    "passaram": 316,
+    "falharam": 0
+  },
+  "playwrightChromium": {
+    "passaram": 2
+  },
+  "falhasSimuladasLeitura": 28,
+  "falhasSimuladasGravacao": 16,
+  "compilacaoBackendRelease": "0 erros, 0 avisos",
+  "compilacaoFrontend": "aprovada",
+  "lintFrontend": "aprovado",
+  "swaggerRespostasPorPerfil": "anyOf validado na API em execução",
+  "commit": false,
+  "push": false,
+  "pullRequest": false,
+  "defeitosGitHub": [
+    281,
+    282
+  ],
+  "pendenciasFormais": [
+    "revisão independente",
+    "auditoria",
+    "registo/autorização documental aplicável ao contrato"
+  ]
+}
