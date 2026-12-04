@@ -1,18 +1,10 @@
-name: Mobile — testes de sistema I137
+name: Mobile — testes de sistema (I137 e I138)
 
+# I143: workflow reutilizável, chamado pelo job «Testes de sistema» de mobile-ci.yml
+# (que decide quando corre e junta o resultado ao «Resultado da pipeline mobile»).
+# Também pode ser executado à mão (Actions → Run workflow).
 on:
-  pull_request:
-    branches: [develop]
-    paths:
-      - "src/frontend-mobile/**"
-      - "src/backend/**"
-      - ".github/workflows/mobile-sistema.yml"
-  push:
-    branches: [develop]
-    paths:
-      - "src/frontend-mobile/**"
-      - "src/backend/**"
-      - ".github/workflows/mobile-sistema.yml"
+  workflow_call:
   workflow_dispatch:
 
 permissions:
@@ -21,7 +13,7 @@ permissions:
 jobs:
   sistema:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - name: Obter código
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -1,0 +1,120 @@
+{
+    "$schema" : "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+    "version" : "2.1.0",
+    "runs" : [
+        {
+            "tool": {
+                "driver": {
+                    "name": "Android Lint",
+                    "fullName": "Android Lint (in gradle)",
+                    "version": "9.4.1",
+                    "semanticVersion": "9.4.1",
+                    "organization": "Google",
+                    "informationUri": "https://developer.android.com/studio/write/lint",
+                    "fullDescription": {
+                        "text": "Static analysis originally for Android source code but now performing general analysis"
+                    },
+                    "language": "en-US",
+                    "rules": [
+                        {
+                            "id": "SyntheticAccessor",
+                            "shortDescription": {
+                                "text": "Synthetic Accessor"
+                            },
+                            "fullDescription": {
+                                "text": "A private inner class which is accessed from the outer class will force the compiler to insert a synthetic accessor; this means that you are causing extra overhead. This is not important in small projects, but is important for large apps running up against the 64K method handle limit, and especially for libraries where you want to make sure your library is as small as possible for the cases where your library is used in an app running up against the 64K limit.",
+                                "markdown": "A private inner class which is accessed from the outer class will force the compiler to insert a synthetic accessor; this means that you are causing extra overhead. This is not important in small projects, but is important for large apps running up against the 64K method handle limit, and especially for **libraries** where you want to make sure your library is as small as possible for the cases where your library is used in an app running up against the 64K limit."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 90
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Performance"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            "originalUriBaseIds": {
+                "%SRCROOT%": {
+                    "uri": "file:///C:/LDS/LEI-Grupo-de-LDS-UTPORTO/src/frontend-mobile/"
+                }
+            },
+            "results": [
+                {
+                    "ruleId": "SyntheticAccessor",
+                    "ruleIndex": 0,
+                    "message": {
+                        "text": "Access to private method aguardar of class ApiClientKt requires synthetic accessor",
+                        "markdown": "Access to `private` method `aguardar` of class `ApiClientKt` requires synthetic accessor"
+                    },
+                    "level": "error",
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "app/src/main/java/pt/ipp/estg/g08/clinica/core/api/ApiClient.kt"
+                                },
+                                "region": {
+                                    "startLine": 123,
+                                    "startColumn": 17,
+                                    "endLine": 123,
+                                    "endColumn": 57,
+                                    "charOffset": 4714,
+                                    "charLength": 40,
+                                    "snippet": {
+                                        "text": "httpClient.newCall(pedidoFinal).aguardar"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 121,
+                                    "endLine": 126,
+                                    "snippet": {
+                                        "text": "        val resposta =\n            try {\n                httpClient.newCall(pedidoFinal).aguardar()\n            } catch (e: IOException) {\n                // Inclui tempo esgotado (SocketTimeoutException e InterruptedIOException).\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Make internal"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "app/src/main/java/pt/ipp/estg/g08/clinica/core/api/ApiClient.kt"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 154,
+                                                "startColumn": 1,
+                                                "charOffset": 5801,
+                                                "endLine": 154,
+                                                "endColumn": 9,
+                                                "charLength": 8
+                                            },
+                                            "insertedContent": {
+                                                "text": "internal \n"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "bdb022a9c5ad273e"
+                    }
+                }
+            ]
+        }
+    ]
+}

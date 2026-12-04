@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using ClinicaVeterinaria.Application.Agenda;
 using ClinicaVeterinaria.Application.Exceptions;
 
@@ -67,4 +68,27 @@ public static class ValidadorFiltroConsultas
     private static bool ForaDosLimites(DateOnly? data) =>
         data is { } valor
         && (valor < ValidadorPeriodoDisponibilidade.DataMinima || valor > ValidadorPeriodoDisponibilidade.DataMaxima);
+
+    public static IEnumerable<ValidationResult> Validar(
+        DateOnly? dataInicio,
+        DateOnly? dataFim,
+        string? estado,
+        string campoDataFim,
+        string campoEstado)
+    {
+        var erroPeriodo = ObterErroPeriodo(dataInicio, dataFim);
+
+        if (erroPeriodo is not null)
+        {
+            yield return new ValidationResult(erroPeriodo, [campoDataFim]);
+        }
+
+        if (!EstadoValido(estado))
+        {
+            yield return new ValidationResult(
+                MensagemEstadoInvalido(estado!.Trim()),
+                [campoEstado]);
+        }
+    }
+
 }

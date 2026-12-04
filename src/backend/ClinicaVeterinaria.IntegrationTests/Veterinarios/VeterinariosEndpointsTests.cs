@@ -16,17 +16,12 @@ namespace ClinicaVeterinaria.IntegrationTests.Veterinarios;
 /// demonstração da I061. A I093 acrescentou os casos IT-EP022-05 e IT-EP022-06 da I030
 /// (horários ocupados e marcação cancelada).
 /// </summary>
-public sealed class VeterinariosEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class VeterinariosEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailVetAna = "vet.ana@clinica-g08.test";
     private const string EmailVetBruno = "vet.bruno@clinica-g08.test";
-
-    public VeterinariosEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     [Fact(DisplayName = "IT-EP021-01 — a Rececionista lista os Veterinários ativos")]
     public async Task RececionistaListaVeterinariosAtivos()

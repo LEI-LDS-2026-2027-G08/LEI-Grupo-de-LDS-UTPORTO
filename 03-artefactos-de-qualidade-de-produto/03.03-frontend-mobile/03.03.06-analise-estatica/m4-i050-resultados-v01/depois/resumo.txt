@@ -1,0 +1,4 @@
+﻿data=2026-11-30 00:58:35 +00:00
+padrao.codigo_saida=0
+padrao.duracao_s=26
+so=Microsoft Windows NT 10.0.26300.0

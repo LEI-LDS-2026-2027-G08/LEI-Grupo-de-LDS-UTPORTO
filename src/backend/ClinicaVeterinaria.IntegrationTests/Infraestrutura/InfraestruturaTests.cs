@@ -2,13 +2,8 @@ using Microsoft.Data.SqlClient;
 
 namespace ClinicaVeterinaria.IntegrationTests.Infraestrutura;
 
-public sealed class InfraestruturaTests : TesteIntegracaoBase, IClassFixture<IntegracaoFixture>
+public sealed class InfraestruturaTests(IntegracaoFixture fixture) : TesteIntegracaoBase(fixture), IClassFixture<IntegracaoFixture>
 {
-    public InfraestruturaTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
-
     [Fact(DisplayName = "I091-INF-001 — SQL Server isolado é criado, migrado e populado")]
     public async Task BaseDeDadosIsoladaECriadaComDadosDemonstracao()
     {

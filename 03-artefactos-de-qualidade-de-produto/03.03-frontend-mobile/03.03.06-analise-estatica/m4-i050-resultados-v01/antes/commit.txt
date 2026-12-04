@@ -1,0 +1,5 @@
+﻿340da71cb862b14c7d7073160c9f307ef7451eda
+340da71
+2026-11-27 23:42:17 +0000
+I054 ÔÇö Atualizar o manual de instala├º├úo e configura├º├úo para o sistemaÔÇª (#294)
+develop

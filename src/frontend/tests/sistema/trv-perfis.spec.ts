@@ -111,9 +111,11 @@ test("ST-WEB-TRV-02 — Recusar o acesso por endereço direto a rotas de outro p
       await iniciarSessao(page, conta);
       for (const rota of rotasRecusadas[conta.email]) {
         await test.step(rota, async () => {
-          // Espera que terminem os pedidos da página anterior (por exemplo,
-          // a lista que abre depois do login), para só contar os desta rota.
-          await page.waitForLoadState("networkidle");
+          // Sai da página anterior antes de começar a contar: os pedidos que
+          // ela ainda tinha em curso (por exemplo, a agenda que abre depois do
+          // login) são cancelados e não se misturam com os desta rota. A sessão
+          // fica no sessionStorage do separador e mantém-se (I131).
+          await page.goto("about:blank");
           respostas.length = 0;
           await esperarAcessoNegado(page, conta, rota);
           // Ao abrir o endereço só se confirma a sessão (EP-003): a página

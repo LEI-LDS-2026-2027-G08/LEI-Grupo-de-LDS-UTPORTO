@@ -16,8 +16,8 @@ namespace ClinicaVeterinaria.IntegrationTests.Consultas;
 /// Dados de demonstração: M3 Confirmada (vet.ana), M4 Pendente (vet.bruno), M2 Cancelada (vet.bruno),
 /// M1 Realizada com registo clínico (vet.ana).
 /// </summary>
-public sealed class ChegadaENotasPreparacaoEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class ChegadaENotasPreparacaoEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailRececao = "rececao@clinica-g08.test";
@@ -25,11 +25,6 @@ public sealed class ChegadaENotasPreparacaoEndpointsTests :
     private const string EmailVetBruno = "vet.bruno@clinica-g08.test";
     private const string EmailAuxComApoio = "aux.carla@clinica-g08.test";
     private const string EmailAuxSemApoio = "aux.diogo@clinica-g08.test";
-
-    public ChegadaENotasPreparacaoEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     // ----- EP-028 -----
     [Fact(DisplayName = "IT-EP028-01 — marcação Confirmada sem chegada devolve 200 com chegadaEm")]

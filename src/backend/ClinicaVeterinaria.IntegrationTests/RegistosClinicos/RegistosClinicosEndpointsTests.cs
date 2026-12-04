@@ -21,8 +21,8 @@ namespace ClinicaVeterinaria.IntegrationTests.RegistosClinicos;
 /// Marcações da I061 usadas: M1 (Bobi, vet.ana, Realizada, já com registo clínico), M2 (Mia,
 /// vet.bruno, Cancelada), M3 (Kiko, vet.ana, Confirmada, sem registo) e M5 (Bobi, vet.ana, Pendente).
 /// </remarks>
-public sealed class RegistosClinicosEndpointsTests :
-    TesteIntegracaoBase,
+public sealed class RegistosClinicosEndpointsTests(IntegracaoFixture fixture) :
+    TesteIntegracaoBase(fixture),
     IClassFixture<IntegracaoFixture>
 {
     private const string EmailVetAna = "vet.ana@clinica-g08.test";
@@ -32,11 +32,6 @@ public sealed class RegistosClinicosEndpointsTests :
     private static readonly DateTime InicioM2 = new(2026, 10, 20, 10, 0, 0);
     private static readonly DateTime InicioM3 = new(2026, 11, 3, 9, 0, 0);
     private static readonly DateTime InicioM5 = new(2026, 11, 5, 11, 0, 0);
-
-    public RegistosClinicosEndpointsTests(IntegracaoFixture fixture)
-        : base(fixture)
-    {
-    }
 
     // ----- EP-031 — Criar registo clínico -----
     [Fact(DisplayName = "IT-EP031-01 — cria o registo com tratamento e prescrição persistidos (201 e Location)")]

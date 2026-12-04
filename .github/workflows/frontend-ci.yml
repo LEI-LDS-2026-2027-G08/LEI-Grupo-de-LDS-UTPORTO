@@ -1,0 +1,227 @@
+# =============================================================================
+# Projeto    : Gestão de Clínica Veterinária — Grupo G08 — LDS 2026/2027
+# Issue      : I142 — Integrar a compilação, a análise estática e os testes do
+#              frontend web na pipeline
+# Ficheiro   : .github/workflows/frontend-ci.yml
+# Versão     : m4-v02 (cópia arquivada em
+#              /projeto/04-artefactos-tecnicos/04.16-ci-cd/m4-v02/workflows)
+# Finalidade : Em cada push (qualquer ramo) e em cada Pull Request para
+#              develop/main, compila o frontend web, corre o ESLint e o
+#              Prettier e executa a suite de testes de sistema Playwright
+#              (I129 a I132) contra um backend e uma base de dados criados na
+#              execução. Os resultados ficam como artefactos (30 dias) e o job
+#              «Resultado da pipeline web» junta tudo numa só verificação, para
+#              a proteção dos ramos (ver README-frontend-web.md, secção 4).
+# =============================================================================
+name: Frontend web — CI
+
+# Sem filtro de caminhos: uma verificação obrigatória que não corresse deixaria
+# o Pull Request à espera (descrição da pipeline m3, secção 3).
+on:
+  # Critério 1 da I142: em cada push (qualquer ramo, como o backend-ci.yml) e
+  # em cada Pull Request para develop/main (D1 da revisão).
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Uma execução nova cancela a anterior do mesmo ramo ou Pull Request, exceto
+# em develop e main, onde cada merge fica com a sua execução completa (M2).
+concurrency:
+  group: frontend-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/develop' && github.ref != 'refs/heads/main' }}
+
+env:
+  NODE_VERSION: "24"
+
+jobs:
+  compilacao:
+    name: 1 · Compilação (npm run build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: src/frontend
+    steps:
+      - name: Obter o código do commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Preparar o Node.js 24 LTS
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: src/frontend/package-lock.json
+      - name: Instalar as dependências (npm ci)
+        run: npm ci
+      - name: Compilação (tsc -b e vite build, zero erros)
+        run: npm run build
+      - name: Resumo da compilação
+        if: always()
+        run: |
+          {
+            echo "### Compilação do frontend web"
+            echo ""
+            echo "| Elemento | Valor |"
+            echo "|---|---|"
+            echo "| Node.js / npm | \`$(node --version)\` / \`$(npm --version)\` |"
+            echo "| Ficheiros em dist/ | $(find dist -type f 2>/dev/null | wc -l) |"
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publicar a aplicação compilada (dist/) como artefacto
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: i142-frontend-web-dist
+          path: src/frontend/dist/
+          if-no-files-found: error
+          retention-days: 30
+
+  analise:
+    name: 2 · Análise estática e formatação (ESLint e Prettier)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: src/frontend
+    steps:
+      - name: Obter o código do commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Preparar o Node.js 24 LTS
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: src/frontend/package-lock.json
+      - name: Instalar as dependências (npm ci)
+        run: npm ci
+      - name: ESLint (zero erros e zero avisos)
+        shell: bash
+        run: |
+          mkdir -p resultados-analise
+          npm run lint 2>&1 | tee resultados-analise/eslint.txt
+      - name: Prettier (format:check, sem alterações pendentes)
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          mkdir -p resultados-analise
+          npm run format:check 2>&1 | tee resultados-analise/prettier.txt
+      - name: Publicar os resultados como artefacto
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: i142-analise-estatica-web
+          path: src/frontend/resultados-analise/
+          if-no-files-found: warn
+          retention-days: 30
+
+  sistema:
+    name: 3 · Testes de sistema (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Obter o código do commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Preparar o .NET do backend
+        uses: ./.github/actions/preparar-dotnet
+      - name: Preparar o Node.js 24 LTS
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: src/frontend/package-lock.json
+      - name: Instalar as dependências (npm ci)
+        working-directory: src/frontend
+        run: npm ci
+      - name: Instalar o Chromium do Playwright
+        working-directory: src/frontend
+        shell: bash
+        # Uma segunda tentativa, porque a descarga falha às vezes por rede (M1).
+        run: npx playwright install --with-deps chromium || { sleep 20; npx playwright install --with-deps chromium; }
+      - name: Criar a base de dados e arrancar o backend desta execução
+        run: python3 .github/scripts/preparar-sistema-web.py
+      - name: Testes de sistema (npm run test:sistema, 100 % a passar)
+        working-directory: src/frontend
+        shell: bash
+        run: npm run test:sistema 2>&1 | tee resultados-sistema/consola.txt
+      - name: Resumo dos testes de sistema
+        if: ${{ !cancelled() }}
+        working-directory: src/frontend
+        shell: bash
+        run: |
+          {
+            echo "### Testes de sistema do frontend web"
+            echo ""
+            echo "| Elemento | Valor |"
+            echo "|---|---|"
+            echo "| Commit | \`${GITHUB_SHA}\` |"
+            echo "| Node.js / Playwright | \`$(node --version)\` / \`$(npx playwright --version)\` |"
+            echo "| Navegador | Chromium sem interface (Desktop Chrome) |"
+            echo ""
+            echo "| Fase e totais |"
+            echo "|---|"
+            grep -E "^=== Testes de sistema|^ +[0-9]+ (passed|failed|flaky|skipped|did not run|interrupted)" resultados-sistema/consola.txt \
+              | sed -E 's/^ +//; s/^/| /; s/$/ |/' || echo "| (sem totais: ver consola.txt) |"
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+      # A1 da auditoria inicial: limpa tudo o que é publicado (registos, traces
+      # ZIP e relatório HTML do Playwright) e confirma que não sobra nenhum valor.
+      - name: Retirar dos ficheiros publicados as palavras-passe geradas
+        if: always()
+        run: >-
+          python3 .github/scripts/preparar-sistema-web.py --limpar
+          src/frontend/resultados-sistema src/frontend/playwright-report src/frontend/test-results
+      - name: Publicar relatórios, registos e capturas das falhas como artefacto
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: i142-testes-sistema-web
+          path: |
+            src/frontend/resultados-sistema/
+            src/frontend/playwright-report/
+            src/frontend/test-results/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Parar o backend e apagar o SQL Server
+        if: always()
+        run: |
+          pkill -f "ClinicaVeterinaria.Api" || true
+          docker rm -f sql-sistema-web || true
+
+  resultado:
+    name: Resultado da pipeline web
+    if: always()
+    needs: [compilacao, analise, sistema]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Juntar o resultado das etapas
+        env:
+          COMPILACAO: ${{ needs.compilacao.result }}
+          ANALISE: ${{ needs.analise.result }}
+          SISTEMA: ${{ needs.sistema.result }}
+        run: |
+          {
+            echo "### Resultado da pipeline web"
+            echo ""
+            echo "| Etapa | Resultado |"
+            echo "|---|---|"
+            echo "| 1 · Compilação | ${COMPILACAO} |"
+            echo "| 2 · Análise estática e formatação | ${ANALISE} |"
+            echo "| 3 · Testes de sistema | ${SISTEMA} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          for resultado in "$COMPILACAO" "$ANALISE" "$SISTEMA"; do
+            if [ "$resultado" != "success" ]; then
+              echo "::error::Pelo menos uma etapa obrigatória do frontend web não passou."
+              exit 1
+            fi
+          done
+          echo "Todas as etapas do frontend web passaram."

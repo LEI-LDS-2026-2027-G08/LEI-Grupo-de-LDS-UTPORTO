@@ -10,16 +10,11 @@ namespace ClinicaVeterinaria.UnitTests.Seguranca;
 /// Duplo do <see cref="IPasswordHasher{TUser}"/> (I028, secção 4.2): devolve o resultado
 /// configurado em cada verificação e conta quantas vezes foi chamado.
 /// </summary>
-internal sealed class HasherDuplo : IPasswordHasher<Utilizador>
+internal sealed class HasherDuplo(PasswordVerificationResult resultado = PasswordVerificationResult.Success) : IPasswordHasher<Utilizador>
 {
     public const string NovoHash = "hash-novo-do-duplo";
 
-    public HasherDuplo(PasswordVerificationResult resultado = PasswordVerificationResult.Success)
-    {
-        Resultado = resultado;
-    }
-
-    public PasswordVerificationResult Resultado { get; }
+    public PasswordVerificationResult Resultado { get; } = resultado;
 
     public int Verificacoes { get; private set; }
 

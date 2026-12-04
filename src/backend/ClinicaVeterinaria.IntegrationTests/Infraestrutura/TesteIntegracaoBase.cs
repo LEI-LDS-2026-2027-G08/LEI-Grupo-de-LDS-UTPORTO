@@ -4,14 +4,9 @@ namespace ClinicaVeterinaria.IntegrationTests.Infraestrutura;
 /// Base comum dos testes de integração.
 /// Garante que cada teste começa com o mesmo estado conhecido da base de dados.
 /// </summary>
-public abstract class TesteIntegracaoBase : IAsyncLifetime
+public abstract class TesteIntegracaoBase(IntegracaoFixture fixture) : IAsyncLifetime
 {
-    protected TesteIntegracaoBase(IntegracaoFixture fixture)
-    {
-        Fixture = fixture;
-    }
-
-    protected IntegracaoFixture Fixture { get; }
+    protected IntegracaoFixture Fixture { get; } = fixture;
 
     public Task InitializeAsync()
     {

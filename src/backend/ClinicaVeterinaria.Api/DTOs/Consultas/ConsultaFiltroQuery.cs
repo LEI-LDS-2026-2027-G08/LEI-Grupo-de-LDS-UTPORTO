@@ -37,20 +37,9 @@ public class ConsultaFiltroQuery : IValidatableObject
     [Range(1, 100, ErrorMessage = "O tamanho da página deve estar entre 1 e 100.")]
     public int Tamanho { get; set; } = 20;
 
-    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
-    {
-        var erroPeriodo = ValidadorFiltroConsultas.ObterErroPeriodo(DataInicio, DataFim);
-
-        if (erroPeriodo is not null)
-        {
-            yield return new ValidationResult(erroPeriodo, [nameof(DataFim)]);
-        }
-
-        if (!ValidadorFiltroConsultas.EstadoValido(Estado))
-        {
-            yield return new ValidationResult(
-                ValidadorFiltroConsultas.MensagemEstadoInvalido(Estado!.Trim()),
-                [nameof(Estado)]);
-        }
-    }
+    public IEnumerable<ValidationResult> Validate(
+        ValidationContext validationContext) =>
+        ValidadorFiltroConsultas.Validar(
+            DataInicio, DataFim, Estado,
+            nameof(DataFim), nameof(Estado));
 }

@@ -3,10 +3,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ClinicaVeterinaria.Infrastructure;
 
-public class ClinicaDbContext : DbContext
+public class ClinicaDbContext(DbContextOptions<ClinicaDbContext> options) : DbContext(options)
 {
-    public ClinicaDbContext(DbContextOptions<ClinicaDbContext> options) : base(options) { }
-
     public DbSet<Cliente> Clientes { get; set; } = null!;
 
     public DbSet<Clinica> Clinica { get; set; } = null!;

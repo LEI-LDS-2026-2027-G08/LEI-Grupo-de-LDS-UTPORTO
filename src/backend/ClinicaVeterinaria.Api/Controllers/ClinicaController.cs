@@ -11,14 +11,9 @@ namespace ClinicaVeterinaria.Api.Controllers;
 [Route("clinica")]
 [Produces("application/json")]
 [Authorize(Policy = PoliticasAutorizacao.Administrador)]
-public sealed class ClinicaController : ControllerBase
+public sealed class ClinicaController(IClinicaService clinicaService) : ControllerBase
 {
-    private readonly IClinicaService _clinicaService;
-
-    public ClinicaController(IClinicaService clinicaService)
-    {
-        _clinicaService = clinicaService;
-    }
+    private readonly IClinicaService _clinicaService = clinicaService;
 
     /// <summary>EP-009 — Consultar dados gerais, configurações e horário da clínica (Administrador).</summary>
     /// <response code="200">Dados gerais, duração das consultas e horário ordenado por dia e hora.</response>
