@@ -66,7 +66,7 @@ Versão publicada: `main` em `bf68c70`, publicada à mão com `az webapp deploy`
 | Hora | Passo | Resultado |
 |---|---|---|
 | 21:08 | Integração `develop → main` por Ivan Cristiano Silva Mendes (PR #313, commit `b2a01e7`) | `main` igual a `develop` em `src` e `.github` (exceto 3 linhas de um ficheiro de testes, ignorando fins de linha); **sem migrações novas** desde `bf68c70` |
-| 21:08–21:17 | Backend CI #555 em `main` | Falhou na primeira tentativa (incidente do GitHub nesse dia, segundo Ivan); depois do *re-run* por Ivan, sucesso e entrega pela etapa 8 — capturas 10 e 11 |
+| 21:08–21:17 | Backend CI #555 em `main` | A primeira tentativa falhou no job «8 · Entrega no ambiente público (I104)». A anotação dessa execução mostra que o job não recebeu a configuração obrigatória de publicação do ambiente «avaliacao» («Falta a variável AZURE_WEBAPP_NAME ou AZURE_WEBAPP_URL, ou o secret AZURE_WEBAPP_PUBLISH_PROFILE, no ambiente «avaliacao»»). A causa dessa falta não foi apurada. Depois do *re-run* por Ivan, sucesso e entrega pela etapa 8 — capturas 10 e 11 |
 | ~21:45 | `GET /swagger/v1/swagger.json` | Contém «resposta reduzida, sem notas clínicas nem diagnóstico» (filtro do Swagger que só existe depois de `bf68c70`) → **API nova no ar** |
 | ~21:50 | Compilação do web de `b2a01e7` e publicação com o SWA CLI | `index-BnejRsNx.js` (418,38 kB); «Project deployed»; a página publicada referencia `index-BnejRsNx.js` |
 | ~21:55 | APK de `b2a01e7` com a API pública | Instalado no emulador |
