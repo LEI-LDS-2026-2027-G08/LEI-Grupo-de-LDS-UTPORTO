@@ -511,7 +511,7 @@ Situação documental verificada em 04/12/2026 na branch `branch-final-em-atuali
 | A2 da I051 | O README referencia a RTM v03 e declara o RF056 fora da baseline e o RF036 não conforme na RTM, com as limitações web documentadas. A verificação documental não substitui a confirmação final do Auditor prevista em ata. |
 | Credenciais | Inícios de sessão das nove contas ativas testados com sucesso em 04/12/2026; a conta bloqueada foi recusada com 403. O ficheiro m4-credenciais-avaliacao-v02.md é incluído apenas em 00-indice-e-submissao do ZIP, sem versionar palavras-passe no Git. |
 | Ambientes e APK | Web e Swagger responderam. O APK e o SHA-256 foram arquivados na pasta ligada na secção 3.2; correspondem à compilação histórica b2a01e7, não a uma nova compilação da branch final. |
-| ZIPs internos | Retirados os sete arquivos; conteúdos preservados em pasta e documentados em [nota de extração](m4-nota-extracao-arquivos-internos-v01.md) e [manifesto SHA-256](m4-extracao-arquivos-internos-v01.json). Os traces do Playwright estão extraídos; o botão original que exige ZIP não funciona nesta distribuição. |
+| ZIPs internos | Retirados os sete arquivos; conteúdos preservados em pasta. Os traces do Playwright estão extraídos; o botão original que exige ZIP não funciona nesta distribuição. |
 | Marcadores estruturais | O marcador de 03.03.06-analise-estatica é retirado porque existe conteúdo real. Os marcadores das pastas vazias não são artefactos e não entram neste índice. |
 | Conferência final | Incluir as credenciais no pacote, extrair o ZIP final e voltar a testar todas as ligações. A verificação aqui registada foi feita na pasta de trabalho, não no ZIP final. Confirmar o conteúdo e submeter no Moodle até 04/12/2026 às 23:59. |
 
