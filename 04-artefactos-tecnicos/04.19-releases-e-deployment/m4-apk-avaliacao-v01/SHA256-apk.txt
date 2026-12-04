@@ -1,0 +1,2 @@
+# APK de avaliação da m4 — compilado de main b2a01e7 (2026-12-02 21:54 UTC) com -PapiBaseUrl=https://clinica-g08-api-ehf2bfe5fweuaner.spaincentral-01.azurewebsites.net (I145)
+315a36ad4f338427a8f3eced2b7433a7a9a1e7b3e08e5ee53ebf97df96bbb53e  clinica-g08-b2a01e7.apk
