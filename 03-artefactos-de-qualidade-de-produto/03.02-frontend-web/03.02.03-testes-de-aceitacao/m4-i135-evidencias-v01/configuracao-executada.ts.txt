@@ -1,0 +1,2 @@
+import base from './playwright.sistema.config';
+export default { ...base, use: { ...base.use, screenshot: 'on', trace: 'off' }, reporter: [['list'], ['json', { outputFile: `/tmp/lds-i135-evidencias/sistema-${process.env.E2E_GRUPO}.json` }]], outputDir: `/tmp/lds-i135-evidencias/capturas-${process.env.E2E_GRUPO}` };
