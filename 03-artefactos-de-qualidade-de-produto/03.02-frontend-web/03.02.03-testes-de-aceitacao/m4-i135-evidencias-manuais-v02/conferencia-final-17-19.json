@@ -1,0 +1,24 @@
+{
+  "data": "2026-12-04",
+  "executor_informado": "Ivan Cristiano Silva Mendes",
+  "registador_humano_confirmado": false,
+  "AT-WEB-19": {
+    "evidencia": "AT-WEB-19/clientes-sem-acesso-web.png",
+    "observado": "Cliente João recusado com mensagem de utilização da aplicação móvel."
+  },
+  "AT-WEB-18": {
+    "evidencia": "AT-WEB-18/registo-vacina-correto.png",
+    "observado": "Nova administração lote PV-ACEIT-DIAS com 365 dias e próxima prevista 04/12/2027. O primeiro lote PV-ACEIT permanece sem intervalo. A causa do primeiro resultado não está determinada. Não atribuir correção de código."
+  },
+  "AT-WEB-17": {
+    "evidencia_auxiliar": "AT-WEB-17/aux-sem-acesso-registo-clinico.png",
+    "observado": "Mostra Preparação de consultas de 14/10/2026 e nota de apoio do Bobi, sem histórico/detalhe clínico. Não demonstra leitura dos tratamentos e prescrições pelo Auxiliar. Utilizador comunicou execução; evidência desse ponto ainda insuficiente.",
+    "verificacao_firefox": {
+      "perfil": "Carla Auxiliar (com apoio) — Auxiliar veterinário",
+      "pagina": "http://localhost:5173/preparacao",
+      "observacao": "Menu contém apenas Preparação de consultas. Consulta selecionada do Bobi de 14/10/2026 mostra informação de preparação e notas de apoio; não apresenta ligação à ficha do paciente nem ao histórico/registo clínico. Confirmado na árvore de acessibilidade e no ecrã do Firefox.",
+      "conclusao": "Percurso normal de navegação necessário ao AT-WEB-17 indisponível nesta página. Não equivale a provar ausência de autorização da API ou de acesso por URL direto, que não foram testados nesta verificação.",
+      "classificacao_provisoria": "Não aceite quanto ao percurso de consulta clínica; desvio de navegação a investigar. A captura existente documenta a ausência do caminho, não uma omissão do executor."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "ficheiro": "m4-relatorio-simulacao-testes-aceitacao-frontend-web-v03.pdf",
+  "sha256": "adfaf1140a441290cdcb80eadfafa03152365f01419b92407bb8e35dc87667ae",
+  "tamanho_bytes": 379692,
+  "paginas": 6,
+  "assinaturas": [
+    {
+      "campo": "Signature406733632",
+      "subfiltro": "/ETSI.CAdES.detached",
+      "data_pdf": "D:20261204131102-00'00'",
+      "byte_range": [
+        0,
+        304295,
+        334297,
+        1115
+      ],
+      "cobre_ficheiro_ate_ao_fim": false,
+      "integridade_criptografica_cms": "aprovada",
+      "tipo": "assinatura_do_documento"
+    },
+    {
+      "campo": "Signature1745186951",
+      "subfiltro": "/ETSI.RFC3161",
+      "data_pdf": "",
+      "byte_range": [
+        0,
+        349243,
+        379245,
+        447
+      ],
+      "cobre_ficheiro_ate_ao_fim": true,
+      "integridade_criptografica_cms": "aprovada",
+      "tipo": "selo_temporal",
+      "impressao_digital_do_documento": "confirmada"
+    }
+  ],
+  "verificacao_texto": "texto do PDF original preservado em todas as páginas",
+  "validacao_cadeia_confianca_e_revogacao": "não realizada nesta verificação local",
+  "tratamento": "PDF assinado preservado sem regravação ou regeneração",
+  "signatario_nome_certificado": "Ivan Cristiano Silva Mendes",
+  "assinatura_recebida": "04/12/2026"
+}

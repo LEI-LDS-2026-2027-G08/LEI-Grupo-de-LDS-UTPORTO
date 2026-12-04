@@ -1,0 +1,7 @@
+Verificação complementar no Firefox, 04/12/2026
+
+Menu contém apenas Preparação de consultas. Consulta selecionada do Bobi de 14/10/2026 mostra informação de preparação e notas de apoio; não apresenta ligação à ficha do paciente nem ao histórico/registo clínico. Confirmado na árvore de acessibilidade e no ecrã do Firefox.
+
+Percurso normal de navegação necessário ao AT-WEB-17 indisponível nesta página. Não equivale a provar ausência de autorização da API ou de acesso por URL direto, que não foram testados nesta verificação.
+
+Não aceite quanto ao percurso de consulta clínica; desvio de navegação a investigar. A captura existente documenta a ausência do caminho, não uma omissão do executor.
