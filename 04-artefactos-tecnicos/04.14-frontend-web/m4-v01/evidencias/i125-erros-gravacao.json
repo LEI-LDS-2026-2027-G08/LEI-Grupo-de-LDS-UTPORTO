@@ -1,0 +1,114 @@
+[
+  {
+    "rota": "/clientes/2002",
+    "falha": 401,
+    "tipo": "falha simulada na gravação; sem alteração de dados",
+    "resultado": "passou",
+    "mensagem": "A sua sessão terminou. Inicie sessão novamente."
+  },
+  {
+    "rota": "/clientes/2002",
+    "falha": 403,
+    "tipo": "falha simulada na gravação; sem alteração de dados",
+    "resultado": "passou",
+    "mensagem": "Não tem permissão para realizar esta operação."
+  },
+  {
+    "rota": "/clientes/2002",
+    "falha": 422,
+    "tipo": "falha simulada na gravação; sem alteração de dados",
+    "resultado": "passou",
+    "mensagem": "A operação não é permitida pelas regras da clínica."
+  },
+  {
+    "rota": "/clientes/2002",
+    "falha": "rede",
+    "tipo": "falha simulada na gravação; sem alteração de dados",
+    "resultado": "passou",
+    "mensagem": "Não foi possível contactar o servidor. Verifique a ligação."
+  },
+  {
+    "rota": "/pacientes/2002",
+    "falha": 401,
+    "tipo": "falha simulada na gravação; sem alteração de dados",
+    "resultado": "passou",
+    "mensagem": "A sua sessão terminou. Inicie sessão novamente."
+  },
+  {
+    "rota": "/pacientes/2002",
+    "falha": 403,
+    "tipo": "falha simulada na gravação; sem alteração de dados",
+    "resultado": "passou",
+    "mensagem": "Não tem permissão para realizar esta operação."
+  },
+  {
+    "rota": "/pacientes/2002",
+    "falha": 422,
+    "tipo": "falha simulada na gravação; sem alteração de dados",
+    "resultado": "passou",
+    "mensagem": "A operação não é permitida pelas regras da clínica."
+  },
+  {
+    "rota": "/pacientes/2002",
+    "falha": "rede",
+    "tipo": "falha simulada na gravação; sem alteração de dados",
+    "resultado": "passou",
+    "mensagem": "Não foi possível contactar o servidor. Verifique a ligação."
+  },
+  {
+    "rota": "/agenda/2002/editar",
+    "falha": 401,
+    "tipo": "falha simulada na gravação; sem alteração de dados",
+    "resultado": "passou",
+    "mensagem": "A sua sessão terminou. Inicie sessão novamente."
+  },
+  {
+    "rota": "/agenda/2002/editar",
+    "falha": 403,
+    "tipo": "falha simulada na gravação; sem alteração de dados",
+    "resultado": "passou",
+    "mensagem": "Não tem permissão para realizar esta operação."
+  },
+  {
+    "rota": "/agenda/2002/editar",
+    "falha": 422,
+    "tipo": "falha simulada na gravação; sem alteração de dados",
+    "resultado": "passou",
+    "mensagem": "A operação não é permitida pelas regras da clínica."
+  },
+  {
+    "rota": "/agenda/2002/editar",
+    "falha": "rede",
+    "tipo": "falha simulada na gravação; sem alteração de dados",
+    "resultado": "passou",
+    "mensagem": "Não foi possível contactar o servidor. Verifique a ligação."
+  },
+  {
+    "rota": "/agenda/2002/registo-clinico",
+    "falha": 401,
+    "tipo": "falha simulada na gravação; sem alteração de dados",
+    "resultado": "passou",
+    "mensagem": "A sua sessão terminou. Inicie sessão novamente."
+  },
+  {
+    "rota": "/agenda/2002/registo-clinico",
+    "falha": 403,
+    "tipo": "falha simulada na gravação; sem alteração de dados",
+    "resultado": "passou",
+    "mensagem": "Não tem permissão para realizar esta operação."
+  },
+  {
+    "rota": "/agenda/2002/registo-clinico",
+    "falha": 422,
+    "tipo": "falha simulada na gravação; sem alteração de dados",
+    "resultado": "passou",
+    "mensagem": "A operação não é permitida pelas regras da clínica."
+  },
+  {
+    "rota": "/agenda/2002/registo-clinico",
+    "falha": "rede",
+    "tipo": "falha simulada na gravação; sem alteração de dados",
+    "resultado": "passou",
+    "mensagem": "Não foi possível contactar o servidor. Verifique a ligação."
+  }
+]
