@@ -5,7 +5,7 @@
 | Projeto / Grupo | Gestão de Clínica Veterinária - LDS G08 |
 | Issue | I135 - GitHub #123; PR #320 em rascunho |
 | Versão / data | v02 - 04/12/2026 |
-| Estado | Resultados da execução guiada, para revisão; aceitação global não demonstrada |
+| Estado | Relatório para entrega e revisão, com limitações assumidas; aceitação global não demonstrada |
 | Executor manual confirmado | Ivan Cristiano Silva Mendes |
 | Registador humano | Não presente; nenhum colega foi confirmado como participante |
 | Apoio técnico e documental | Codex: instruções, conferência de capturas, reprodução complementar e redação |
@@ -21,7 +21,7 @@
 
 Este relatório documenta uma **simulação, não uma homologação por um cliente real**. Ivan percorreu os 19 cenários com instruções na conversa e forneceu capturas. O AT-WEB-17 foi tentado, mas o trabalho previsto não foi concluído pela navegação disponível. Os resultados da tabela são propostas para revisão; os casos favoráveis não constituem validação independente nem aprovação do grupo.
 
-A conclusão global é **aceitação não demonstrada**: existe um cenário proposto como Não aceite, há desvios por decidir e a sessão não cumpre o protocolo humano de executor/registador e independência da I134. A I135 pode produzir um relatório que conclua negativamente a simulação; isso não autoriza declarar a aplicação aceite ou ignorar as condições da DoD para fechar a tarefa.
+A conclusão global é **aceitação não demonstrada**: existe um cenário proposto como Não aceite, as limitações são assumidas nesta entrega por decisão de Ivan e a sessão não cumpre o protocolo humano de executor/registador e independência da I134. A I135 pode produzir um relatório que conclua negativamente a simulação; isso não autoriza declarar a aplicação aceite ou ignorar as condições da DoD para fechar a tarefa.
 
 A v01 mantém o registo histórico da preparação, anterior à sessão. As afirmações da v01 de que não havia AT executados correspondem a essa fase e são atualizadas por esta v02. A suite de 73 ST (73 aprovados, zero falhados/ignorados) pertence à preparação identificada na v01; não se confunde com estes testes manuais nem certifica automaticamente a compilação usada após o reinício do ambiente.
 
@@ -37,11 +37,11 @@ O ambiente inicialmente preparado tinha base isolada e dados I061 verificados. D
 
 ## 3. Resultados por cenário
 
-Aceite (proposto) significa resultado favorável reportado pelo executor e suportado pelas evidências descritas, sujeito à revisão. Aceite com desvio significa que o percurso foi realizado com uma diferença que exige decisão. Não aceite significa que o trabalho previsto não ficou concluído. As limitações do protocolo aplicam-se a todos os cenários, independentemente do resultado funcional.
+Aceite (proposto) significa resultado favorável reportado pelo executor e suportado pelas evidências descritas, sujeito à revisão. Aceite com desvio significa que o percurso foi realizado com uma diferença; as decisões desta entrega estão registadas na secção 4. Não aceite significa que o trabalho previsto não ficou concluído. As limitações do protocolo aplicam-se a todos os cenários, independentemente do resultado funcional.
 
 | Cenário | Resultado proposto | Evidências |
 |---|---|---|
-| AT-WEB-01 | Aceite com desvio | 11 capturas na pasta AT-WEB-01 |
+| AT-WEB-01 | Aceite com desvio | 11 captura na pasta AT-WEB-01 |
 | AT-WEB-02 | Aceite (proposto) | 2 capturas na pasta AT-WEB-02 |
 | AT-WEB-03 | Aceite (proposto) | 5 capturas na pasta AT-WEB-03 |
 | AT-WEB-04 | Aceite (proposto) | 3 capturas na pasta AT-WEB-04 |
@@ -56,10 +56,10 @@ Aceite (proposto) significa resultado favorável reportado pelo executor e supor
 | AT-WEB-13 | Aceite (proposto) | 10 capturas na pasta AT-WEB-13 |
 | AT-WEB-14 | Aceite (proposto) | 4 capturas na pasta AT-WEB-14 |
 | AT-WEB-15 | Aceite (proposto) | 4 capturas na pasta AT-WEB-15 |
-| AT-WEB-16 | Aceite (proposto) | 1 capturas na pasta AT-WEB-16 |
+| AT-WEB-16 | Aceite (proposto) | 1 captura na pasta AT-WEB-16 |
 | AT-WEB-17 | Não aceite | 2 capturas na pasta AT-WEB-17 |
 | AT-WEB-18 | Aceite com desvio | 5 capturas na pasta AT-WEB-18 |
-| AT-WEB-19 | Aceite (proposto) | 1 capturas na pasta AT-WEB-19 |
+| AT-WEB-19 | Aceite (proposto) | 1 captura na pasta AT-WEB-19 |
 
 ### 3.1. Observações e limites por cenário
 
@@ -101,20 +101,24 @@ Aceite (proposto) significa resultado favorável reportado pelo executor e supor
 
 - **AT-WEB-19:** Captura mostra cliente.joao recusado com a mensagem Os Clientes não têm acesso à aplicação web. Utilize a aplicação móvel.
 
-## 4. Desvios e decisões propostas
+## 4. Limitações conhecidas e decisões desta entrega
 
-O acompanhamento documental está associado à Issue #123. Os desvios de produto abaixo ainda não têm Issue técnica própria criada nesta consolidação; as descrições seguintes estão prontas para esse registo. Enquanto não houver Issue e decisão efetiva, o critério 3 da I135 não é declarado integralmente cumprido. Não se apresenta uma decisão proposta como decisão aprovada pelo grupo.
+**Decisão de Ivan Cristiano Silva Mendes, responsável da I135 e líder do grupo, comunicada em 04/12/2026:** entregar o relatório com os resultados e limitações efetivamente observados, sem novas correções do produto ou repetições da sessão para esta entrega. **Não existe compromisso de correção futura, prazo, executor ou trabalho posterior atribuído.** Esta é a decisão comunicada pelo responsável; não se apresenta como revisão ou auditoria já realizadas.
 
-| ID | Desvio e severidade proposta | Decisão proposta / estado |
+O registo e a decisão dos desvios ficam associados à [Issue I135 #123](https://github.com/LEI-LDS-2026-2027-G08/LEI-Grupo-de-LDS-UTPORTO/issues/123) e ao PR #320. Não são criadas tarefas futuras nesta atualização. As severidades abaixo são avaliações propostas para revisão; o tratamento nesta entrega já está decidido e não fica descrito como decisão pendente.
+
+| ID | Desvio e severidade proposta | Decisão registada para esta entrega |
 |---|---|---|
-| D-01 | Perda de sessão com refreshes rápidos; média, funcional | Criar Issue técnica, investigar e corrigir; repetir AT-WEB-01. Evidência de Ivan e reprodução complementar disponíveis. Causa por determinar |
-| D-02 | Ausência de caminho da preparação para histórico/ficha no perfil Auxiliar; alta, funcional | Criar Issue técnica, disponibilizar navegação autorizada e repetir AT-WEB-17. Não tratar como mera captura em falta. Acesso direto/API não concluído nesta verificação |
-| D-03 | I134 v01 pede notas/diagnóstico ao Auxiliar; implementação e I128 v02 usam leitura reduzida; alta, documental | Confirmar decisão funcional referida nas fontes, rever/aprovar I134 v02 antes da repetição. Preservar restrições dos campos; não ampliar acesso para satisfazer um guião desatualizado |
-| D-04 | Primeira vacinação sem intervalo; nova tentativa com 365 dias correta; média, ocorrência por esclarecer | Preservar ambos os registos, criar ocorrência técnica e reproduzir com captura do formulário/pedido/resposta. Não atribuir causa ao utilizador ou ao código sem prova. Não apagar evidência inicial |
-| D-05 | Dados adaptados, reposição da clínica declarada sem captura e cobertura incompleta de alguns passos; baixa, evidência/processo | Conferir na revisão e complementar apenas os pontos necessários: formulário vazio do 05, reposição do 07 e passos explicitados na secção 3.1 |
-| D-06 | Protocolo humano e rastreabilidade após reinício não cumpridos/certificados; alta, processo | Registar participantes reais, confirmar ambiente/versão e organizar repetição com independência. Qualquer adaptação exige decisão documentada aplicável; não atribuir presença aos colegas |
+| D-01 | Perda de sessão com refreshes rápidos; média, funcional | Limitação conhecida nesta entrega. Sem correção ou repetição adicional planeada. Preservar a observação e a reprodução técnica; causa por determinar |
+| D-02 | Ausência de caminho da preparação para histórico/ficha no perfil Auxiliar; alta, funcional | Limitação conhecida nesta entrega. AT-WEB-17 mantém-se Não aceite. Sem implementação adicional planeada; não afirmar que o percurso funciona nem concluir sobre acesso direto/API não testado |
+| D-03 | I134 v01 pede notas/diagnóstico ao Auxiliar; implementação e I128 v02 usam leitura reduzida; alta, documental | Divergência documental registada nesta entrega. Não alterar retroativamente o guião executado nem ampliar permissões. Sem nova versão da I134 ou repetição planeada nesta entrega |
+| D-04 | Primeira vacinação sem intervalo; nova tentativa com 365 dias correta; média, ocorrência por esclarecer | Preservar os dois registos e documentar o sucesso da segunda tentativa. Sem investigação adicional planeada; causa inicial não determinada e sem alegação de correção de código |
+| D-05 | Dados adaptados, reposição da clínica declarada sem captura e cobertura incompleta de alguns passos; baixa, evidência/processo | Entregar o conjunto de evidências disponível com as lacunas identificadas. Sem novas capturas solicitadas nesta atualização; distinguir as declarações do executor do que está visível |
+| D-06 | Protocolo humano e rastreabilidade após reinício não cumpridos/certificados; alta, processo | Entregar o relato da sessão efetiva: Ivan executou sozinho com apoio de Codex, sem registador humano. Não atribuir participação aos colegas nem inventar versão, ambiente, horários ou independência. Sem nova sessão planeada |
 
-As severidades são propostas de triagem, não classificações formalmente aprovadas. A data futura recusada no AT-WEB-18 e os acessos proibidos recusados são resultados esperados, não defeitos. A impossibilidade de editar uma administração já gravada não é, por si, falha deste cenário: a alteração RF056 está fora do âmbito da I118 e da I128 conforme as fontes existentes.
+As decisões de manter limitações não alteram os resultados dos testes nem fazem cumprir critérios de aceitação que falharam. A data futura recusada no AT-WEB-18 e os acessos proibidos recusados são resultados esperados, não defeitos. A impossibilidade de editar uma administração já gravada não é, por si, falha deste cenário: a alteração RF056 está fora do âmbito da I118 e da I128 conforme as fontes existentes.
+
+As limitações funcionais e a decisão de entrega estão também descritas no anexo `04-artefactos-tecnicos/04.19-releases-e-deployment/m4-limitacoes-conhecidas-web-i135-v01.md`. Este anexo não substitui nem declara aprovadas as Notas de Release finais do sistema.
 
 ## 5. Critérios globais da I134
 
@@ -122,21 +126,20 @@ As severidades são propostas de triagem, não classificações formalmente apro
 |---|---|
 | CG-01: 19 cenários na mesma versão identificada | Não demonstrado. Percurso dos 19 tentado; o 17 não concluído e a compilação/base após reinício não certificadas por bloco |
 | CG-02: nenhum Não aceite | Não cumprido: AT-WEB-17 proposto como Não aceite |
-| CG-03: desvios decididos/corrigidos ou assumidos nas release notes | Não cumprido: existem apenas propostas; Issues técnicas e decisões/repetições pendentes |
+| CG-03: desvios decididos/corrigidos ou assumidos nas release notes | Não demonstrado integralmente: decisões de manter limitações registadas na #123 e no anexo desta entrega; incorporação nas Notas de Release finais não certificada. Não há correção/repetição planeada e o cenário 17 continua Não aceite |
 | CG-04: nenhum desvio impede concluir o trabalho | Não cumprido: ausência do percurso de leitura clínica do Auxiliar |
 | CG-05: nenhum acesso indevido | Evidências favoráveis de restrição nos percursos observados; não equivale a certificar toda a matriz de acessos. Sem acesso indevido observado nesta sessão |
 | CG-06: executor não implementou a funcionalidade | Não cumprido: único executor, com implementação própria em funcionalidades abrangidas; registador humano ausente |
 
-Não há base para declarar a aplicação globalmente aceite. Uma conclusão negativa é um resultado legítimo da simulação; a decisão de encerrar a tarefa documental depende da revisão, auditoria, registo e decisão dos desvios e conformidade com as regras aplicáveis.
+Não há base para declarar a aplicação globalmente aceite. Uma conclusão negativa é um resultado legítimo da simulação; as decisões dos desvios estão registadas, mas a revisão, auditoria e conformidade com as regras aplicáveis não são declaradas concluídas por esta atualização.
 
-## 6. Passos para finalizar a I135
+## 6. Entrega documental e estado do processo
 
-1. Registar os desvios em Issues técnicas concretas, ligar ao relatório e obter a decisão efetiva de corrigir/repetir ou assumir limitação quando permitida. Um cenário bloqueado como o 17 não permite declarar CG-02/CG-04 cumpridos só por acrescentar uma nota.
-2. Confirmar a versão/ambiente usados, resolver o protocolo de independência e rever o guião do 17 com a regra clínica confirmada. Se for necessária repetição, identificar os commits e os participantes antes de começar.
-3. Rever esta v02 contra todas as evidências; complementar as lacunas concretas, decidir classificações finais e emitir a versão para revisão. Não é necessário apagar o trabalho já realizado.
-4. O Revisor designado reproduz três cenários, confirma resultados e emite o relatório de revisão. Este requisito não foi satisfeito pela conferência de Codex.
-5. O Auditor designado verifica participantes, independência, desvios/Issues/decisões, revisão, prazos, pontos, nomes, versões e arquivo na checklist 02.05.
-6. Atualizar o PR #320 com a versão revista. Só marcar pronto/integrar/fechar #123 quando as aprovações e a DoD o sustentarem. Esta v02 mantém o PR em rascunho e não fecha a Issue.
+Esta v02 e as evidências são entregues no PR #320 com a conclusão negativa da simulação e as limitações conhecidas identificadas. A presente atualização não exige ao executor novas funcionalidades, correções, capturas ou repetição dos 19 cenários e não assume continuidade do projeto após a entrega.
+
+A revisão e a auditoria previstas na Issue #123 mantêm-se etapas do processo do grupo; não foram substituídas pela conferência de Codex e não são declaradas realizadas. A reprodução de três cenários pelo Revisor, o relatório de revisão e a checklist de auditoria devem ser avaliados pelos responsáveis segundo as regras aplicáveis. Registar esta pendência não cria um compromisso de desenvolvimento futuro.
+
+O PR mantém-se em rascunho até existir a decisão de revisão aplicável. A Issue não é automaticamente fechada por esta atualização e a aplicação não é apresentada como globalmente aceite. O relatório distingue a entrega dos resultados da simulação da aprovação do produto.
 
 ## 7. Arquivo e integridade
 
