@@ -1,0 +1,2 @@
+4c56b7de5427ed415c829206e0764fc2f1ad51db3ac10326d4e51d763d85edb7  rastreabilidade-desvios.json
+406d5f961d7fdfaaa603cfd016d1ce6b849e4099a01c3fcce6086df97c9e1e9a  resposta-aos-pontos-de-revisao.md
