@@ -19,3 +19,7 @@ Thumbs.db
 .idea/
 
 .sonarqube/
+
+# Dependências e compilação do frontend web
+**/node_modules/
+**/dist/
