@@ -1,0 +1,19 @@
+{
+  "versao": "m4",
+  "data_preparacao": "2026-12-04",
+  "commit_origem": "b2a01e765705c49a01d29509fb3ab1bcf06abf52",
+  "pasta_origem": "src/frontend",
+  "arvore_git": "692c5d76b3d116444dd4be804ef895e1b51d267b",
+  "ficheiros_fontes": 166,
+  "zip": "m4-frontend-web-fontes-v01.zip",
+  "zip_sha256": "ca7f594b3af0889fdd27c3aefd2c5167df3214c1dd3082fa83a46028d0afe744",
+  "ficheiros_zip": 168,
+  "configuracao_raiz_zip": [
+    ".editorconfig",
+    "Directory.Build.props"
+  ],
+  "conteudos_fontes": "Todos os ficheiros versionados da pasta de origem; conteúdos binariamente idênticos ao commit indicado.",
+  "evidencias_historicas": "Documentos, imagens e manifestos I125/I126/I127/I137/I138 preservados; não são apresentados como novas execuções.",
+  "verificacao": "Integridade ZIP e comparação de todos os ficheiros com git show do commit de origem; comparação da pasta expandida com a mesma origem.",
+  "compilacao_testes": "Não repetidos nesta sincronização; código e testes copiados do commit publicado, sem alteração."
+}

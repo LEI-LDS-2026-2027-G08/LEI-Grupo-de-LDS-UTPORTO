@@ -1,3 +1,5 @@
+> Atualização do pacote em 04/12/2026: o ZIP e as fontes expandidas foram sincronizados com `main` em `b2a01e765705c49a01d29509fb3ab1bcf06abf52`, incluindo I137, I138 e I050. A origem e o hash atuais constam de `m4-fontes-origem-v01.json`; seguir `m4-fontes-instrucoes-v01.txt`. As instruções abaixo e as evidências I127/I137 são preservadas como histórico e não constituem uma nova execução. A suite versionada na entrega tem 30 cenários de sistema (I137 + I138).
+
 # Frontend mobile (Android)
 
 Aplicação Android do **Cliente** da clínica (consulta dos próprios animais, Consultas futuras e histórico, boletim de vacinação). Esta pasta contém a **base** da aplicação (Issue I120), a autenticação do Cliente (Issue I121), os animais e o boletim de vacinação e desparasitação (Issue I122) e as Consultas futuras e o histórico administrativo (Issue I123).

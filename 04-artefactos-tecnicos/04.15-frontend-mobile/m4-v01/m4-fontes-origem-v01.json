@@ -1,0 +1,18 @@
+{
+  "versao": "m4",
+  "data_preparacao": "2026-12-04",
+  "commit_origem": "b2a01e765705c49a01d29509fb3ab1bcf06abf52",
+  "pasta_origem": "src/frontend-mobile",
+  "arvore_git": "1bfa196ab2069192a789c6b10385be74fbd39f69",
+  "ficheiros_fontes": 143,
+  "zip": "m4-frontend-mobile-fontes-v01.zip",
+  "zip_sha256": "bfac501bc0e26ee0a1b428e1a5d461d85a16e773e25d53d6a36f276088fc2c45",
+  "ficheiros_zip": 144,
+  "configuracao_raiz_zip": [
+    ".editorconfig"
+  ],
+  "conteudos_fontes": "Todos os ficheiros versionados da pasta de origem; conteúdos binariamente idênticos ao commit indicado.",
+  "evidencias_historicas": "Documentos, imagens e manifestos I125/I126/I127/I137/I138 preservados; não são apresentados como novas execuções.",
+  "verificacao": "Integridade ZIP e comparação de todos os ficheiros com git show do commit de origem; comparação da pasta expandida com a mesma origem.",
+  "compilacao_testes": "Não repetidos nesta sincronização; código e testes copiados do commit publicado, sem alteração."
+}
